@@ -10,6 +10,14 @@
   },
   "rewrites": [
     {
+      "source": "/robots.txt",
+      "destination": "/api/seo?f=robots"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/seo?f=sitemap"
+    },
+    {
       "source": "/t/:addr",
       "destination": "/api/share?t=:addr"
     },

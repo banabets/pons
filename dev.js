@@ -23,6 +23,7 @@ const handler = require('./api/pons.js');
 const shareHandler = require('./api/share.js');
 const chatHandler = require('./api/chat.js');
 const ogHandler = require('./api/og.js');
+const seoHandler = require('./api/seo.js');
 const PORT = process.env.PORT || 8787;
 
 function makeShim(req, res, query) {
@@ -41,6 +42,12 @@ function makeShim(req, res, query) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+
+  if (url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml') {
+    const shim = makeShim(req, res, { f: url.pathname === '/robots.txt' ? 'robots' : 'sitemap' });
+    try { await seoHandler(shim, shim); } catch (err) { res.statusCode = 500; res.end(String(err && err.message)); }
+    return;
+  }
 
   if (url.pathname === '/api/og') {
     const query = {};
@@ -112,6 +119,7 @@ const server = http.createServer(async (req, res) => {
       '.webp': 'image/webp',
       '.ico': 'image/x-icon',
       '.json': 'application/json',
+      '.webmanifest': 'application/manifest+json',
       '.txt': 'text/plain; charset=utf-8',
       '.md': 'text/plain; charset=utf-8',
     };

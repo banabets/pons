@@ -219,7 +219,8 @@ async function trending(limit) {
 
 async function profile(address) {
   const p = await up('/api/profile/' + address);
-  const launches = (p.launches || []).slice(0, 8);
+  // hasta 40 tokens: suficiente para ver el historial de un lanzador en serie
+  const launches = (p.launches || []).slice(0, 40);
   const withEarnings = await mapLimit(launches, 6, async (t) => {
     try {
       const e = await up('/api/launches/' + t.address + '?view=creator-earnings');

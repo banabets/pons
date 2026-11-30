@@ -1,123 +1,92 @@
 # Pons Pays
 
-**What did the creator actually make?**
+**What did the creator make?**
 
-Pons exposes creator earnings in its API — it just never shows them on the token page.
-This puts them on the page. Plus the real creator leaderboard: ranked by fees earned,
-not market cap.
-
-No wallet. No login. No build step.
+Pons shows you a token's market cap. Pons Pays shows what its creator actually earned,
+and who launched it. Live data from Pons's public API. No wallet, no login.
 
 ---
 
 ## Run locally
 
 ```bash
+npm install
 node dev.js
 # http://localhost:8787
 ```
 
-Node 18+ only (uses native `fetch`). Zero dependencies, no `npm install`.
+Node 18+. `dev.js` mirrors Vercel: static files, the `api/` functions and the rewrites.
+To try the AI chat locally, create `.env.local` with `ANTHROPIC_API_KEY=...` (never committed).
 
-## Deploy
+## Launch checklist
 
-### Vercel (2 minutes)
+Things only the owner can do, in order:
 
-```bash
-npx vercel
-```
+1. **Domain.** Buy `ponspays.xyz` (Porkbun, ~$1.29 first year).
+2. **Vercel.** `npx vercel login`, then `npx vercel` (preview) and `npx vercel --prod`.
+   Connect the domain in Vercel → Settings → Domains.
+3. **Environment variables** (Vercel → Settings → Environment Variables):
 
-Vercel picks up `index.html` as a static file and `api/pons.js` as a serverless
-function automatically. Nothing to configure.
+   | Variable | What for | Where to get it |
+   |---|---|---|
+   | `SITE_URL` | Absolute links in sitemap and Telegram | `https://ponspays.xyz` |
+   | `ANTHROPIC_API_KEY` | The "Ask" AI chat | console.anthropic.com. **Set a monthly spend limit there.** |
+   | `TELEGRAM_BOT_TOKEN` | Daily recap | Telegram → @BotFather → `/newbot` |
+   | `TELEGRAM_CHAT_ID` | Daily recap | Your channel, e.g. `@ponspays`. Add the bot as channel admin. |
+   | `CRON_SECRET` | Protects the daily recap endpoint | Any long random string |
+   | `CHAT_MODEL` | Optional. Default `claude-opus-5-5`; `claude-haiku-5-5` is ~40x cheaper | — |
 
-Or drag the folder into <https://vercel.com/new>.
+4. **`config.json`**: fill in what you have. Empty fields are simply hidden.
 
-### Why there is a proxy
+   ```json
+   { "x": "@ponspays", "telegram": "ponspays", "token": "0x…your token…" }
+   ```
 
-The `ponsfamily.com` API **sends no CORS headers**, so the browser cannot call it
-cross-origin. `api/pons.js` forwards a closed allowlist of routes and computes the
-aggregates the API does not expose.
+5. **Analytics.** Vercel → Analytics → enable Web Analytics (the script is already in the page).
+6. **Check after deploy:**
+   - `https://ponspays.xyz/api/pons?r=analytics` returns JSON
+   - `https://ponspays.xyz/t/<any token>` shows the token, and pasting that link in X shows its image
+   - `https://ponspays.xyz/api/digest?dry=1` with header `Authorization: Bearer <CRON_SECRET>` returns the recap text
 
-**If you deploy only `index.html`** (Netlify, GitHub Pages, a plain bucket) nothing
-will load. The proxy is not optional.
+## Pages
 
----
-
-## Proxy routes
-
-| Route | Returns |
+| URL | What it is |
 |---|---|
-| `/api/pons?r=analytics` | Ecosystem totals + 139-day daily series |
-| `/api/pons?r=token&a=0x…` | Normalized receipt + peak + creator history |
-| `/api/pons?r=earnings&a=0x…` | Raw creator earnings |
-| `/api/pons?r=candles&a=0x…` | Peak and series volume |
-| `/api/pons?r=identity&q=user` | Creator lookup by `@username` |
-| `/api/pons?r=profile&a=0x…` | Creator profile: launches + total earned |
-| `/api/pons?r=leaderboard&n=15` | Ranking by real creator earnings (80-token sample) |
-| `/api/pons?r=feed&n=20` | Newest launches + each creator's track record |
-| `/api/pons?r=art&src=ipfs://…` | Token artwork proxy (IPFS → image) |
+| `/` | Paid to creators (big number + chart), Top earners, Just launched |
+| `/t/0x…` | Token: what the creator made, breakdown, price, links, who launched it |
+| `/c/0x…` | Creator: total made, every token they launched |
+| `/?q=name` | Search tokens by name or ticker |
+| `/explore` | Trending · New launches · Top earners, with pair filters |
+| `/simulator` | What you'd make for a given volume and tax (`?tax=2&vol=50000` to share) |
+| `/how-it-works` | Where the numbers come from |
+| `/#ask` | Opens the AI chat (when `ANTHROPIC_API_KEY` is set) |
 
-## Share routes (clean URLs + dynamic meta)
+## API (`api/`)
 
-| URL | What it does |
-|---|---|
-| `/t/0x…` | Token page, with `<title>`/`og:` rewritten to that token's real numbers |
-| `/c/0x…` | Creator page, same treatment |
+| File | Route | Does |
+|---|---|---|
+| `pons.js` | `/api/pons?r=…` | Proxy to Pons (it sends no CORS headers) + aggregates: `analytics`, `token`, `earnings`, `candles`, `identity`, `profile`, `leaderboard`, `trending`, `search`, `feed`, `art` |
+| `share.js` | `/t/…`, `/c/…` | Serves the page with title and preview image for that token/creator |
+| `og.js` | `/api/og?t=…` / `?c=…` | Share image (1200×630 PNG): logo, what the creator made, stats, price line |
+| `chat.js` | `/api/chat` | AI chat. GET tells the page if it's on; POST answers using the proxy's data as tools |
+| `digest.js` | `/api/digest` | Daily Telegram recap + warning if the Pons API fails (Vercel cron, 15:00 UTC) |
+| `seo.js` | `/robots.txt`, `/sitemap.xml` | With the real domain; keeps `/api/og` crawlable |
 
-`api/share.js` serves the same `index.html` with the meta tags rewritten, so a
-shared link previews as **"TICKER: the creator made $X"** instead of the
-generic card. Rewrites live in `vercel.json`.
+Everything is cached at the edge (`s-maxage`) so Pons isn't hammered.
 
-Both also work as `/?t=0x…` and `/?c=0x…`; the clean paths are the ones to share.
+## How the numbers work
 
-All cached at the edge (`s-maxage`) so the upstream is not hammered.
+- **Creator earnings** come from `?view=creator-earnings`, converted to USD at Pons's own rate.
+- **Real volume** is derived: `volume = earnings / (0.007 + tax)`. On graduated tokens Pons's own
+  `volume` field often comes in far too low; the hourly candles match the derived number.
+- **Top earners** is a sample: the 80 largest tokens by market cap, not every token ever.
+- **Older v1 tokens** don't report creator earnings: shown as "No data", never as $0.
 
----
+## Known limits
 
-## Methodology
+- The Pons API is undocumented. If it changes, the site breaks; the daily recap warns you.
+- Hobby (free) Vercel crons run once a day, so Telegram gets a daily recap, not instant alerts.
+- `npm audit` flags `fflate` (via `satori`) for malformed ZIP64 input. We only feed it our own
+  font files, so it doesn't apply here.
 
-### Creator earnings
-Read from `?view=creator-earnings` — the amount accrued to the creator, denominated
-in the asset the token is paired against. Converted to USD at the rate the same API
-reports.
-
-### Volume: derived, not reported
-The creator keeps `0.70%` of every trade (their share of the 1% fee) plus `100%` of
-their creator tax. Knowing the earnings and the rate, volume falls out:
-
-```
-volume = earnings / (0.007 + tax)
-```
-
-**Why not the `volume` field on `/api/launches`:** on graduated tokens it does not
-reconcile: the reported figure can come in several times lower than what earnings
-imply, while the hourly candles match the earnings. Two independent sources agree with each other and disagree
-with the reported field. On tokens still on the curve the field is usually correct.
-
-### Peak
-Highest 1h candle divided by the first price in the series. Truncated series
-(>1,000 hours) may understate the peak — flagged as partial in the UI.
-
----
-
-## What this does not do
-
-- Not financial advice, no price predictions, no token recommendations.
-- The leaderboard ranks **fees**, which depend on volume — not on the token going up.
-- Most tokens on the platform pay nothing. The median creator earns **$0**.
-
----
-
-## Roadmap
-
-- [ ] Telegram alerts when a top-20 earner launches something new
-- [ ] Volume history instead of just the lifetime total
-- [ ] Filter the leaderboard by pair (stock / stable / ETH)
-- [ ] Verify totals against the chain RPC (`rpc.mainnet.chain.robinhood.com`)
-
-## Analytics
-
-`index.html` includes `/_vercel/insights/script.js`. It 404s locally and does
-nothing; on Vercel, enable **Web Analytics** in the project dashboard and page
-views start counting with no extra code. Do this before launch — otherwise you
-will not be able to tell on day 14 whether anything worked.
+Not financial advice. Not affiliated with Pons.
