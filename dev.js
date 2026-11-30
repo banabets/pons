@@ -22,6 +22,7 @@ try {
 const handler = require('./api/pons.js');
 const shareHandler = require('./api/share.js');
 const chatHandler = require('./api/chat.js');
+const ogHandler = require('./api/og.js');
 const PORT = process.env.PORT || 8787;
 
 function makeShim(req, res, query) {
@@ -40,6 +41,14 @@ function makeShim(req, res, query) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+
+  if (url.pathname === '/api/og') {
+    const query = {};
+    url.searchParams.forEach((v, k) => (query[k] = v));
+    const shim = makeShim(req, res, query);
+    try { await ogHandler(shim, shim); } catch (err) { res.statusCode = 500; res.end(String(err && err.message)); }
+    return;
+  }
 
   if (url.pathname === '/api/pons') {
     const query = {};

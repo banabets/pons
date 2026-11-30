@@ -148,7 +148,8 @@ module.exports = async function handler(req, res) {
 
   // og:image absoluta: los crawlers no resuelven rutas relativas
   if (host) {
-    const abs = proto + '://' + host + '/og.png';
+    // imagen propia del token o creador (api/og.js); la genérica si no hay ninguno
+    const abs = proto + '://' + host + (ADDR.test(t) ? '/api/og?t=' + t : ADDR.test(c) ? '/api/og?c=' + c : '/og.png');
     set(/(<meta property="og:image" content=")[^"]*(")/, abs);
     set(/(<meta name="twitter:image" content=")[^"]*(")/, abs);
   }

@@ -1,6 +1,10 @@
 {
   "functions": {
-    "api/chat.js": { "maxDuration": 60 }
+    "api/chat.js": { "maxDuration": 60 },
+    "api/og.js": {
+      "maxDuration": 30,
+      "includeFiles": "{og.png,node_modules/@fontsource/inter/files/inter-latin-500-normal.woff,node_modules/@fontsource/inter/files/inter-latin-600-normal.woff,node_modules/@fontsource/inter/files/inter-latin-700-normal.woff}"
+    }
   },
   "rewrites": [
     { "source": "/t/:addr", "destination": "/api/share?t=:addr" },
