@@ -347,6 +347,19 @@
   html.no-ai .ask-btn, html.no-ai [data-ask], html.no-ai #hero-chips{display:none!important}
   @media (max-width:640px){ .hero-cards{grid-template-columns:1fr;margin-top:32px} .hc-big{font-size:24px} }
 
+  /* ---------- follow / our token ---------- */
+  .follow{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0a0b08;background:var(--ink);padding:7px 12px;border-radius:999px;white-space:nowrap}
+  .follow:hover{background:var(--accent)}
+  .our{border-color:rgba(200,245,66,.35)}
+  .our .box-h b{color:var(--accent)}
+  .our .wl{border-bottom:0}
+  .our-note{font-size:12px;color:var(--muted);padding:0 20px 14px;line-height:1.45}
+  .our-note a{color:var(--accent);font-weight:600}
+  .promo.tg{background:linear-gradient(135deg,rgba(166,199,255,.14),rgba(166,199,255,.03));border-color:rgba(166,199,255,.3)}
+  .promo.tg .btn{background:#a6c7ff}
+  #foot-follow a{color:var(--accent);margin-left:10px}
+  @media (max-width:640px){ .follow{padding:6px 10px} }
+
   /* ---------- Ask Pons Pays (chat) ---------- */
   .ask-btn{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;align-items:center;gap:8px;background:var(--accent);color:#0a0b08;
            font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px rgba(200,245,66,.08)}
@@ -406,6 +419,7 @@
     <a href="/simulator" data-page="simulator">Simulator</a>
     <a href="/how-it-works" data-page="methodology">How it works</a>
   </nav>
+  <a class="follow" id="nav-follow" hidden target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.3l-7.2 8.2L22.3 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16h1.8L6.7 4.9H4.8z"/></svg>Follow</a>
   <span class="upd" id="hdr-updated"></span>
 </header>
 
@@ -438,6 +452,7 @@
 
     <aside>
       <div class="side-stick">
+        <div class="box our" id="our-token" hidden></div>
         <div class="box">
           <div class="box-h"><b>Top earners</b><span>what creators made</span></div>
           <div id="lb-mini"><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div></div>
@@ -447,6 +462,11 @@
           <b>What would you make?</b>
           <p>You keep 0.70% of every trade plus your creator tax. Try the numbers before you launch.</p>
           <a class="btn" href="/simulator" data-page="simulator">Open simulator</a>
+        </div>
+        <div class="promo tg" id="tg-card" hidden>
+          <b>Get alerts on Telegram</b>
+          <p>Daily recap: top payouts, serial launchers and what's moving on Pons.</p>
+          <a class="btn" id="tg-link" target="_blank" rel="noopener noreferrer">Join the channel</a>
         </div>
       </div>
     </aside>
@@ -612,7 +632,7 @@
 <div id="detail" hidden></div>
 
 <footer>
-  <div>Data from Pons's public API · Not affiliated with Pons</div>
+  <div>Data from Pons's public API · Not affiliated with Pons<span id="foot-follow"></span></div>
   <div><a href="/how-it-works" data-page="methodology" style="color:var(--accent)">How it works</a> · No wallet · No login</div>
 </footer>
 
@@ -1900,6 +1920,54 @@
     setXTab(tab);
     history.replaceState(null, "", "/explore" + (tab !== "trend" ? "?tab=" + tab : ""));
   });
+
+  /* ---------------- config: redes y token propio ---------------- */
+  function xUrl(v) {
+    v = String(v || "").trim();
+    if (!v) return null;
+    if (/^@?[A-Za-z0-9_]{1,15}$/.test(v)) return { href: "https://x.com/" + v.replace(/^@/, ""), handle: "@" + v.replace(/^@/, "") };
+    var u = safeUrl(v);
+    if (!u) return null;
+    var hnd = u.pathname.split("/").filter(Boolean)[0];
+    return { href: u.href, handle: hnd ? "@" + hnd : "X" };
+  }
+  function tgUrl(v) {
+    v = String(v || "").trim();
+    if (!v) return null;
+    if (/^@?[A-Za-z0-9_]{4,32}$/.test(v)) return "https://t.me/" + v.replace(/^@/, "");
+    var u = safeUrl(v);
+    return u ? u.href : null;
+  }
+  function applyConfig(cfg) {
+    cfg = cfg || {};
+    var x = xUrl(cfg.x), tg = tgUrl(cfg.telegram), foot = [];
+    if (x) {
+      var nf = $("nav-follow");
+      nf.href = x.href; nf.hidden = false; nf.title = "Follow " + x.handle + " on X";
+      foot.push('<a href="' + esc(x.href) + '" target="_blank" rel="noopener noreferrer">Follow ' + esc(x.handle) + "</a>");
+    }
+    if (tg) {
+      $("tg-link").href = tg; $("tg-card").hidden = false;
+      foot.push('<a href="' + esc(tg) + '" target="_blank" rel="noopener noreferrer">Telegram</a>');
+    }
+    $("foot-follow").innerHTML = foot.length ? " · " + foot.join("") : "";
+    if (/^0x[0-9a-fA-F]{40}$/.test(String(cfg.token || ""))) loadOurToken(cfg.token);
+  }
+  // Nuestro propio token, con las mismas reglas que cualquier otro: lo que gana el creador, a la vista.
+  function loadOurToken(addr) {
+    api({ r: "token", a: addr }).then(function (d) {
+      var t = d.token || {}, box = $("our-token");
+      box.innerHTML =
+        '<div class="box-h"><b>Our token</b><span>full disclosure</span></div>' +
+        '<div class="wl" data-t="' + esc(t.address) + '">' + avHtml(t.symbol, t.artwork) +
+          '<div class="nm"><b>' + esc(t.symbol) + "</b><span>" + pairTag(t) + " " + num(t.trades) + " trades</span></div>" +
+          earnedPill(t, "p") + "</div>" +
+        '<div class="our-note">Launched by the person who built this site. Same rules as every token: what the creator makes is public. ' +
+          '<a data-w="' + esc(t.creator) + '">See the wallet →</a></div>';
+      box.hidden = false;
+    }).catch(function () {});
+  }
+  fetch("/config.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(applyConfig).catch(function () {});
 
   /* ---------------- boot ---------------- */
   renderSim();

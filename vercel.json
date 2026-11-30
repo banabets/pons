@@ -1,17 +1,43 @@
 {
   "functions": {
-    "api/chat.js": { "maxDuration": 60 },
+    "api/chat.js": {
+      "maxDuration": 60
+    },
     "api/og.js": {
       "maxDuration": 30,
       "includeFiles": "{og.png,node_modules/@fontsource/inter/files/inter-latin-500-normal.woff,node_modules/@fontsource/inter/files/inter-latin-600-normal.woff,node_modules/@fontsource/inter/files/inter-latin-700-normal.woff}"
     }
   },
   "rewrites": [
-    { "source": "/t/:addr", "destination": "/api/share?t=:addr" },
-    { "source": "/c/:wallet", "destination": "/api/share?c=:wallet" },
-    { "source": "/simulator", "destination": "/index.html" },
-    { "source": "/how-it-works", "destination": "/index.html" },
-    { "source": "/methodology", "destination": "/index.html" },
-    { "source": "/explore", "destination": "/index.html" }
+    {
+      "source": "/t/:addr",
+      "destination": "/api/share?t=:addr"
+    },
+    {
+      "source": "/c/:wallet",
+      "destination": "/api/share?c=:wallet"
+    },
+    {
+      "source": "/simulator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/methodology",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/explore",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/digest",
+      "schedule": "0 15 * * *"
+    }
   ]
 }
