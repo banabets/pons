@@ -1,0 +1,8 @@
+# no publicar: estrategia, herramientas locales, maquetas y capturas
+LAUNCH.md
+dev.js
+mockups/
+preview*.png
+og.html
+node_modules/
+.env*

@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/chat.js": { "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/t/:addr", "destination": "/api/share?t=:addr" },
+    { "source": "/c/:wallet", "destination": "/api/share?c=:wallet" },
+    { "source": "/simulator", "destination": "/index.html" },
+    { "source": "/how-it-works", "destination": "/index.html" },
+    { "source": "/methodology", "destination": "/index.html" },
+    { "source": "/explore", "destination": "/index.html" }
+  ]
+}

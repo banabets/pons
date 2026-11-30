@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pons Pays — creator earnings on Pons, on the record</title>
+<meta name="description" content="What any Pons creator has actually earned, plus the track record of whoever launched the token. Read-only, no wallet, no login." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Pons Pays — creator earnings on Pons, on the record" />
+<meta property="og:description" content="What any Pons creator has actually earned, plus the track record of whoever launched the token." />
+<meta property="og:image" content="/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pons Pays — creator earnings on Pons, on the record" />
+<meta name="twitter:description" content="What any Pons creator has actually earned, plus the track record of whoever launched the token." />
+<meta name="twitter:image" content="/og.png" />
+<meta name="theme-color" content="#0a0b08" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23c8f542%22%2F%3E%20%3Cpath%20d%3D%22M18%2013h16.5a13%2013%200%200%201%200%2026H25v12h-7z%22%20fill%3D%22%230a0b08%22%2F%3E%20%3C%2Fsvg%3E" />
+
+<style>
+  :root{
+    --bg:#0a0b08; --panel:#11130d; --panel2:#171a12; --line:#1c2016; --line2:#2c3222;
+    --ink:#e9ecdf; --muted:#8e9583; --dim:#5d6455;
+    --accent:#c8f542; --red:#ff6b5a;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+       line-height:1.4;font-feature-settings:"tnum";min-height:100vh;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  [hidden]{display:none!important}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:28px;padding:14px 40px;
+       background:rgba(10,11,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16px;letter-spacing:-.01em;flex:0 0 auto}
+  .logo svg{display:block;border-radius:7px}
+  .search{flex:0 1 440px;display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:999px;
+          padding:0 8px 0 18px;border:1px solid transparent;transition:border-color .15s}
+  .search:focus-within{border-color:var(--line2)}
+  .search svg{flex:0 0 auto;color:var(--dim)}
+  .search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:14px var(--sans);padding:11px 0}
+  .search input::placeholder{color:var(--dim)}
+  .search kbd{font:500 11px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+  .links{margin-left:auto;display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .links a:hover,.links a.on{color:var(--ink)}
+  .nav .upd{font-size:12px;color:var(--dim);white-space:nowrap}
+
+  .page{max-width:1180px;margin:0 auto;padding:40px 40px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px}
+  .page>*{min-width:0}
+
+  /* ---------- hero ---------- */
+  .label{font-size:15px;color:var(--muted);font-weight:500}
+  .big{font-size:52px;font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:6px 0 6px;min-height:55px}
+  .delta{font-size:15px;font-weight:500;color:var(--accent);min-height:21px}
+  .delta.dn{color:var(--red)}
+  .delta span{color:var(--muted);font-weight:400}
+
+  .chart{margin:22px 0 0;position:relative}
+  .chart svg{width:100%;height:300px;display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}
+  .chart.sm svg{height:180px}
+  .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);padding:6px 0 0}
+  .ctip{position:absolute;top:-6px;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap;pointer-events:none;opacity:0}
+  .ctip.on{opacity:1}
+  .ranges{display:flex;gap:4px;padding:14px 0 18px;border-bottom:1px solid var(--line);align-items:center}
+  .ranges button{font-size:13px;font-weight:600;color:var(--accent);padding:7px 12px;border-radius:999px}
+  .ranges.dn button{color:var(--red)}
+  .ranges button.on{background:var(--accent);color:#0a0b08}
+  .ranges.dn button.on{background:var(--red)}
+  .ranges .note{margin-left:auto;color:var(--dim);font-size:12px;text-align:right}
+
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);column-gap:20px;border-bottom:1px solid var(--line)}
+  .q{padding:18px 0}
+  .q .k{font-size:13px;color:var(--muted)}
+  .q .v{font-size:20px;font-weight:500;letter-spacing:-.02em;margin-top:4px}
+  .q .v.g{color:var(--accent)}
+
+  h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:40px 0 4px;scroll-margin-top:80px}
+  .h2sub{font-size:14px;color:var(--muted);margin-bottom:10px}
+
+  .chips{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+  .chip{font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);white-space:nowrap}
+  .chip.on{background:var(--ink);color:#0a0b08;border-color:var(--ink)}
+  .chips.sm{margin:0 0 6px;gap:6px;align-items:center}
+  .chips.sm .chip{font-size:12px;padding:5px 11px}
+  .chips-k{font-size:12px;color:var(--dim);margin-right:2px}
+  .box-chips{padding:12px 20px 4px;margin:0}
+  /* etiqueta de tipo de par */
+  .ptag{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:5px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+  .ptag.stock{color:#0a0b08;background:var(--accent)}
+  .ptag.eth{color:var(--ink);background:var(--panel2)}
+  .ptag.stable{color:#0a0b08;background:#a6c7ff}
+  .ptag.crypto{color:#0a0b08;background:#ffd38a}
+
+  /* ---------- rows ---------- */
+  .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;
+       border-bottom:1px solid var(--line);cursor:pointer}
+  .row:hover .nm b{color:var(--accent)}
+  .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#0a0b08;
+      position:relative;overflow:hidden;flex:0 0 auto}
+  .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .av.lg{width:44px;height:44px;font-size:17px}
+  .nm{min-width:0}
+  .nm b{font-size:15px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .12s}
+  .nm span{font-size:13px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+  .pill{justify-self:end;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;min-width:150px;text-align:center;white-space:nowrap}
+  .pill.g{background:var(--accent);color:#0a0b08}
+  .pill.r{background:var(--red);color:#0a0b08}
+  .pill.n{background:var(--panel2);color:var(--ink)}
+  .empty{padding:22px 0;color:var(--dim);font-size:14px}
+  .sk{height:69px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,rgba(255,255,255,.025),transparent) 0 0/200% 100%;animation:sh 1.3s infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+
+  /* ---------- side ---------- */
+  .box{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .side-stick{position:sticky;top:84px;display:grid;gap:16px}
+  .box-h{padding:18px 20px 12px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
+  .box-h b{font-size:16px;font-weight:600}
+  .box-h span{font-size:12px;color:var(--dim)}
+  .wl{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);cursor:pointer}
+  .wl:hover{background:var(--panel)}
+  .wl .av{width:32px;height:32px;font-size:13px}
+  .wl b{font-size:14px;font-weight:600;display:block}
+  .wl span{font-size:12px;color:var(--muted)}
+  .wl .p{font-size:13px;font-weight:600;background:var(--accent);color:#0a0b08;padding:6px 8px;border-radius:7px;min-width:84px;text-align:center}
+  .wl .p.n{background:var(--panel2);color:var(--muted)}
+  .box-f{display:block;width:100%;text-align:left;padding:14px 20px;font-size:13px;color:var(--accent);font-weight:600}
+  .promo{border-radius:14px;padding:18px 20px;background:linear-gradient(135deg,rgba(200,245,66,.14),rgba(200,245,66,.03));border:1px solid rgba(200,245,66,.25)}
+  .promo b{font-size:15px;display:block;margin-bottom:4px}
+  .promo p{font-size:13px;color:var(--muted)}
+  .btn{display:inline-block;margin-top:12px;background:var(--accent);color:#0a0b08;font-weight:600;font-size:13px;padding:9px 16px;border-radius:999px}
+
+  /* ---------- simulator ---------- */
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:20px 0 24px;border-bottom:1px solid var(--line)}
+  .sim .res .k{font-size:15px;color:var(--muted)}
+  .sim .res .v{font-size:44px;font-weight:500;letter-spacing:-.035em;color:var(--accent);margin:4px 0}
+  .sim .res .n{font-size:13px;color:var(--muted)}
+  .sl{margin-bottom:18px}
+  .sl .top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:10px}
+  .sl .top b{color:var(--ink);font-weight:600}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--line2);outline:0;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+  .fine{font-size:13px;color:var(--dim);margin-top:12px}
+
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:"+";color:var(--accent);font-weight:400;font-size:20px;line-height:1}
+  details[open] summary::after{content:"−"}
+  .meth{color:var(--muted);font-size:14.5px;line-height:1.65;margin-top:10px;max-width:68ch}
+  .meth b{color:var(--ink);font-weight:600}
+  .meth code{font-family:var(--mono);font-size:12.5px;background:var(--panel2);padding:1px 6px;border-radius:5px;color:var(--accent)}
+
+  footer{max-width:1180px;margin:0 auto;padding:24px 40px 40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+
+  /* ---------- detail ---------- */
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-bottom:18px}
+  .back:hover{color:var(--ink)}
+  .tk{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .tk b{font-size:15px;font-weight:600;display:block}
+  .tk span{font-size:13px;color:var(--muted)}
+  .badge{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line2);padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .badge.g{color:var(--accent);border-color:rgba(200,245,66,.35)}
+  .sub{font-size:15px;color:var(--muted);min-height:21px}
+  .sub .up{color:var(--accent)} .sub .dn{color:var(--red)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);row-gap:22px;column-gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .stats .k{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+  .stats .v{font-size:16px;font-weight:500}
+  .stats .v.g{color:var(--accent)} .stats .v.r{color:var(--red)}
+  .stats .v small{font-size:12px;color:var(--dim)}
+  .about{font-size:15px;color:var(--muted);max-width:64ch;line-height:1.6}
+  .about b{color:var(--ink);font-weight:600}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:22px}
+  .panel h3{font-size:16px;font-weight:600;margin-bottom:12px}
+  .ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 0;color:var(--muted)}
+  .ln b{color:var(--ink);font-weight:500;text-align:right}
+  .ln.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-size:15px;color:var(--ink);font-weight:600}
+  .ln.tot b{font-weight:600;color:var(--accent);font-size:17px}
+  .cta{display:block;width:100%;text-align:center;background:var(--accent);color:#0a0b08;font-weight:700;font-size:15px;padding:14px;border-radius:999px;margin-top:18px}
+  .cta2{display:block;width:100%;text-align:center;color:var(--accent);font-weight:600;font-size:14px;padding:10px}
+  .ghosts{display:flex;justify-content:center;gap:4px}
+  .ghosts .cta2{width:auto;color:var(--muted);font-size:13px;padding:6px 10px}
+  .ghosts .cta2:hover{color:var(--ink)}
+  .who .k{font-size:13px;color:var(--muted)}
+  .who .addr{font-size:15px;font-weight:600;margin:4px 0 12px}
+  .rec{display:flex;gap:6px}
+  .rec span{flex:1;background:var(--panel2);border-radius:10px;padding:10px 6px;text-align:center}
+  .rec span b{display:block;font-size:18px;font-weight:600}
+  .rec span i{font-style:normal;font-size:12px;color:var(--muted)}
+  .rec span.g b{color:var(--accent)} .rec span.r b{color:var(--red)}
+  .warn{margin-top:12px;font-size:13px;color:var(--red);line-height:1.45}
+  .err{margin:40px auto;max-width:520px;text-align:center;color:var(--muted)}
+  .err b{display:block;color:var(--ink);font-size:20px;margin-bottom:8px}
+  .loading-big{padding:80px 0;text-align:center;color:var(--dim)}
+
+  .tabbar,.sticky-cta{display:none}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    .links{display:none}
+    .page{grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:32px 24px}
+    .nav{padding:12px 24px}
+  }
+  @media (max-width:640px){
+    .nav{flex-wrap:wrap;gap:12px;padding:12px 20px}
+    .nav .upd{margin-left:auto}
+    .search{order:3;flex:1 1 100%}
+    .search kbd{display:none}
+    .page{grid-template-columns:minmax(0,1fr);padding:20px 20px 40px;gap:28px}
+    .big{font-size:40px;min-height:42px}
+    .chart{margin:16px -20px 0}
+    .chart svg{height:220px}
+    .chart.sm svg{height:150px}
+    .ranges{justify-content:space-between;flex-wrap:wrap}
+    .ranges .note{flex:1 1 100%;text-align:left;margin:6px 0 0 12px}
+    .quick{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .row{grid-template-columns:40px minmax(0,1fr) auto}
+    .row .meta{display:none}
+    .pill{min-width:0;font-size:12px;padding:8px 10px}
+    .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}
+    .side-stick{position:static}
+    .sim{grid-template-columns:1fr}
+    .sim .res .v{font-size:38px}
+    footer{padding:20px 20px 110px}
+    body.home .tabbar{display:flex;justify-content:space-around;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 0 24px;
+            background:rgba(10,11,8,.96);border-top:1px solid var(--line)}
+    .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--dim)}
+    .tabbar a.on{color:var(--ink)}
+    .tabbar svg{stroke:currentColor}
+    body.detail .panel .cta,body.detail .panel .cta2.main{display:none}
+    body.detail.has-cta .sticky-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 20px 26px;
+            background:rgba(10,11,8,.96);border-top:1px solid var(--line)}
+    .sticky-cta button{flex:1;text-align:center;font-weight:700;font-size:15px;padding:14px;border-radius:999px}
+    .sticky-cta .a{background:var(--accent);color:#0a0b08}
+    .sticky-cta .b{background:var(--panel2);color:var(--ink)}
+  }
+  /* ---------- intro de la portada ---------- */
+  .intro{padding:8px 0 8px}
+  .intro h1{font-size:46px;font-weight:650;letter-spacing:-.035em;line-height:1.05}
+  .intro h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:17px;color:var(--muted);max-width:56ch;margin:14px 0 22px;line-height:1.5}
+  .lede b{color:var(--ink);font-weight:600}
+  .intro-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .intro-cta button{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px}
+  .ic-search{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
+  .ic-search:hover{border-color:var(--muted)}
+  .ic-ask{background:var(--accent);color:#0a0b08}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 8px;scroll-margin-top:90px}
+  .steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#0a0b08;font-weight:700;font-size:13px;margin-bottom:10px}
+  .steps b{display:block;font-size:15px;margin-bottom:4px}
+  .steps span{font-size:13.5px;color:var(--muted);line-height:1.45}
+  .econ-h{margin-top:44px;margin-bottom:12px}
+  @media (max-width:640px){
+    .intro h1{font-size:34px}
+    .lede{font-size:15.5px}
+    .intro-cta button{flex:1;justify-content:center;padding:13px 14px;font-size:14px}
+    .ic-search{display:none!important}
+    .steps{grid-template-columns:1fr;gap:8px}
+    .steps li{display:grid;grid-template-columns:26px 1fr;column-gap:12px;padding:14px}
+    .steps li::before{grid-row:span 2;margin:0}
+  }
+
+  /* ---------- portada (estructura C: primero la IA) ---------- */
+  .wrapc{max-width:980px;margin:0 auto;padding:72px 40px 40px}
+  .heroc{text-align:center;max-width:760px;margin:0 auto}
+  .heroc h1{font-size:56px;font-weight:650;letter-spacing:-.035em;line-height:1.05}
+  .heroc h1 em{font-style:normal;color:var(--accent)}
+  .heroc .lede{margin:26px auto 36px;font-size:18px;line-height:1.6;max-width:52ch}
+  .askbar-big{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line2);border-radius:22px;padding:10px 10px 10px 22px;
+              box-shadow:0 0 0 6px rgba(200,245,66,.05),0 24px 60px rgba(0,0,0,.45);text-align:left;transition:border-color .15s}
+  .askbar-big:focus-within{border-color:rgba(200,245,66,.45)}
+  .askbar-big input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:17px var(--sans);padding:10px 0}
+  .askbar-big input::placeholder{color:var(--dim)}
+  .askbar-big button{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:var(--accent);display:grid;place-items:center}
+  .hero-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .hero-chips button{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);white-space:nowrap}
+  .hero-chips button:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-note{font-size:13px;color:var(--dim);margin-top:14px}
+  .hero-note b{color:var(--muted);font-weight:600}
+  .econc{margin-top:84px}
+  .econ-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+  .econ-head .ranges{border:0;padding:0}
+  .econ-chart{margin:18px 0 4px}
+  .econ-chart svg{height:240px}
+  .econ-note{font-size:12px;color:var(--dim);margin-bottom:8px}
+  .econc .quick{border-top:1px solid var(--line);border-bottom:0}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:52px}
+  .duo>*{min-width:0}
+  .duo-h{margin:0 0 4px}
+  .duo .row{grid-template-columns:36px minmax(0,1fr) auto}
+  .duo .av{width:36px;height:36px;font-size:14px}
+  .duo .row .meta{display:none}
+  .duo .pill{min-width:96px}
+  .morelink{display:inline-block;font-size:14px;font-weight:600;color:var(--accent);padding:14px 0}
+  /* explore */
+  .xtabs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+  .xtabs button{font-size:15px;font-weight:600;color:var(--muted);padding:12px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .xtabs button.on{color:var(--ink);border-color:var(--accent)}
+  @media (max-width:640px){
+    .wrapc{padding:36px 20px 40px}
+    .heroc h1{font-size:36px}
+    .heroc .lede{font-size:15.5px;margin:18px auto 28px}
+    .askbar-big{padding:8px 8px 8px 16px;border-radius:18px}
+    .askbar-big input{font-size:15px}
+    .askbar-big button{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+    .hero-chips{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+    .econc{margin-top:52px}
+    .econ-head{flex-direction:column;align-items:flex-start;gap:6px}
+    .econ-chart{margin-left:-20px;margin-right:-20px}
+    .econ-chart svg{height:200px}
+    .duo{grid-template-columns:1fr;gap:32px;margin-top:40px}
+    .xtabs{gap:18px}
+  }
+
+  /* ---------- logo grande + enlaces del token ---------- */
+  .av.xl{width:64px;height:64px;font-size:24px}
+  .tk-xl{gap:16px}
+  .tk-xl .nm b{font-size:22px;letter-spacing:-.02em}
+  .socials{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .socials.none{font-size:13px;color:var(--dim)}
+  .soc{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--panel2);
+       border:1px solid var(--line2);padding:7px 13px;border-radius:999px;max-width:240px}
+  .soc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .soc:hover{border-color:var(--accent);color:var(--accent)}
+  @media (min-width:641px){ .heroc h1{white-space:nowrap} }
+
+
+  /* ---------- tarjetas bajo la barra ---------- */
+  .hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+  .hcard{display:block;cursor:pointer;border:1px solid var(--line2);border-radius:18px;padding:18px 20px;background:var(--panel);transition:border-color .15s}
+  .hcard:hover{border-color:var(--muted)}
+  .hc-k{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+  .hc-row{display:flex;align-items:center;gap:12px}
+  .hc-row b{font-size:15px;font-weight:600;display:block}
+  .hc-row span{font-size:13px;color:var(--muted)}
+  .hc-big{font-size:28px;font-weight:500;letter-spacing:-.02em;margin:12px 0 2px}
+  .hc-big.g{color:var(--accent)} .hc-big.r{color:var(--red)}
+  .hc-sub{font-size:13.5px;color:var(--muted);line-height:1.45}
+  .hc-go{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--accent)}
+  .hcard.alert{border-color:rgba(255,107,90,.35);background:linear-gradient(180deg,rgba(255,107,90,.07),transparent 70%),var(--panel)}
+  .hcard.alert .hc-k{color:var(--red)}
+  html.no-ai .ask-btn, html.no-ai [data-ask], html.no-ai #hero-chips{display:none!important}
+  @media (max-width:640px){ .hero-cards{grid-template-columns:1fr;margin-top:32px} .hc-big{font-size:24px} }
+
+  /* ---------- Ask Pons Pays (chat) ---------- */
+  .ask-btn{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;align-items:center;gap:8px;background:var(--accent);color:#0a0b08;
+           font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px rgba(200,245,66,.08)}
+  .ask-btn:hover{transform:translateY(-1px)}
+  .ask{position:fixed;right:24px;bottom:24px;z-index:80;width:400px;height:600px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;
+       background:var(--bg);border:1px solid var(--line2);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+  .ask-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .ask-h b{font-size:15px;font-weight:600}
+  .ask-h span{font-size:12px;color:var(--dim)}
+  .ask-h button{margin-left:auto;color:var(--muted);width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
+  .ask-h button:hover{background:var(--panel2);color:var(--ink)}
+  .ask-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:88%;font-size:14.5px;line-height:1.5;padding:10px 13px;border-radius:14px;overflow-wrap:anywhere}
+  .msg.u{align-self:flex-end;background:var(--accent);color:#0a0b08;border-bottom-right-radius:4px}
+  .msg.a{align-self:flex-start;background:var(--panel2);color:var(--ink);border-bottom-left-radius:4px}
+  .msg.a a{color:var(--accent);font-weight:600;text-decoration:none;cursor:pointer}
+  .msg.a ul{margin:4px 0 0 18px}
+  .msg.err{background:rgba(255,107,90,.1);color:#ffb3aa}
+  .msg.typing{color:var(--dim)}
+  .msg.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--dim);margin-right:3px;animation:blink 1s infinite}
+  .msg.typing i:nth-child(2){animation-delay:.15s} .msg.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{50%{opacity:.25}}
+  .ask-intro{font-size:14px;color:var(--muted);line-height:1.5}
+  .ask-intro b{color:var(--ink)}
+  .ask-how{margin:8px 0 8px 18px;color:var(--ink);font-size:13.5px}
+  .ask-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .ask-sug button{font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-align:left}
+  .ask-sug button:hover{border-color:var(--accent);color:var(--accent)}
+  .ask-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  .ask-f input{flex:1;min-width:0;background:var(--panel2);border:1px solid transparent;border-radius:999px;color:var(--ink);font:14px var(--sans);padding:11px 16px;outline:0}
+  .ask-f input:focus{border-color:var(--line2)}
+  .ask-f button{background:var(--accent);color:#0a0b08;border-radius:999px;width:42px;flex:0 0 42px;display:grid;place-items:center}
+  .ask-f button:disabled{opacity:.4}
+  .ask-fine{font-size:11px;color:var(--dim);text-align:center;padding:0 12px 10px}
+  @media (max-width:640px){
+    .ask-btn{right:16px;bottom:96px;padding:12px 16px}
+    body.detail.has-cta .ask-btn{bottom:96px}
+    body.home .ask-btn{display:none}
+    .ask{inset:0;width:auto;height:auto;max-height:none;border-radius:0;border:0}
+  }
+</style>
+</head>
+<body class="home">
+
+<header class="nav" id="top">
+  <a class="logo" href="/" id="home-link" aria-label="Pons Pays — home">
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>
+    Pons Pays
+  </a>
+  <form class="search" id="form" autocomplete="off" role="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" placeholder="Search a token, 0x… or @creator" spellcheck="false" aria-label="Token address or creator username" />
+    <kbd>/</kbd>
+  </form>
+  <nav class="links">
+    <a href="/explore" data-page="explore">Explore</a>
+    <a href="/simulator" data-page="simulator">Simulator</a>
+    <a href="/how-it-works" data-page="methodology">How it works</a>
+  </nav>
+  <span class="upd" id="hdr-updated"></span>
+</header>
+
+<!-- ======================= HOME ======================= -->
+<div id="home">
+  <div class="page">
+    <main>
+      <div class="label" id="h-label">Paid to Pons creators</div>
+      <div class="big" id="h-big">—</div>
+      <div class="delta" id="h-delta">&nbsp;</div>
+
+      <div class="chart"><svg id="h-chart" viewBox="0 0 700 300" preserveAspectRatio="none" aria-label="Creator payouts over time"></svg></div>
+      <div class="ranges" id="h-ranges">
+        <button data-r="7">1W</button><button data-r="30">1M</button><button data-r="90">3M</button><button data-r="0" class="on">ALL</button>
+        <span class="note" id="h-note">Creators' share of daily fees</span>
+      </div>
+
+      <div class="quick">
+        <div class="q"><div class="k">Tokens launched</div><div class="v" id="s-tokens">—</div></div>
+        <div class="q"><div class="k">Traders · 24h</div><div class="v" id="t-traders">—</div></div>
+        <div class="q"><div class="k">Average token pays</div><div class="v" id="s-avg">—</div></div>
+        <div class="q"><div class="k">Median token pays</div><div class="v g">$0</div></div>
+      </div>
+
+      <h2>Just launched</h2>
+      <div class="h2sub">Every new token, with who's behind it.</div>
+      <div id="feed-mini"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+      <a class="morelink" href="/explore" data-page="explore" data-tab="new">See the live feed →</a>
+    </main>
+
+    <aside>
+      <div class="side-stick">
+        <div class="box">
+          <div class="box-h"><b>Top earners</b><span>what creators made</span></div>
+          <div id="lb-mini"><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div></div>
+          <a class="box-f" href="/explore" data-page="explore" data-tab="top">See all →</a>
+        </div>
+        <div class="promo">
+          <b>What would you make?</b>
+          <p>You keep 0.70% of every trade plus your creator tax. Try the numbers before you launch.</p>
+          <a class="btn" href="/simulator" data-page="simulator">Open simulator</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ======================= EXPLORE ======================= -->
+<div id="explorepage" hidden>
+  <div class="page">
+    <main>
+      <button class="back" data-home><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
+      <div class="label">Explore</div>
+      <div class="big" style="font-size:40px">Every token, every creator</div>
+      <div class="sub" style="margin-bottom:18px">Tap any token to see what its creator made and who launched it.</div>
+      <div class="xtabs" id="xtabs">
+        <button data-x="trend" class="on">Trending</button>
+        <button data-x="new">New launches</button>
+        <button data-x="top">Top earners</button>
+      </div>
+
+      <section class="xpanel" data-x="trend">
+        <div class="h2sub" style="margin-top:14px">The biggest tokens right now, and what their creators actually made.</div>
+        <div class="chips pairseg" id="tseg" data-target="trendPair">
+          <button class="chip on" data-p="all">All</button>
+          <button class="chip" data-p="stock">Stocks</button>
+          <button class="chip" data-p="eth">ETH</button>
+          <button class="chip" data-p="stable">Stables</button>
+        </div>
+        <div id="trend"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+      </section>
+
+      <section class="xpanel" data-x="new" hidden>
+        <div class="h2sub" id="feed-note" style="margin-top:14px">Every new token, with its creator's track record.</div>
+        <div class="chips" id="fseg">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="first">First launch</button>
+          <button class="chip" data-f="grad">Has graduated</button>
+          <button class="chip" data-f="serial">Serial launchers</button>
+        </div>
+        <div class="chips pairseg sm" id="fpseg" data-target="feedPair">
+          <span class="chips-k">Pair</span>
+          <button class="chip on" data-p="all">All</button>
+          <button class="chip" data-p="stock">Stocks</button>
+          <button class="chip" data-p="eth">ETH</button>
+          <button class="chip" data-p="stable">Stables</button>
+        </div>
+        <div id="feed"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+        <button class="box-f" id="feed-more" hidden style="padding:14px 0"></button>
+      </section>
+
+      <section class="xpanel" data-x="top" hidden>
+        <div class="h2sub" style="margin-top:14px">Creators who made the most in fees · <span id="lb-note">from the biggest tokens</span></div>
+        <div class="chips pairseg" id="lpseg" data-target="lbPair">
+          <button class="chip on" data-p="all">All</button>
+          <button class="chip" data-p="stock">Stocks</button>
+          <button class="chip" data-p="eth">ETH</button>
+          <button class="chip" data-p="stable">Stables</button>
+        </div>
+        <div class="box" style="margin-top:8px"><div id="lb"><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div></div>
+        <button class="box-f" id="lb-more" hidden>See all →</button></div>
+      </section>
+    </main>
+    <aside>
+      <div class="side-stick">
+        <div class="promo">
+          <b>What would you make?</b>
+          <p>You keep 0.70% of every trade plus your creator tax. Try the numbers before you launch.</p>
+          <a class="btn" href="/simulator" data-page="simulator">Open simulator</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ======================= SIMULATOR ======================= -->
+<div id="simpage" hidden>
+  <div class="page">
+    <main>
+      <button class="back" data-home><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
+      <div class="label">You'd keep</div>
+      <div class="big" id="sim-out">$6,400</div>
+      <div class="sub" id="sim-sub">&nbsp;</div>
+
+      <div class="chart"><svg id="sim-chart" viewBox="0 0 700 260" preserveAspectRatio="none" aria-label="Earnings by volume — drag to set volume"></svg></div>
+      <div class="axis"><span>$1K</span><span>$10K</span><span>$100K</span><span>$1M</span><span>$10M</span></div>
+      <div class="ranges" id="sim-presets">
+        <button data-tax="0">0%</button><button data-tax="1">1%</button><button data-tax="2.5" class="on">2.5%</button><button data-tax="5">5%</button>
+        <span class="note">Creator tax · drag the chart to change the volume</span>
+      </div>
+
+      <div class="sim">
+        <div class="sl"><div class="top"><span>Creator tax</span><b id="sim-tax-v">2.5%</b></div>
+          <input type="range" id="sim-tax" min="0" max="10" step="0.5" value="2.5" aria-label="Creator tax" /></div>
+        <div class="sl"><div class="top"><span>Volume traded</span><b id="sim-vol-v">$200,000</b></div>
+          <input type="range" id="sim-vol" min="0" max="1000" step="1" value="575" aria-label="Volume traded" /></div>
+      </div>
+
+      <h2>How you'd rank</h2>
+      <div class="h2sub" id="sim-rank-sub">Against the top-earning tokens we track.</div>
+      <div id="sim-rank"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+
+      <h2>Volume you'd need</h2>
+      <div class="h2sub" id="sim-need-sub">At this creator tax.</div>
+      <div class="stats" id="sim-need"></div>
+      <p class="fine">Volume, not price. Buys and sells both count: $100K in and $100K out is $200K of volume.
+        Most tokens on Pons never get there: the median token pays its creator <b style="color:var(--ink)">$0</b>.</p>
+    </main>
+    <aside>
+      <div class="side-stick">
+        <div class="panel">
+          <h3>Breakdown</h3>
+          <div class="ln"><span>Volume</span><b id="sr-vol">—</b></div>
+          <div class="ln"><span>Fee share · 0.70%</span><b id="sr-fee">—</b></div>
+          <div class="ln"><span>Creator tax · <span id="sr-taxp">2.5%</span></span><b id="sr-tax">—</b></div>
+          <div class="ln tot"><span>You keep</span><b id="sr-keep">—</b></div>
+          <button class="cta" id="sim-link">Copy link</button>
+        </div>
+        <div class="promo">
+          <b>Real numbers, not a guess</b>
+          <p>Same math we use for every token on the site. See what real creators made.</p>
+          <a class="btn" href="/" data-home>Browse launches</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ======================= METHODOLOGY ======================= -->
+<div id="methpage" hidden>
+  <div class="page">
+    <main>
+      <button class="back" data-home><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
+      <div class="label">How it works</div>
+      <div class="big" style="font-size:40px">Where the numbers come from</div>
+      <div class="sub">Everything here comes from Pons's own public data. Here's how we read it.</div>
+      <div style="margin-top:20px">
+        <details open>
+          <summary>How creators get paid on Pons</summary>
+          <div class="meth">Every time someone buys or sells a token, Pons takes a 1% fee. The creator gets <b>0.70%</b> of that trade, plus <b>100% of their creator tax</b> if they set one. So what pays a creator is <b>trading volume</b>, not the price going up. A token can drop in price and still make its creator a lot of money if people keep trading it.</div>
+        </details>
+        <details>
+          <summary>Where "creator made" comes from</summary>
+          <div class="meth">Pons tracks what each creator has earned in its public API, it just doesn't show it on the token page. We read that number (in ETH, a stock token or USDG, whatever the token is paired with) and convert it to dollars using Pons's own price.</div>
+        </details>
+        <details>
+          <summary>Why our volume is higher than Pons's</summary>
+          <div class="meth">If we know what a creator made and what their tax is, we can work out the real volume: <code>volume = earned ÷ (0.007 + tax)</code>. On tokens that already graduated, the volume Pons shows is often way too low. The hourly trading data matches our number, not theirs. On tokens still on the bonding curve, Pons's number is usually right.</div>
+        </details>
+        <details>
+          <summary>The charts</summary>
+          <div class="meth">The big chart on the home page adds up the creators' share of each day's fees, scaled so it lands on Pons's all-time total. Token charts use hourly prices. For tokens older than about six weeks we only have the last 1,000 hours, so the peak is marked "partial".</div>
+        </details>
+        <details>
+          <summary>What this site is not</summary>
+          <div class="meth">Not financial advice, and no price predictions. "Top earners" ranks tokens by fees, which come from volume, not from the price going up, and it only looks at the 80 biggest tokens. Most tokens on Pons never pay their creator anything: the median is <b>$0</b>.</div>
+        </details>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ======================= DETAIL (token / creator / matches) ======================= -->
+<div id="detail" hidden></div>
+
+<footer>
+  <div>Data from Pons's public API · Not affiliated with Pons</div>
+  <div><a href="/how-it-works" data-page="methodology" style="color:var(--accent)">How it works</a> · No wallet · No login</div>
+</footer>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#top" data-go="top" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</a>
+  <a href="/explore" data-page="explore"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explore</a>
+  <a href="#" data-ask><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Ask</a>
+  <a href="/simulator" data-page="simulator"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 20 10 8l4 6 6-10"/></svg>Sim</a>
+</nav>
+
+<button class="ask-btn" id="ask-open" aria-label="Ask Pons Pays">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+  Ask
+</button>
+<section class="ask" id="ask" hidden aria-label="Ask Pons Pays">
+  <div class="ask-h">
+    <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>
+    <div><b>Ask Pons Pays</b><br><span>Answers from live Pons data</span></div>
+    <button id="ask-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ask-log" id="ask-log">
+    <div class="ask-intro">
+      Ask in plain words about <b>any Pons token, creator or trend</b>. I check live Pons data and answer with the numbers, plus a link to the token.
+      <ul class="ask-how">
+        <li>"How much did the creator of X make?"</li>
+        <li>"Is this wallet a serial launcher?"</li>
+        <li>"What's trending with stock pairs?"</li>
+      </ul>
+      I give you data, not advice. I won't tell you what to buy.
+      <div class="ask-sug" id="ask-sug">
+        <button>What did the creator of NOVAAI make?</button>
+        <button>Top earners paired with stocks</button>
+        <button>Any serial launchers right now?</button>
+        <button>What would I make with $50K volume at 2% tax?</button>
+      </div>
+    </div>
+  </div>
+  <form class="ask-f" id="ask-form" autocomplete="off">
+    <input id="ask-q" maxlength="600" placeholder="Ask about a token, creator or trend…" aria-label="Your question" />
+    <button id="ask-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="ask-fine">Not financial advice. AI can get things wrong, so double-check on the token page.</div>
+</section>
+
+<div class="sticky-cta" id="sticky-cta"><button class="b" id="s-copy">Copy link</button><button class="a" id="s-share">Share image</button></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var API = "/api/pons";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {
+    creatorTotal: 0, lbTotal: 0, lbRows: [], lbAll: false, lbPair: "all",
+    trendRows: [], trendPair: "all", feedPair: "all",
+    feedRows: [], feedFilter: "all",
+    series: [], range: 0
+  };
+
+  /* ---------------- formatting ---------------- */
+  var nfInt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  var nf2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var nf1 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  var DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  var HOUR = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", timeZone: "UTC" });
+
+  function usd(n) {
+    if (!isFinite(n)) return "—";
+    if (n === 0) return "$0";
+    if (n < 0.01) return "<$0.01";
+    if (n >= 1e9) return "$" + nf2.format(n / 1e9) + "B";
+    if (n >= 1e6) return "$" + nf2.format(n / 1e6) + "M";
+    return "$" + nfInt.format(n);
+  }
+  function usdK(n) {
+    if (!isFinite(n) || n <= 0) return "$0";
+    if (n >= 1e6) return "$" + nf2.format(n / 1e6) + "M";
+    if (n >= 1e4) return "$" + nf1.format(n / 1e3) + "K";
+    return "$" + nfInt.format(n);
+  }
+  function setTxt(id, v) { var el = $(id); if (el) el.textContent = v; }
+  function usdExact(n) { return "$" + nfInt.format(Math.round(n || 0)); }
+  function amt(n) {
+    if (!isFinite(n)) return "—";
+    return new Intl.NumberFormat("en-US", { maximumFractionDigits: n < 1 ? 6 : 4 }).format(n);
+  }
+  function num(n) { return isFinite(n) ? nfInt.format(Math.round(n)) : "—"; }
+  function pct(n) { return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(n || 0) + "%"; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function short(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : "—"; }
+  function ago(ts) {
+    if (!ts) return "—";
+    var s = Math.max(0, Math.floor(Date.now() / 1000 - ts));
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + "m ago";
+    if (s < 86400) return Math.floor(s / 3600) + "h ago";
+    return Math.floor(s / 86400) + "d ago";
+  }
+  function duration(days) {
+    var m = (days || 0) * 1440;
+    if (m < 90) return Math.max(1, Math.round(m)) + " min";
+    if (m < 2880) return Math.round(m / 60) + " h";
+    return nf1.format(days) + " days";
+  }
+  function clockNow() {
+    var d = new Date();
+    return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + " UTC";
+  }
+
+  /* ---------------- artwork ---------------- */
+  var AV = ["#c8f542", "#a6c7ff", "#e8c6ff", "#ffd38a", "#8ee6d0", "#ffb3aa"];
+  function avColor(s) {
+    var h = 0; s = String(s || "?");
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return AV[h % AV.length];
+  }
+  function artUrl(a) {
+    if (!a) return null;
+    if (/^https?:\/\//i.test(a)) return a;
+    var m = String(a).match(/(baf[a-z0-9]{20,})/i) || String(a).match(/(Qm[1-9A-HJ-NP-Za-km-z]{40,})/);
+    return m ? (API + "?r=art&src=" + encodeURIComponent("ipfs://" + m[1])) : null;
+  }
+  function avHtml(sym, artwork, cls) {
+    var u = artUrl(artwork);
+    return '<div class="av' + (cls ? " " + cls : "") + '" style="background:' + avColor(sym) + '">' +
+      esc((sym || "?").slice(0, 1).toUpperCase()) +
+      (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</div>";
+  }
+
+  function api(params) {
+    return fetch(API + "?" + new URLSearchParams(params).toString()).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error(j && j.error ? j.error : "error " + r.status);
+        return j;
+      });
+    });
+  }
+
+  /* ---------------- line chart (Robinhood style) ---------------- */
+  // vals: numbers; opts: {W,H,color,base(optional value for dashed baseline),onScrub(i),onLeave()}
+  function lineChart(svg, vals, opts) {
+    var W = opts.W, H = opts.H, PADT = 14, PADB = 12;
+    var n = vals.length;
+    if (n < 2) { svg.innerHTML = ""; return; }
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if (opts.base != null) { mn = Math.min(mn, opts.base); mx = Math.max(mx, opts.base); }
+    if (opts.zero) mn = Math.min(0, mn);
+    if (mx - mn < 1e-12) { mx = mn + 1; }
+    function y(v) { return H - PADB - ((v - mn) / (mx - mn)) * (H - PADT - PADB); }
+    function x(i) { return (i * W) / (n - 1); }
+    var pts = vals.map(function (v, i) { return x(i).toFixed(1) + "," + y(v).toFixed(1); });
+    var lx = x(n - 1), ly = y(vals[n - 1]);
+    var base = opts.base != null
+      ? '<line x1="0" x2="' + W + '" y1="' + y(opts.base).toFixed(1) + '" y2="' + y(opts.base).toFixed(1) +
+        '" stroke="#3a3f30" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>'
+      : '<line x1="0" x2="' + W + '" y1="' + (H - PADB) + '" y2="' + (H - PADB) +
+        '" stroke="#2c3222" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>';
+    svg.innerHTML = base +
+      '<polyline fill="none" stroke="' + opts.color + '" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="' + pts.join(" ") + '"/>' +
+      '<line class="sx" x1="0" x2="0" y1="0" y2="' + H + '" stroke="#5d6455" stroke-width="1" vector-effect="non-scaling-stroke" opacity="0"/>' +
+      '<circle class="pulse" cx="' + lx + '" cy="' + ly + '" r="11" fill="' + opts.color + '" opacity=".18"/>' +
+      '<circle class="dot" cx="' + lx + '" cy="' + ly + '" r="5" fill="' + opts.color + '"/>';
+    var sx = svg.querySelector(".sx"), dot = svg.querySelector(".dot"), pulse = svg.querySelector(".pulse");
+
+    function idx(ev) {
+      var r = svg.getBoundingClientRect();
+      return Math.max(0, Math.min(n - 1, Math.round(((ev.clientX - r.left) / r.width) * (n - 1))));
+    }
+    svg.onpointermove = function (ev) {
+      var i = idx(ev);
+      sx.setAttribute("x1", x(i)); sx.setAttribute("x2", x(i)); sx.setAttribute("opacity", "1");
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(vals[i])); pulse.setAttribute("opacity", "0");
+      if (opts.onScrub) opts.onScrub(i, (x(i) / W) * svg.getBoundingClientRect().width);
+    };
+    svg.onpointerleave = function () {
+      sx.setAttribute("opacity", "0");
+      dot.setAttribute("cx", lx); dot.setAttribute("cy", ly); pulse.setAttribute("opacity", ".18");
+      if (opts.onLeave) opts.onLeave();
+    };
+  }
+
+  /* ---------------- hero: creator payouts ---------------- */
+  var RANGE_LABEL = { 7: "Past week", 30: "Past month", 90: "Past 3 months" };
+
+  function renderHero() {
+    var s = state.series;
+    if (!s.length || !state.creatorTotal) return;
+    var fees = s.map(function (x) { return Number(x.fees) || 0; });
+    var sum = fees.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var share = state.creatorTotal / sum;
+    var cum = [], acc = 0;
+    fees.forEach(function (f) { acc += f * share; cum.push(acc); });
+
+    var from = state.range ? Math.max(0, s.length - state.range) : 0;
+    var win = cum.slice(from);
+    var gFrom = state.range ? from : Math.max(0, s.length - 7);
+    var gain = cum[cum.length - 1] - (gFrom > 0 ? cum[gFrom - 1] : 0);
+    var label = state.range ? RANGE_LABEL[state.range] : RANGE_LABEL[7];
+
+    function rest() {
+      $("h-big").textContent = usdExact(state.creatorTotal);
+      $("h-delta").innerHTML = "+" + usdExact(gain) + " <span>" + esc(label) + "</span>";
+      $("h-label").textContent = "Paid to Pons creators";
+    }
+    rest();
+    $("h-note").textContent = "Creator share of daily fees · " + DAY.format(new Date(s[from].t * 1000)) +
+      " – " + DAY.format(new Date(s[s.length - 1].t * 1000));
+
+    lineChart($("h-chart"), win, {
+      W: 700, H: 300, color: "#c8f542", zero: !state.range,
+      onScrub: function (i) {
+        var gi = from + i;
+        $("h-label").textContent = "Paid to creators by " + DATE.format(new Date(s[gi].t * 1000));
+        $("h-big").textContent = usdExact(cum[gi]);
+        $("h-delta").innerHTML = "+" + usdExact(fees[gi] * share) + " <span>that day</span>";
+      },
+      onLeave: rest
+    });
+  }
+
+  function renderVolume() {
+    if (!$("v-chart")) return; // sección quitada de la portada
+    var s = state.series;
+    if (!s.length) return;
+    var from = state.range ? Math.max(0, s.length - state.range) : 0;
+    var win = s.slice(from);
+    var vals = win.map(function (x) { return Number(x.volume) || 0; });
+    var max = Math.max.apply(null, vals), pi = vals.indexOf(max);
+    var note = "Peak " + usd(max) + " on " + DAY.format(new Date(win[pi].t * 1000)) +
+      " · today " + usd(vals[vals.length - 1]);
+    $("v-note").textContent = note;
+    var tip = $("v-tip");
+    lineChart($("v-chart"), vals, {
+      W: 700, H: 180, color: "#8e9583", zero: true,
+      onScrub: function (i, px) {
+        tip.textContent = DAY.format(new Date(win[i].t * 1000)) + " · " + usd(vals[i]);
+        tip.style.left = Math.max(70, Math.min(px, $("v-chart").getBoundingClientRect().width - 70)) + "px";
+        tip.classList.add("on");
+      },
+      onLeave: function () { tip.classList.remove("on"); }
+    });
+  }
+
+  /* ---------------- analytics ---------------- */
+  function loadAnalytics() {
+    api({ r: "analytics" }).then(function (d) {
+      var paid = (d.earnings && d.earnings.creatorUsd) || 0;
+      var tokens = (d.indexer && d.indexer.launchedTokens) || 0;
+      state.creatorTotal = paid;
+      $("s-tokens").textContent = num(tokens);
+      $("s-avg").textContent = tokens ? usd(paid / tokens) : "—";
+      var td = d.today || {};
+      if (td.launches != null) setTxt("t-launches", num(td.launches));
+      if (td.volumeUsd != null) setTxt("t-volume", usd(td.volumeUsd));
+      if (td.feesUsd != null) setTxt("t-fees", usd(td.feesUsd));
+      if (d.traders && d.traders["24h"] != null) $("t-traders").textContent = num(d.traders["24h"]);
+      state.series = d.series || [];
+      renderHero();
+      renderVolume();
+      refreshTopShare();
+    }).catch(function () {
+      $("h-big").textContent = "—";
+      $("h-delta").innerHTML = "<span>Could not reach the Pons API.</span>";
+    });
+  }
+  function refreshTopShare() {
+    if (state.lbTotal && state.creatorTotal) setTxt("s-top", pct((state.lbTotal / state.creatorTotal) * 100));
+  }
+
+  /* ---------------- tipo de par ---------------- */
+  var PAIR_NAME = { stock: "Stock", stable: "Stable", eth: "ETH", crypto: "Crypto" };
+  function pairTag(r) {
+    var k = r.pairClass || "crypto";
+    var sym = String(r.quoteSymbol || "?");
+    var label = k === "eth" ? sym : PAIR_NAME[k] + " · " + sym;
+    return '<em class="ptag ' + k + '">' + esc(label) + "</em>";
+  }
+  function byPair(rows, p) {
+    return p === "all" ? rows : rows.filter(function (r) { return r.pairClass === p; });
+  }
+  function earnedPill(r, cls) {
+    if (r.earningsKnown === false) return '<span class="' + cls + ' n" title="This token does not report creator earnings (older v1 launch)">No data</span>';
+    return '<span class="' + cls + (r.earnedUsd > 0 ? " g" : " n") + '">' + usdK(r.earnedUsd) + "</span>";
+  }
+
+  /* ---------------- top earners ---------------- */
+  function renderExample() {
+    var r = state.lbRows[0], el = $("hc-example");
+    if (!r || !el) return;
+    el.setAttribute("data-t", r.address);
+    el.innerHTML = '<div class="hc-k">Example · top earner</div>' +
+      '<div class="hc-row">' + avHtml(r.symbol, r.artwork) + '<div><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + "</span></div></div>" +
+      '<div class="hc-big g">' + usdExact(r.earnedUsd) + "</div>" +
+      '<div class="hc-sub">What its creator made, from ' + usd(r.volumeUsd) + " of trading and " + num(r.trades) + " trades.</div>" +
+      '<span class="hc-go">See how →</span>';
+  }
+
+  // tarjeta de alerta: lanzador en serie activo en los últimos lanzamientos
+  function renderAlert() {
+    var el = $("hc-alert");
+    if (!el || !state.feedRows.length) return;
+    var by = {};
+    state.feedRows.forEach(function (r) {
+      if ((r.launches || 0) >= 20 && (r.graduated || 0) === 0 && r.creator) {
+        var k = r.creator.toLowerCase();
+        by[k] = by[k] || { wallet: r.creator, launches: r.launches, n: 0 };
+        by[k].n++;
+      }
+    });
+    var top = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n; })[0];
+    if (top) {
+      el.className = "hcard alert";
+      el.removeAttribute("data-t");
+      el.removeAttribute("data-page");
+      el.setAttribute("data-w", top.wallet);
+      el.innerHTML = '<div class="hc-k">Heads up · serial launcher</div>' +
+        '<div class="hc-big r">' + num(top.launches) + " launched · 0 graduated</div>" +
+        '<div class="hc-sub">Wallet ' + esc(short(top.wallet)) + " is behind " + top.n + " of the last " + state.feedRows.length + " launches on Pons. None of its tokens ever graduated.</div>" +
+        '<span class="hc-go">See this creator →</span>';
+      return;
+    }
+    var hour = state.feedRows.filter(function (r) { return r.createdAt && Date.now() / 1000 - r.createdAt < 3600; }).length;
+    var first = state.feedRows.filter(function (r) { return r.launches === 1; }).length;
+    el.className = "hcard";
+    el.removeAttribute("data-w");
+    el.setAttribute("data-page", "explore");
+    el.setAttribute("data-tab", "new");
+    el.innerHTML = '<div class="hc-k">Right now</div>' +
+      '<div class="hc-big">' + hour + " new token" + (hour === 1 ? "" : "s") + " in the last hour</div>" +
+      '<div class="hc-sub">' + first + " of the last " + state.feedRows.length + " come from first-time creators. No serial launchers active.</div>" +
+      '<span class="hc-go">See the live feed →</span>';
+  }
+
+  function renderLbMini() {
+    var box = $("lb-mini");
+    if (!box) return;
+    box.innerHTML = state.lbRows.slice(0, 6).map(function (r) {
+      return '<div class="wl" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + " " + (r.trades >= 1e4 ? nf1.format(r.trades / 1e3) + "K" : num(r.trades)) + " trades</span></div>" +
+        earnedPill(r, "p") + "</div>";
+    }).join("") || '<div class="empty" style="padding:18px 20px">No data.</div>';
+  }
+
+  function loadLeaderboard() {
+    api({ r: "leaderboard", n: 25 }).then(function (d) {
+      state.lbRows = d.rows || [];
+      // "Top 15 share" se calcula siempre sobre los 15 primeros, aunque carguemos 25
+      state.lbTotal = state.lbRows.slice(0, 15).reduce(function (a, r) { return a + (r.earnedUsd || 0); }, 0);
+      $("lb-note").textContent = "of " + d.count + " largest";
+      renderLeaderboard();
+      renderLbMini();
+      renderExample();
+      refreshTopShare();
+      if (!$("simpage").hidden) renderSim();
+    }).catch(function () {
+      $("lb").innerHTML = '<div class="empty" style="padding:18px 20px">Could not load top earners.</div>';
+    });
+  }
+  function renderLeaderboard() {
+    var all = byPair(state.lbRows, state.lbPair);
+    var rows = state.lbAll ? all : all.slice(0, 6);
+    $("lb").innerHTML = rows.map(function (r) {
+      return '<div class="wl" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + " " + (r.trades >= 1e4 ? nf1.format(r.trades / 1e3) + "K" : num(r.trades)) + " trades</span></div>" +
+        earnedPill(r, "p") + "</div>";
+    }).join("") || '<div class="empty" style="padding:18px 20px">None in the top ' + state.lbRows.length + " right now.</div>";
+    var more = $("lb-more");
+    more.hidden = all.length <= 6;
+    more.textContent = state.lbAll ? "Show less" : "See all " + all.length + " →";
+  }
+
+  /* ---------------- trending ---------------- */
+  function loadTrending() {
+    api({ r: "trending", n: 8 }).then(function (d) {
+      state.trendRows = d.rows || [];
+      renderTrending();
+      renderTrendMini();
+    }).catch(function () {
+      $("trend").innerHTML = '<div class="empty">Could not load what\'s trending.</div>';
+    });
+  }
+  function renderTrendMini() {
+    if (!$("trend-mini")) return;
+    var rows = state.trendRows.slice(0, 4);
+    $("trend-mini").innerHTML = rows.map(function (r) {
+      return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + " " + usd(r.marketCapUsd) + " cap</span></div>" +
+        earnedPill(r, "pill") + "</div>";
+    }).join("") || '<div class="empty">Nothing to show right now.</div>';
+  }
+  function renderFeedMini() {
+    if (!$("feed-mini")) return;
+    var rows = state.feedRows.slice(0, 6);
+    $("feed-mini").innerHTML = rows.map(function (r) {
+      var sub = pairTag(r) + " " + [creatorKind(r), ago(r.createdAt)].filter(Boolean).join(" · ");
+      return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + sub + "</span></div>" + creatorPill(r) + "</div>";
+    }).join("") || '<div class="empty">No launches right now.</div>';
+  }
+  function renderTrending() {
+    var rows = byPair(state.trendRows, state.trendPair).slice(0, 6);
+    $("trend").innerHTML = rows.map(function (r, i) {
+      return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + " " + usd(r.marketCapUsd) + " market cap</span></div>" +
+        '<div class="meta">' + (r.earningsKnown === false ? "" : usd(r.volumeUsd) + " volume") + "</div>" +
+        earnedPill(r, "pill") + "</div>";
+    }).join("") || '<div class="empty">No ' + (PAIR_NAME[state.trendPair] || "").toLowerCase() + "-paired tokens among the biggest right now.</div>";
+  }
+
+  /* ---------------- feed ---------------- */
+  function creatorPill(r) {
+    var n = r.launches, g = r.graduated || 0;
+    if (n == null) return '<span class="pill n">—</span>';
+    if (n >= 20) return '<span class="pill r">' + num(n) + " launched · " + num(g) + " grad</span>";
+    if (g > 0) return '<span class="pill g">' + g + "/" + n + " graduated</span>";
+    if (n === 1) return '<span class="pill n">New creator</span>';
+    return '<span class="pill n">' + n + " launched · 0 grad</span>";
+  }
+  function creatorKind(r) {
+    var n = r.launches;
+    if (n == null) return "";
+    if (n === 1) return "First launch";
+    if (n >= 20) return "Serial launcher";
+    var sfx = n === 2 ? "nd" : n === 3 ? "rd" : "th";
+    return n + sfx + " launch";
+  }
+  function renderFeed() {
+    var rows = byPair(state.feedRows, state.feedPair), f = state.feedFilter;
+    if (f === "serial") rows = rows.filter(function (r) { return (r.launches || 0) >= 20; });
+    else if (f === "first") rows = rows.filter(function (r) { return r.launches === 1; });
+    else if (f === "grad") rows = rows.filter(function (r) { return (r.graduated || 0) > 0; });
+
+    var total = rows.length;
+    if (!state.feedAll) rows = rows.slice(0, 8);
+    var fm = $("feed-more");
+    fm.hidden = total <= 8;
+    fm.textContent = state.feedAll ? "Show less" : "Show all " + total + " →";
+    $("feed").innerHTML = rows.map(function (r) {
+      var sub = pairTag(r) + " " + [creatorKind(r), ago(r.createdAt), r.taxPct ? "tax " + pct(r.taxPct) : ""]
+        .filter(Boolean).join(" · ");
+      var meta = r.stage === "graduated" ? "Graduated" :
+        (r.progress >= 1 ? Math.round(r.progress) + "% to grad" : num(r.trades) + " trades");
+      return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + sub + "</span></div>" +
+        '<div class="meta">' + meta + "</div>" + creatorPill(r) + "</div>";
+    }).join("") || '<div class="empty">Nothing matches this filter right now.</div>';
+  }
+  function loadFeed() {
+    api({ r: "feed", n: 20 }).then(function (d) {
+      state.feedRows = d.rows || [];
+      renderFeed();
+      renderFeedMini();
+      renderAlert();
+      var serial = state.feedRows.filter(function (r) { return (r.launches || 0) >= 20; }).length;
+      $("feed-note").textContent = "The " + state.feedRows.length + " newest tokens, next to their creator's record. " +
+        serial + " come from serial launchers.";
+      $("hdr-updated").textContent = "Updated " + clockNow();
+    }).catch(function () {
+      $("feed").innerHTML = '<div class="empty">Could not load the feed.</div>';
+    });
+  }
+
+  /* ---------------- simulator ---------------- */
+  // slider 0..1000 -> $1K .. $10M en escala logarítmica
+  var SIM_MIN = 1e3, SIM_DEC = 4;
+  function simVolume(v) { return SIM_MIN * Math.pow(10, (v / 1000) * SIM_DEC); }
+  function simSlider(vol) { return Math.round((Math.log10(Math.max(SIM_MIN, vol) / SIM_MIN) / SIM_DEC) * 1000); }
+  function niceVol(v) {
+    // redondeo amable para que la cifra no parezca aleatoria
+    var p = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+    return Math.round(v / p) * p;
+  }
+  function simState() {
+    var tax = Number($("sim-tax").value);
+    var vol = niceVol(simVolume(Number($("sim-vol").value)));
+    return { tax: tax, vol: vol, rate: 0.007 + tax / 100 };
+  }
+
+  function renderSim() {
+    var s = simState(), keep = s.vol * s.rate;
+    $("sim-tax-v").textContent = pct(s.tax);
+    $("sim-vol-v").textContent = usdExact(s.vol);
+    $("sim-out").textContent = usdExact(keep);
+    $("sim-sub").textContent = "On " + usdExact(s.vol) + " of volume at a " + pct(s.tax) + " creator tax";
+    $("sr-vol").textContent = usdExact(s.vol);
+    $("sr-fee").textContent = usdExact(s.vol * 0.007);
+    $("sr-taxp").textContent = pct(s.tax);
+    $("sr-tax").textContent = usdExact(s.vol * s.tax / 100);
+    $("sr-keep").textContent = usdExact(keep);
+    $("sim-presets").querySelectorAll("button").forEach(function (b) {
+      b.classList.toggle("on", Number(b.getAttribute("data-tax")) === s.tax);
+    });
+
+    $("sim-need").innerHTML = [100, 1000, 10000, 100000].map(function (goal) {
+      return '<div><div class="k">To make ' + usdK(goal) + '</div><div class="v">' + usd(goal / s.rate) + "</div></div>";
+    }).join("");
+    $("sim-need-sub").textContent = "At a " + pct(s.tax) + " creator tax you keep " + pct(s.rate * 100) + " of every trade.";
+
+    drawSimChart(s);
+    renderSimRank(keep);
+  }
+
+  // curva ganancias vs volumen (x logarítmica), con el punto actual
+  function drawSimChart(s) {
+    var svg = $("sim-chart"), W = 700, H = 260, PADT = 16, PADB = 14, N = 120;
+    var maxKeep = simVolume(1000) * s.rate;
+    function x(vol) { return (Math.log10(vol / SIM_MIN) / SIM_DEC) * W; }
+    function y(k) { return H - PADB - (Math.sqrt(k / maxKeep)) * (H - PADT - PADB); } // raíz para que se vea la parte baja
+    var pts = [];
+    for (var i = 0; i <= N; i++) {
+      var v = simVolume((i / N) * 1000);
+      pts.push(x(v).toFixed(1) + "," + y(v * s.rate).toFixed(1));
+    }
+    var cx = x(s.vol), cy = y(s.vol * s.rate);
+    svg.innerHTML =
+      '<line x1="0" x2="' + W + '" y1="' + (H - PADB) + '" y2="' + (H - PADB) + '" stroke="#2c3222" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>' +
+      '<polyline fill="none" stroke="#c8f542" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="' + pts.join(" ") + '"/>' +
+      '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="0" y2="' + H + '" stroke="#5d6455" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+      '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="11" fill="#c8f542" opacity=".18"/>' +
+      '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5" fill="#c8f542"/>';
+  }
+
+  function renderSimRank(keep) {
+    var box = $("sim-rank");
+    if (!state.lbRows.length) return;
+    var rows = state.lbRows.slice(0, 15);
+    var pos = rows.filter(function (r) { return r.earnedUsd > keep; }).length;
+    var mine = { you: true, earnedUsd: keep };
+    var list = rows.slice();
+    list.splice(pos, 0, mine);
+    // mostrar una ventana alrededor de tu posición
+    var start = Math.max(0, Math.min(pos - 2, list.length - 5)), win = list.slice(start, start + 5);
+    box.innerHTML = win.map(function (r, i) {
+      var rank = start + i + 1;
+      if (r.you) {
+        return '<div class="row" style="cursor:default"><div class="av" style="background:#e9ecdf">★</div>' +
+          '<div class="nm"><b style="color:var(--accent)">Your token</b><span>#' + rank + " of " + (rows.length + 1) + "</span></div>" +
+          '<div class="meta"></div><span class="pill g">' + usdExact(r.earnedUsd) + "</span></div>";
+      }
+      return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>#" + rank + " · " + usd(r.volumeUsd) + " volume</span></div>" +
+        '<div class="meta">' + pct(r.taxPct) + " tax</div>" +
+        '<span class="pill n">' + usdExact(r.earnedUsd) + "</span></div>";
+    }).join("");
+    $("sim-rank-sub").textContent = pos >= rows.length
+      ? "Below the top " + rows.length + " tokens we track. The #" + rows.length + " made " + usdExact(rows[rows.length - 1].earnedUsd) + "."
+      : pos === 0 ? "That would beat every token we track." : "You'd land at #" + (pos + 1) + " among the top-earning tokens we track.";
+  }
+
+  function simLink() {
+    var s = simState();
+    return location.origin + "/simulator?tax=" + s.tax + "&vol=" + s.vol;
+  }
+  function showExplore(push, tab) {
+    detail.hidden = true; detail.innerHTML = "";
+    $("home").hidden = true;
+    $("simpage").hidden = true;
+    $("methpage").hidden = true;
+    $("explorepage").hidden = true;
+    $("explorepage").hidden = false;
+    document.body.className = "home on-explore";
+    if (tab) setXTab(tab);
+    if (push) history.pushState(null, "", "/explore" + (tab && tab !== "trend" ? "?tab=" + tab : ""));
+    document.title = "Explore · Pons Pays";
+    window.scrollTo(0, 0);
+  }
+  function setXTab(tab) {
+    $("xtabs").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-x") === tab); });
+    document.querySelectorAll(".xpanel").forEach(function (p) { p.hidden = p.getAttribute("data-x") !== tab; });
+  }
+
+  function showMeth(push) {
+    detail.hidden = true; detail.innerHTML = "";
+    $("home").hidden = true;
+    $("simpage").hidden = true;
+    $("methpage").hidden = false;
+    $("explorepage").hidden = true;
+    document.body.className = "home on-meth";
+    if (push) history.pushState(null, "", "/how-it-works");
+    document.title = "How it works · Pons Pays";
+    window.scrollTo(0, 0);
+  }
+
+  function showSim(push) {
+    detail.hidden = true; detail.innerHTML = "";
+    $("home").hidden = true;
+    $("simpage").hidden = false;
+    $("methpage").hidden = true;
+    $("explorepage").hidden = true;
+    document.body.className = "home on-sim";
+    if (push) history.pushState(null, "", "/simulator");
+    var p = new URLSearchParams(location.search);
+    if (p.get("tax") != null && isFinite(p.get("tax"))) $("sim-tax").value = Math.min(10, Math.max(0, Number(p.get("tax"))));
+    if (p.get("vol") != null && isFinite(p.get("vol"))) $("sim-vol").value = simSlider(Number(p.get("vol")));
+    renderSim();
+    document.title = "What would you make? · Pons Pays";
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- routing ---------------- */
+  var detail = $("detail");
+  var shareAction = null, copyAction = null;
+
+  function showHome(push) {
+    detail.hidden = true; detail.innerHTML = "";
+    $("simpage").hidden = true;
+    $("methpage").hidden = true;
+    $("explorepage").hidden = true;
+    $("home").hidden = false;
+    document.body.className = "home";
+    if (push) history.pushState(null, "", "/");
+  }
+  function showDetail(html) {
+    $("home").hidden = true;
+    $("simpage").hidden = true;
+    $("methpage").hidden = true;
+    $("explorepage").hidden = true;
+    detail.hidden = false;
+    shareAction = null; copyAction = null;
+    detail.innerHTML = html;
+    document.body.className = "detail";
+    window.scrollTo(0, 0);
+  }
+  function detailError(title, msg) {
+    showDetail('<div class="page"><main>' + backHtml() + '<div class="err"><b>' + esc(title) + "</b>" + esc(msg) + "</div></main></div>");
+    bindBack();
+  }
+  function backHtml() {
+    return '<button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>';
+  }
+  function bindBack() {
+    var b = $("back");
+    if (b) b.addEventListener("click", function () { showHome(true); });
+  }
+
+  function lookup(raw) {
+    var term = String(raw || "").trim();
+    if (!term) return;
+    if (/^0x[0-9a-fA-F]{40}$/.test(term)) return openToken(term, true);
+    if (/^@[A-Za-z0-9_.-]{2,32}$/.test(term)) return showIdentity(term.slice(1));
+    // cualquier otro texto: buscar tokens por nombre o ticker
+    return showTokenSearch(term.slice(0, 40));
+  }
+
+  /* ---------------- enlaces del token (web, X, Telegram…) ---------------- */
+  var SOCIAL_ICON = {
+    website: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    twitter: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.3l-7.2 8.2L22.3 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16h1.8L6.7 4.9H4.8z"/></svg>',
+    telegram: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6z"/></svg>',
+    discord: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1a15.7 15.7 0 0 0-5.6 0L8.7 4a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>',
+    farcaster: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14v18h-3v-8a4 4 0 0 0-8 0v8H5z"/></svg>'
+  };
+  // Los enlaces los escribe el creador del token: solo aceptamos https y mostramos el dominio real.
+  function safeUrl(u) {
+    var s = String(u || "").trim();
+    if (!s) return null;
+    // "vestfloor.ai" sin esquema -> https://vestfloor.ai ; javascript:, data:, etc. quedan fuera
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s) && /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(s)) s = "https://" + s;
+    try { var x = new URL(s); return (x.protocol === "https:" || x.protocol === "http:") ? x : null; } catch (_) { return null; }
+  }
+  function socialsHtml(s) {
+    s = s || {};
+    var out = [];
+    var web = safeUrl(s.website);
+    if (web) out.push(["website", web.href, web.hostname.replace(/^www\./, "")]);
+    var tw = safeUrl(s.twitter);
+    if (tw) { var h = tw.pathname.split("/").filter(Boolean)[0]; out.push(["twitter", tw.href, h ? "@" + h : "X"]); }
+    var tg = safeUrl(s.telegram);
+    if (tg) out.push(["telegram", tg.href, "Telegram"]);
+    var dc = safeUrl(s.discord);
+    if (dc) out.push(["discord", dc.href, "Discord"]);
+    var fc = safeUrl(s.farcaster);
+    if (fc) out.push(["farcaster", fc.href, "Farcaster"]);
+    if (!out.length) return '<div class="socials none">No website or socials listed</div>';
+    return '<div class="socials">' + out.map(function (o) {
+      return '<a class="soc" href="' + esc(o[1]) + '" target="_blank" rel="noopener noreferrer nofollow">' + SOCIAL_ICON[o[0]] + "<span>" + esc(o[2]) + "</span></a>";
+    }).join("") + "</div>";
+  }
+
+  /* ---------------- búsqueda de tokens por nombre ---------------- */
+  function showTokenSearch(term) {
+    showDetail('<div class="page"><main>' + backHtml() + '<div class="loading-big">Searching "' + esc(term) + '"…</div></main></div>');
+    bindBack();
+    api({ r: "search", q: term }).then(function (d) {
+      var rows = (d && d.rows) || [];
+      if (!rows.length) {
+        return detailError("No tokens found", 'Nothing on Pons matches "' + term + '". Try the ticker, the 0x address, or @username for a creator.');
+      }
+      if (rows.length === 1) return openToken(rows[0].address, true);
+      showDetail('<div class="page"><main>' + backHtml() +
+        '<div class="label">Search</div><div class="big" style="font-size:40px">"' + esc(term) + '"</div>' +
+        '<div class="sub">' + rows.length + " tokens match. Lots of tokens share a name, so check the logo and market cap.</div>" +
+        '<div style="margin-top:18px">' +
+        rows.map(function (r) {
+          return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
+            '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + " " + esc(r.name) + " · " + ago(r.createdAt) + "</span></div>" +
+            '<div class="meta">' + usd(r.marketCapUsd) + " cap</div>" +
+            '<span class="pill ' + (r.stage === "graduated" ? "g" : "n") + '">' + (r.stage === "graduated" ? "Graduated" : "On curve") + "</span></div>";
+        }).join("") + "</div></main></div>");
+      bindBack();
+      document.title = "Search: " + term + " · Pons Pays";
+    }).catch(function (e) { detailError("Search failed", e.message); });
+  }
+
+  function openToken(a, push) {
+    if (push) history.pushState(null, "", "/t/" + a);
+    showToken(a);
+  }
+  function openCreator(w, push) {
+    if (push) history.pushState(null, "", "/c/" + w);
+    showCreator(w);
+  }
+
+  function route() {
+    var qParam = new URLSearchParams(location.search).get("q");
+    if (location.pathname === "/" && qParam) return lookup(qParam);
+    if (location.pathname === "/simulator") return showSim(false);
+    if (location.pathname === "/how-it-works" || location.pathname === "/methodology") return showMeth(false);
+    if (location.pathname === "/explore") return showExplore(false, new URLSearchParams(location.search).get("tab") || "trend");
+    var pm = location.pathname.match(/^\/([tc])\/(0x[0-9a-fA-F]{40})$/);
+    var params = new URLSearchParams(location.search);
+    var t = params.get("t"), c = params.get("c");
+    if (pm) { if (pm[1] === "t") t = pm[2]; else c = pm[2]; }
+    if (t && /^0x[0-9a-fA-F]{40}$/.test(t)) return showToken(t);
+    if (c) {
+      if (/^0x[0-9a-fA-F]{40}$/.test(c)) return showCreator(c);
+      return showIdentity(c.replace(/^@/, ""));
+    }
+    showHome(false);
+  }
+
+  /* ---------------- token page ---------------- */
+  var tokenCtx = null;
+
+  function showToken(address) {
+    showDetail('<div class="page"><main>' + backHtml() + '<div class="loading-big">Loading token…</div></main></div>');
+    bindBack();
+    api({ r: "token", a: address }).then(function (d) {
+      var t = d.token || {}, peak = d.peak, h = d.creatorHistory;
+      var rate = 0.007 + (t.taxPct || 0) / 100;
+      var pts = (peak && peak.points ? peak.points : []).filter(function (p) { return p.c > 0; });
+      var first = pts[0], last = pts[pts.length - 1];
+      var chg = first && last ? (last.c / first.c - 1) * 100 : null;
+      var spanDays = first && last ? Math.max(1, Math.round((last.t - first.t) / 86400)) : 0;
+      var down = chg != null && chg < 0;
+      tokenCtx = { t: t, peak: peak, pts: pts, range: 0 };
+
+      var serial = h && h.launches >= 20 && (h.graduated || 0) === 0;
+      var hit = h && h.launches ? Math.round(((h.graduated || 0) / h.launches) * 100) : 0;
+
+      var stats = [
+        ["Real volume", usd(t.volumeUsd)],
+        ["Trades", num(t.trades)],
+        ["Creator tax", pct(t.taxPct)],
+        ["Market cap", usd(t.marketCapUsd)],
+        ["Launched", t.createdAt ? DATE.format(new Date(t.createdAt * 1000)) : "—"],
+        t.graduatedAt ? ["Time to graduate", duration(t.daysToGraduate), "g"] : ["Status", "On the curve"],
+        peak && peak.multiple > 1.02
+          ? ["Peak", "×" + nf2.format(peak.multiple) + (peak.coversLaunch ? "" : " <small>partial</small>"), "g", true]
+          : ["Peak", "—"],
+        ["Volume for $1K", usd(1000 / rate) + " <small>volume</small>", "", true]
+      ];
+
+      var html =
+        '<div class="page"><main>' + backHtml() +
+          '<div class="tk tk-xl">' + avHtml(t.symbol, t.artwork, "xl") +
+            '<div class="nm"><b>' + esc(t.symbol) + "</b><span>" + pairTag(t) + " " + esc(t.name) + "</span></div>" +
+            '<span class="badge' + (t.stage === "graduated" ? " g" : "") + '">' + (t.stage === "graduated" ? "Graduated" : "On curve") + "</span></div>" +
+          socialsHtml(t.socials) +
+          '<div class="label" id="t-label">The creator made</div>' +
+          '<div class="big" id="t-big">' + usdExact(t.earnedUsd) + "</div>" +
+          '<div class="sub" id="t-sub"></div>' +
+          (pts.length > 2
+            ? '<div class="chart"><svg id="t-chart" viewBox="0 0 700 280" preserveAspectRatio="none" aria-label="Price"></svg></div>' +
+              '<div class="ranges' + (down ? " dn" : "") + '" id="t-ranges">' +
+                '<button data-r="24">1D</button><button data-r="168">1W</button><button data-r="720">1M</button><button data-r="0" class="on">ALL</button>' +
+                '<span class="note">Price in ' + esc(t.quoteSymbol) + " · hourly" + (peak && !peak.coversLaunch ? " · latest 1,000 h" : "") + "</span></div>"
+            : '<div class="ranges"><span class="note" style="margin-left:0">No price history yet.</span></div>') +
+          "<h2>Stats</h2>" +
+          '<div class="stats">' + stats.map(function (s) {
+            return '<div><div class="k">' + s[0] + '</div><div class="v ' + (s[2] || "") + '">' + (s[3] ? s[1] : esc(s[1])) + "</div></div>";
+          }).join("") + "</div>" +
+          "<h2>How the creator got paid</h2>" +
+          '<p class="about">The creator keeps <b>0.70% of every trade</b> plus <b>100% of their ' + pct(t.taxPct) + ' creator tax</b>. ' +
+            "Buys and sells both count. " +
+            (down ? "That's how a creator gets paid while the price falls: what pays is volume, not price."
+                  : "What pays is volume, not price.") +
+          "</p>" +
+        "</main>" +
+        "<aside><div class=\"side-stick\">" +
+          '<div class="panel"><h3>Breakdown</h3>' +
+            '<div class="ln"><span>Real volume</span><b>' + usdExact(t.volumeUsd) + "</b></div>" +
+            '<div class="ln"><span>Fee share · 0.70%</span><b>' + usdExact(t.volumeUsd * 0.007) + "</b></div>" +
+            '<div class="ln"><span>Creator tax · ' + pct(t.taxPct) + "</span><b>" + usdExact(t.volumeUsd * (t.taxPct || 0) / 100) + "</b></div>" +
+            '<div class="ln tot"><span>Creator made</span><b>' + usdExact(t.earnedUsd) + "</b></div>" +
+            '<div class="ln" style="padding-top:2px"><span></span><span style="font-size:12px;color:var(--dim)">' + amt(t.earned) + " " + esc(t.quoteSymbol) + "</span></div>" +
+            '<button class="cta" id="d-share">Share image</button>' +
+            '<button class="cta2 main" id="d-link">Copy link</button>' +
+            '<div class="ghosts"><button class="cta2" id="d-text">Copy text</button><button class="cta2" id="d-addr">Copy address</button></div>' +
+          "</div>" +
+          '<div class="panel who"><div class="k">Launched by</div>' +
+            '<div class="addr">' + esc(short(t.creator)) + "</div>" +
+            (h ? '<div class="rec"><span><b>' + num(h.launches) + "</b><i>launched</i></span>" +
+                  '<span class="' + ((h.graduated || 0) > 0 ? "g" : "r") + '"><b>' + num(h.graduated || 0) + "</b><i>graduated</i></span>" +
+                  '<span class="' + (hit > 0 ? "g" : "r") + '"><b>' + hit + "%</b><i>success rate</i></span></div>" : "") +
+            (serial ? '<div class="warn">Serial launcher: ' + num(h.launches) + " tokens, none graduated.</div>" : "") +
+            '<button class="cta2" id="d-creator" style="text-align:left;padding:12px 0 0">View creator →</button>' +
+          "</div>" +
+        "</div></aside></div>";
+
+      showDetail(html);
+      bindBack();
+
+      function subDefault() {
+        var s = "Market cap " + usd(t.marketCapUsd);
+        if (chg != null) s += ' · price <span class="' + (down ? "dn" : "up") + '">' + (chg >= 0 ? "+" : "−") + nf1.format(Math.abs(chg)) + "%</span> past " + spanDays + " days";
+        $("t-sub").innerHTML = s;
+        $("t-label").textContent = "The creator made";
+      }
+      subDefault();
+
+      function drawPrice() {
+        if (pts.length < 3) return;
+        var r = tokenCtx.range, win = r ? pts.slice(-r) : pts;
+        if (win.length < 2) win = pts;
+        var vals = win.map(function (p) { return p.c; });
+        var wDown = vals[vals.length - 1] < vals[0];
+        var color = wDown ? "#ff6b5a" : "#c8f542";
+        $("t-ranges").classList.toggle("dn", wDown);
+        lineChart($("t-chart"), vals, {
+          W: 700, H: 280, color: color, base: vals[0],
+          onScrub: function (i) {
+            var p = win[i], m = first ? p.c / first.c : 0;
+            $("t-label").textContent = HOUR.format(new Date(p.t * 1000)) + " UTC";
+            $("t-sub").innerHTML = nf2.format(m) + "× the first price shown · " + usd(p.v * (t.quoteUsd || 1)) + " traded that hour";
+          },
+          onLeave: subDefault
+        });
+      }
+      drawPrice();
+      var rg = $("t-ranges");
+      if (rg) rg.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          rg.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+          b.classList.add("on");
+          tokenCtx.range = Number(b.getAttribute("data-r"));
+          drawPrice();
+        });
+      });
+
+      var link = location.origin + "/t/" + t.address;
+      shareAction = function () { return makeTokenCard(t, pts); };
+      document.body.classList.add("has-cta");
+      copyAction = function (el) { copy(link, el); };
+      $("d-share").addEventListener("click", function () { shareAction().catch(cardErr); });
+      $("d-link").addEventListener("click", function () { copy(link, this); });
+      $("d-text").addEventListener("click", function () { copy(tokenText(t), this); });
+      $("d-addr").addEventListener("click", function () { copy(t.address, this); });
+      $("d-creator").addEventListener("click", function () { openCreator(t.feeWallet || t.creator, true); });
+      document.title = t.symbol + ": the creator made " + usdExact(t.earnedUsd) + " · Pons Pays";
+    }).catch(function (e) { detailError("Could not load that token", e.message); });
+  }
+
+  function tokenText(t) {
+    var rate = 0.007 + t.taxPct / 100;
+    return [
+      t.symbol + " (" + t.name + ") · " + t.quoteSymbol + " pair", "",
+      "The creator made " + usdExact(t.earnedUsd) + " (" + amt(t.earned) + " " + t.quoteSymbol + ")",
+      "Real volume: " + usd(t.volumeUsd) + " · " + num(t.trades) + " trades",
+      "Creator tax: " + pct(t.taxPct),
+      t.graduatedAt ? "Graduated in " + duration(t.daysToGraduate) : "Still on the curve", "",
+      "$1,000 here needs " + usd(1000 / rate) + " of volume.",
+      "via ponspays"
+    ].join("\n");
+  }
+
+  /* ---------------- creator page ---------------- */
+  function showCreator(wallet) {
+    showDetail('<div class="page"><main>' + backHtml() + '<div class="loading-big">Loading creator…</div></main></div>');
+    bindBack();
+    api({ r: "profile", a: wallet }).then(function (p) {
+      var id = p.identity || {}, st = p.stats || {}, rows = p.launches || [];
+      var name = id.username ? "@" + id.username : short(p.address);
+      var launched = st.launched || rows.length, grad = st.graduated || 0;
+      var serial = launched >= 20 && grad === 0;
+
+      var html =
+        '<div class="page"><main>' + backHtml() +
+          '<div class="tk">' + avHtml(name.replace(/^@/, ""), id.avatarUrl || (rows[0] && rows[0].artwork), "lg") +
+            '<div class="nm"><b>' + esc(name) + "</b><span>" + esc(short(p.address)) + "</span></div>" +
+            '<span class="badge' + (grad ? " g" : "") + '">' + num(launched) + " launched · " + num(grad) + " grad</span></div>" +
+          '<div class="label">This creator has made</div>' +
+          '<div class="big">' + usdExact(p.totalEarnedUsd) + "</div>" +
+          '<div class="sub">Across ' + rows.length + " token" + (rows.length === 1 ? "" : "s") + " with data" +
+            (serial ? ' · <span class="dn">serial launcher, none graduated</span>' : "") + "</div>" +
+          "<h2>Tokens</h2>" +
+          '<div class="h2sub">Ranked by how much each one made them.</div>' +
+          (rows.length ? rows.map(function (t) {
+            return '<div class="row" data-t="' + esc(t.address) + '">' + avHtml(t.symbol, t.artwork) +
+              '<div class="nm"><b>' + esc(t.symbol) + "</b><span>" + esc(t.quoteSymbol) + " · tax " + pct(t.taxPct) + " · " +
+                (t.stage === "graduated" ? "graduated" : "on curve") + "</span></div>" +
+              '<div class="meta">' + usd(t.volumeUsd) + " volume</div>" +
+              '<span class="pill ' + (t.earnedUsd > 0 ? "g" : "n") + '">' + usdExact(t.earnedUsd) + "</span></div>";
+          }).join("") : '<div class="empty">No launches found.</div>') +
+        "</main>" +
+        '<aside><div class="side-stick"><div class="panel"><h3>Summary</h3>' +
+          '<div class="ln"><span>Launched</span><b>' + num(launched) + "</b></div>" +
+          '<div class="ln"><span>Graduated</span><b>' + num(grad) + "</b></div>" +
+          '<div class="ln"><span>Hit rate</span><b>' + (launched ? Math.round((grad / launched) * 100) : 0) + "%</b></div>" +
+          '<div class="ln tot"><span>Total made</span><b>' + usdExact(p.totalEarnedUsd) + "</b></div>" +
+          '<button class="cta" id="d-share">Share image</button>' +
+          '<button class="cta2 main" id="d-link">Copy link</button>' +
+          '<div class="ghosts"><button class="cta2" id="d-text">Copy summary</button><button class="cta2" id="d-addr">Copy address</button></div>' +
+        "</div></div></aside></div>";
+
+      showDetail(html);
+      bindBack();
+      var link = location.origin + "/c/" + (p.address || wallet);
+      shareAction = function () { return makeCreatorCard(p, name); };
+      document.body.classList.add("has-cta");
+      copyAction = function (el) { copy(link, el); };
+      $("d-share").addEventListener("click", function () { shareAction().catch(cardErr); });
+      $("d-link").addEventListener("click", function () { copy(link, this); });
+      $("d-text").addEventListener("click", function () { copy(creatorText(name, p), this); });
+      $("d-addr").addEventListener("click", function () { copy(p.address || wallet, this); });
+      document.title = name + " has earned " + usdExact(p.totalEarnedUsd) + " · Pons Pays";
+    }).catch(function (e) { detailError("Could not load that creator", e.message); });
+  }
+
+  function creatorText(name, p) {
+    var rows = p.launches || [], st = p.stats || {};
+    return name + " on Pons\n" +
+      "earned " + usdExact(p.totalEarnedUsd) + " in creator fees\n" +
+      (st.launched || rows.length) + " launched · " + (st.graduated || 0) + " graduated\n" +
+      rows.slice(0, 4).map(function (t) { return "· " + t.symbol + " " + usdExact(t.earnedUsd); }).join("\n") +
+      "\nvia ponspays";
+  }
+
+  function showIdentity(name) {
+    showDetail('<div class="page"><main>' + backHtml() + '<div class="loading-big">Searching @' + esc(name) + "…</div></main></div>");
+    bindBack();
+    api({ r: "identity", q: name }).then(function (d) {
+      var results = (d && d.results) || [];
+      if (!results.length) return detailError("Nobody found", 'No creator matches "' + name + '".');
+      if (results.length === 1) return openCreator(results[0].wallet, true);
+      showDetail('<div class="page"><main>' + backHtml() +
+        '<div class="label">Search</div><div class="big">@' + esc(name) + "</div>" +
+        '<div class="sub">' + results.length + " creators match</div><h2>Matches</h2>" +
+        results.slice(0, 10).map(function (r) {
+          return '<div class="row" data-w="' + esc(r.wallet) + '">' + avHtml(r.username, r.avatarUrl) +
+            '<div class="nm"><b>@' + esc(r.username) + "</b><span>" + esc(short(r.wallet)) + "</span></div>" +
+            '<div class="meta"></div><span class="pill n">View</span></div>';
+        }).join("") + "</main></div>");
+      bindBack();
+    }).catch(function (e) { detailError("Could not search", e.message); });
+  }
+
+  /* ---------------- clipboard ---------------- */
+  function copy(text, el) {
+    navigator.clipboard.writeText(text).then(function () {
+      if (!el) return;
+      var old = el.textContent;
+      el.textContent = "Copied";
+      setTimeout(function () { el.textContent = old; }, 1400);
+    });
+  }
+  function cardErr(e) { alert("Could not build the image: " + e.message); }
+
+  /* ---------------- share cards (canvas) ---------------- */
+  var SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif';
+  function cardBase(x, W, H) {
+    x.fillStyle = "#0a0b08"; x.fillRect(0, 0, W, H);
+    // logo
+    x.save(); x.translate(96, 92); x.scale(64 / 64, 64 / 64);
+    x.fillStyle = "#c8f542";
+    if (x.roundRect) { x.beginPath(); x.roundRect(0, 0, 64, 64, 15); x.fill(); } else x.fillRect(0, 0, 64, 64);
+    x.fillStyle = "#0a0b08"; x.fill(new Path2D("M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z"));
+    x.restore();
+    x.fillStyle = "#e9ecdf"; x.font = "600 34px " + SANS; x.fillText("Pons Pays", 180, 136);
+    x.fillStyle = "#5d6455"; x.font = "400 26px " + SANS; x.textAlign = "right";
+    x.fillText(DATE.format(new Date()), W - 96, 136); x.textAlign = "left";
+  }
+  function cardLines(x, W, y, lines) {
+    lines.forEach(function (l) {
+      x.fillStyle = "#1c2016"; x.fillRect(96, y - 40, W - 192, 2);
+      x.fillStyle = "#8e9583"; x.font = "400 30px " + SANS; x.textAlign = "left"; x.fillText(l[0], 96, y);
+      x.fillStyle = l[2] ? "#c8f542" : "#e9ecdf"; x.font = "500 30px " + SANS; x.textAlign = "right"; x.fillText(l[1], W - 96, y);
+      x.textAlign = "left"; y += 80;
+    });
+    return y;
+  }
+  function cardSave(c, name) {
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (blob) {
+        if (!blob) return reject(new Error("empty canvas"));
+        var url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        resolve();
+      }, "image/png");
+    });
+  }
+  function makeTokenCard(t, pts) {
+    try {
+      var W = 1080, H = 1350, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      var x = c.getContext("2d");
+      cardBase(x, W, H);
+      x.fillStyle = "#e9ecdf"; x.font = "600 56px " + SANS; x.fillText(t.symbol, 96, 290);
+      x.fillStyle = "#8e9583"; x.font = "400 30px " + SANS;
+      x.fillText((t.name.length > 30 ? t.name.slice(0, 30) + "…" : t.name) + " · paired with " + t.quoteSymbol, 96, 338);
+      x.fillStyle = "#8e9583"; x.font = "500 34px " + SANS; x.fillText("The creator made", 96, 450);
+      x.fillStyle = "#e9ecdf"; x.font = "500 132px " + SANS; x.fillText(usdExact(t.earnedUsd), 88, 580);
+
+      // price line
+      if (pts && pts.length > 2) {
+        var vals = pts.map(function (p) { return p.c; });
+        var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals) || 1;
+        var top = 640, hh = 220, down = vals[vals.length - 1] < vals[0];
+        x.strokeStyle = down ? "#ff6b5a" : "#c8f542"; x.lineWidth = 4; x.lineJoin = "round"; x.beginPath();
+        vals.forEach(function (v, i) {
+          var px = 96 + (i / (vals.length - 1)) * (W - 192);
+          var py = top + hh - ((v - mn) / (mx - mn || 1)) * hh;
+          if (i) x.lineTo(px, py); else x.moveTo(px, py);
+        });
+        x.stroke();
+      }
+      cardLines(x, W, 990, [
+        ["Real volume", usd(t.volumeUsd)],
+        ["Trades", num(t.trades)],
+        ["Creator tax", pct(t.taxPct)]
+      ]);
+      x.fillStyle = "#5d6455"; x.font = "400 26px " + SANS;
+      x.fillText("Volume, not price. · ponspays", 96, H - 70);
+      return cardSave(c, "ponspays-" + String(t.symbol).toLowerCase().replace(/[^a-z0-9]/g, "") + ".png");
+    } catch (e) { return Promise.reject(e); }
+  }
+  function makeCreatorCard(p, name) {
+    try {
+      var W = 1080, H = 1350, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      var x = c.getContext("2d");
+      cardBase(x, W, H);
+      var st = p.stats || {}, rows = p.launches || [];
+      x.fillStyle = "#e9ecdf"; x.font = "600 56px " + SANS; x.fillText(name.length > 22 ? name.slice(0, 22) + "…" : name, 96, 290);
+      x.fillStyle = "#8e9583"; x.font = "400 30px " + SANS;
+      x.fillText((st.launched || rows.length) + " launched · " + (st.graduated || 0) + " graduated", 96, 338);
+      x.fillStyle = "#8e9583"; x.font = "500 34px " + SANS; x.fillText("Creator fees made", 96, 450);
+      x.fillStyle = "#e9ecdf"; x.font = "500 132px " + SANS; x.fillText(usdExact(p.totalEarnedUsd), 88, 580);
+      cardLines(x, W, 760, rows.slice(0, 5).map(function (t) {
+        return [t.symbol + " · " + t.quoteSymbol, usdExact(t.earnedUsd), t.earnedUsd > 0];
+      }));
+      x.fillStyle = "#5d6455"; x.font = "400 26px " + SANS;
+      x.fillText("Fees are paid on volume, not on price. · ponspays", 96, H - 70);
+      return cardSave(c, "ponspays-creator-" + String(name).replace(/[^a-z0-9]/gi, "").toLowerCase() + ".png");
+    } catch (e) { return Promise.reject(e); }
+  }
+
+  /* ---------------- events ---------------- */
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    lookup($("q").value);
+    $("q").blur();
+  });
+  $("sim-tax").addEventListener("input", renderSim);
+  $("sim-vol").addEventListener("input", renderSim);
+
+  $("fseg").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-f]");
+    if (!b) return;
+    $("fseg").querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    state.feedFilter = b.getAttribute("data-f");
+    renderFeed();
+  });
+  $("h-ranges").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-r]");
+    if (!b) return;
+    $("h-ranges").querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    state.range = Number(b.getAttribute("data-r"));
+    renderHero();
+    renderVolume();
+  });
+  $("lb-more").addEventListener("click", function () { state.lbAll = !state.lbAll; renderLeaderboard(); });
+  $("feed-more").addEventListener("click", function () { state.feedAll = !state.feedAll; renderFeed(); });
+
+  // filtros por tipo de par (trending, feed, top earners)
+  document.querySelectorAll(".pairseg").forEach(function (seg) {
+    seg.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-p]");
+      if (!b) return;
+      seg.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      state[seg.getAttribute("data-target")] = b.getAttribute("data-p");
+      renderTrending(); renderFeed(); renderLeaderboard();
+    });
+  });
+
+  $("sim-presets").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-tax]");
+    if (!b) return;
+    $("sim-tax").value = b.getAttribute("data-tax");
+    renderSim();
+  });
+  $("sim-link").addEventListener("click", function () {
+    history.replaceState(null, "", simLink().replace(location.origin, ""));
+    copy(simLink(), this);
+  });
+  (function () {
+    // arrastrar sobre la curva fija el volumen
+    var svg = $("sim-chart"), dragging = false;
+    function setFrom(ev) {
+      var r = svg.getBoundingClientRect();
+      var f = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
+      $("sim-vol").value = Math.round(f * 1000);
+      renderSim();
+    }
+    svg.style.touchAction = "none";
+    svg.addEventListener("pointerdown", function (ev) { dragging = true; svg.setPointerCapture(ev.pointerId); setFrom(ev); });
+    svg.addEventListener("pointermove", function (ev) { if (dragging) setFrom(ev); });
+    svg.addEventListener("pointerup", function () { dragging = false; });
+    svg.addEventListener("pointercancel", function () { dragging = false; });
+  })();
+
+  // filas clicables (feed, top earners, tokens del creador, coincidencias)
+  document.addEventListener("click", function (ev) {
+    var r = ev.target.closest("[data-t],[data-w]");
+    if (r && !ev.target.closest("button")) {
+      if (r.hasAttribute("data-t")) openToken(r.getAttribute("data-t"), true);
+      else openCreator(r.getAttribute("data-w"), true);
+      return;
+    }
+    var pg = ev.target.closest("[data-page]");
+    if (pg) {
+      ev.preventDefault();
+      var which = pg.getAttribute("data-page");
+      if (which === "explore") showExplore(true, pg.getAttribute("data-tab") || "trend");
+      else if (which === "methodology") { if ($("methpage").hidden) showMeth(true); }
+      else if ($("simpage").hidden) showSim(true);
+      document.querySelectorAll(".tabbar a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-page") === which); });
+      return;
+    }
+    if (ev.target.closest("[data-home]")) {
+      ev.preventDefault();
+      showHome(true);
+      window.scrollTo(0, 0);
+      document.querySelectorAll(".tabbar a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-go") === "top"); });
+      return;
+    }
+    var g = ev.target.closest("[data-go]");
+    if (g) {
+      ev.preventDefault();
+      var where = g.getAttribute("data-go");
+      if (where === "search") { $("q").focus(); return; }
+      if ($("home").hidden) showHome(true);
+      var el = where === "top" ? null : $(where);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+      document.querySelectorAll(".tabbar a").forEach(function (a) { a.classList.toggle("on", a === g); });
+    }
+  });
+  $("home-link").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    showHome(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  $("s-share").addEventListener("click", function () { if (shareAction) shareAction().catch(cardErr); });
+  $("s-copy").addEventListener("click", function () { if (copyAction) copyAction(this); });
+  window.addEventListener("popstate", route);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== $("q")) {
+      e.preventDefault(); $("q").focus(); $("q").select();
+    }
+    if (e.key === "Escape" && $("home").hidden && $("ask").hidden) showHome(true);
+  });
+
+  /* ---------------- Ask Pons Pays (chat) ---------------- */
+  var ask = { history: [], busy: false };
+  function askRender(text) {
+    // texto del modelo -> HTML seguro: escapamos todo y solo permitimos negritas,
+    // listas y enlaces internos /t/0x… y /c/0x…
+    var lines = esc(text).split(/\n/), html = "", inList = false;
+    lines.forEach(function (ln) {
+      var li = ln.match(/^\s*[-•*]\s+(.*)$/);
+      if (li) { if (!inList) { html += "<ul>"; inList = true; } html += "<li>" + li[1] + "</li>"; return; }
+      if (inList) { html += "</ul>"; inList = false; }
+      html += ln + "<br>";
+    });
+    if (inList) html += "</ul>";
+    html = html.replace(/(<br>)+$/, "")
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\[([^\]]{1,80})\]\(\/(t|c)\/(0x[0-9a-fA-F]{40})\)/g, function (_, label, kind, addr) {
+        return '<a data-' + (kind === "t" ? "t" : "w") + '="' + addr + '">' + label + "</a>";
+      });
+    return html;
+  }
+  function askAdd(cls, html) {
+    var el = document.createElement("div");
+    el.className = "msg " + cls;
+    el.innerHTML = html;
+    $("ask-log").appendChild(el);
+    $("ask-log").scrollTop = $("ask-log").scrollHeight;
+    return el;
+  }
+  function askSend(q) {
+    q = String(q || "").trim().slice(0, 600);
+    if (!q || ask.busy) return;
+    ask.busy = true;
+    $("ask-send").disabled = true;
+    var sug = $("ask-sug"); if (sug) sug.remove();
+    askAdd("u", esc(q));
+    ask.history.push({ role: "user", content: q });
+    var typing = askAdd("a typing", "<i></i><i></i><i></i> Looking it up");
+    fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: ask.history.slice(-10) }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        typing.remove();
+        if (!x.ok || !x.j.reply) {
+          ask.history.pop();
+          askAdd("a err", esc((x.j && x.j.error) || "Something went wrong."));
+          return;
+        }
+        ask.history.push({ role: "assistant", content: x.j.reply });
+        askAdd("a", askRender(x.j.reply));
+      })
+      .catch(function () { typing.remove(); ask.history.pop(); askAdd("a err", "Could not reach the assistant."); })
+      .then(function () { ask.busy = false; $("ask-send").disabled = false; $("ask-q").focus(); });
+  }
+  function askOpen(open) {
+    $("ask").hidden = !open;
+    $("ask-open").hidden = open;
+    if (open) setTimeout(function () { $("ask-q").focus(); }, 30);
+  }
+  $("ask-open").addEventListener("click", function () { askOpen(true); });
+  $("ask-close").addEventListener("click", function () { askOpen(false); });
+  $("ask-form").addEventListener("submit", function (ev) { ev.preventDefault(); var q = $("ask-q").value; $("ask-q").value = ""; askSend(q); });
+  $("ask-log").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".ask-sug button");
+    if (b) { askSend(b.textContent); return; }
+    // en móvil el chat tapa la página: al abrir un token/creador, lo cerramos
+    if (ev.target.closest("a[data-t],a[data-w]") && window.innerWidth <= 640) askOpen(false);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("ask").hidden) askOpen(false); });
+  if (location.hash === "#ask") askOpen(true);
+
+  // ¿está encendido el asistente? Si no, la barra grande es un buscador y escondemos los botones de IA.
+  var aiReady = false;
+  function setAiMode(ready) {
+    aiReady = ready;
+    document.documentElement.classList.toggle("no-ai", !ready);
+    if ($("hero-q")) $("hero-q").placeholder = ready ? "Ask anything or search a token" : "Token name, 0x… or @creator";
+    if ($("hero-lede")) $("hero-lede").textContent = ready
+      ? "Pons shows you the market cap. We show what the creator actually made. Ask about any token or creator and get the real numbers, live."
+      : "Pons shows you the market cap. We show what the creator actually made, and who launched it. Search any token or creator.";
+  }
+  setAiMode(false);
+  fetch("/api/chat").then(function (r) { return r.json(); }).then(function (j) { setAiMode(Boolean(j && j.ready)); }).catch(function () {});
+
+  // portada: una barra para todo. Dirección 0x o @usuario -> recibo/perfil; cualquier otra cosa -> el asistente
+  function heroGo(q) {
+    q = String(q || "").trim();
+    if (!q) return;
+    if (/^0x[0-9a-fA-F]{40}$/.test(q) || /^@[A-Za-z0-9_.-]{2,32}$/.test(q)) { lookup(q); return; }
+    if (/^\$?[A-Za-z0-9]{2,15}$/.test(q)) { lookup(q.replace(/^\$/, "")); return; }
+    if (!aiReady) { lookup(q); return; }
+    askOpen(true);
+    askSend(q);
+  }
+  if ($("hero-form")) $("hero-form").addEventListener("submit", function (ev) { ev.preventDefault(); var q = $("hero-q").value; $("hero-q").value = ""; heroGo(q); });
+  if ($("hero-chips")) $("hero-chips").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) heroGo(b.textContent); });
+  document.querySelectorAll("[data-ask]").forEach(function (el) {
+    el.addEventListener("click", function (ev) { ev.preventDefault(); askOpen(true); });
+  });
+  $("xtabs").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-x]");
+    if (!b) return;
+    var tab = b.getAttribute("data-x");
+    setXTab(tab);
+    history.replaceState(null, "", "/explore" + (tab !== "trend" ? "?tab=" + tab : ""));
+  });
+
+  /* ---------------- boot ---------------- */
+  renderSim();
+  route();
+  loadAnalytics();
+  loadLeaderboard();
+  loadTrending();
+  loadFeed();
+  setInterval(loadFeed, 60000);
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

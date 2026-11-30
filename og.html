@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    width:1200px;height:630px;overflow:hidden;
+    background:#0a0b08;color:#e9ecdf;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+    background-image:radial-gradient(900px 460px at 12% -20%, rgba(200,245,66,.16), transparent 62%);
+    padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .top{display:flex;align-items:center;gap:14px}
+  .mark{width:44px;height:44px;line-height:0;flex:0 0 auto}
+  .brand{font-size:25px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+  .brand small{display:block;font:500 15px ui-monospace,Menlo,monospace;color:#5d6455;letter-spacing:0}
+  h1{font-size:84px;line-height:.98;letter-spacing:-.045em;font-weight:750}
+  h1 em{font-style:normal;color:#c8f542}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;
+        border-top:2px solid #262b1d;padding-top:22px;
+        font:500 19px ui-monospace,Menlo,monospace;color:#8e9583}
+  .stats{display:flex;gap:56px;margin-top:38px}
+  .s .k{font:500 13px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#5d6455}
+  .s .v{font:700 34px ui-monospace,Menlo,monospace;letter-spacing:-.02em;margin-top:6px}
+  .s .v.lime{color:#c8f542}
+</style></head>
+<body>
+  <div class="top">
+    <div class="mark"><svg viewBox="0 0 64 64" width="44" height="44" style="display:block;border-radius:12px"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg></div>
+    <div class="brand">PONS PAYS<small>creator earnings, on the record</small></div>
+  </div>
+
+  <div>
+    <h1>What did the creator<br><em>actually make?</em></h1>
+    <div class="stats">
+      <div class="s"><div class="k">paid to creators</div><div class="v">$158.5M</div></div>
+      <div class="s"><div class="k">tokens launched</div><div class="v">1.01M</div></div>
+      <div class="s"><div class="k">median token</div><div class="v lime">$0</div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>the number the token page never shows</div>
+    <div style="color:#c8f542">ponspays</div>
+  </div>
+</body>
+</html>

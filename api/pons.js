@@ -1,0 +1,422 @@
+'use strict';
+
+/**
+ * PONS PAYS — proxy de datos
+ *
+ * La API de ponsfamily.com no manda cabeceras CORS, así que el navegador
+ * no puede llamarla desde otro dominio. Esta función reenvía un conjunto
+ * cerrado de rutas (allowlist) y calcula agregados que la API no expone.
+ *
+ * Rutas:
+ *   ?r=analytics          -> totales del ecosistema
+ *   ?r=token&a=0x...      -> registro completo de un token
+ *   ?r=earnings&a=0x...   -> lo que el creador ha ganado de verdad
+ *   ?r=candles&a=0x...    -> velas 1h (para el pico)
+ *   ?r=identity&q=...     -> buscar creador por @usuario
+ *   ?r=profile&a=0x...    -> perfil de un creador (wallet)
+ *   ?r=leaderboard        -> ranking por ganancias reales del creador
+ */
+
+const BASE = 'https://ponsfamily.com';
+const UA = 'Mozilla/5.0 (compatible; PonsPays/1.0; +https://ponsfamily.com)';
+const ADDR = /^0x[0-9a-fA-F]{40}$/;
+
+async function up(path) {
+  const url = BASE + path;
+  const res = await fetch(url, {
+    headers: { 'user-agent': UA, accept: 'application/json' },
+  });
+  if (!res.ok) throw new Error('upstream ' + res.status + ' ' + path);
+  return res.json();
+}
+
+/** Promise.all con concurrencia acotada (no reventar el upstream). */
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    for (;;) {
+      const i = cursor++;
+      if (i >= items.length) return;
+      try {
+        out[i] = await fn(items[i], i);
+      } catch (err) {
+        out[i] = null;
+      }
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}
+
+/**
+ * El creador se lleva 0.70% del volumen (su parte del 1% de fee) más el
+ * 100% de su creator tax. Si sabemos cuánto ganó y cuánto cobra, el
+ * volumen sale despejado:
+ *
+ *     volumen = ganancias / (0.007 + tax)
+ *
+ * Es más fiable que el campo `volume` de /api/launches, que no cuadra
+ * con las velas ni con las ganancias en tokens graduados.
+ */
+function deriveVolume(earned, taxBps, quoteUsd) {
+  const rate = 0.007 + (Number(taxBps) || 0) / 10000;
+  const volumeQuote = rate > 0 && Number.isFinite(earned) ? earned / rate : 0;
+  return { volumeQuote, volumeUsd: volumeQuote * (quoteUsd || 1) };
+}
+
+/** Tipo de par según la API: equity → stock, stablecoin → stable, native → eth, resto → crypto. */
+function pairClass(t) {
+  const c = (t.quote && t.quote.assetClass) || '';
+  if (c === 'equity') return 'stock';
+  if (c === 'stablecoin') return 'stable';
+  if (c === 'native') return 'eth';
+  return 'crypto';
+}
+
+/** Ficha normalizada de un token con las métricas que nos interesan. */
+function shape(t, earnings) {
+  const earned = Number(earnings && earnings.quote) || 0;
+  const quoteUsd = t.quoteUsd || 1;
+  const { volumeQuote, volumeUsd } = deriveVolume(earned, t.creatorTaxBps, quoteUsd);
+  const days =
+    t.graduatedAt && t.createdAt
+      ? (t.graduatedAt - t.createdAt) / 86400
+      : null;
+
+  return {
+    address: t.address,
+    name: t.name,
+    symbol: t.symbol,
+    stage: t.stage,
+    artwork: t.artwork || null,
+    quoteSymbol: (t.quote && t.quote.symbol) || '?',
+    pairClass: pairClass(t),
+    creator: t.deployer,
+    feeWallet: (t.fees && t.fees.creatorRecipient) || t.deployer,
+    taxPct: (Number(t.creatorTaxBps) || 0) / 100,
+    earned,
+    earningsKnown: !!(earnings && earnings.quote != null),
+    earnedUsd: earned * quoteUsd,
+    volumeQuote,
+    volumeUsd,
+    // lo que dice la API, para poder contrastar en la metodología
+    reportedVolumeUsd: t.volumeUsd || 0,
+    trades: t.tradeCount || 0,
+    marketCapUsd: t.marketCapUsd || 0,
+    createdAt: t.createdAt || null,
+    graduatedAt: t.graduatedAt || null,
+    daysToGraduate: days,
+    credits: (earnings && earnings.credits) || 0,
+    socials: t.socials || {},
+  };
+}
+
+async function tokenShape(address) {
+  const [t, e] = await Promise.all([
+    up('/api/launches/' + address),
+    up('/api/launches/' + address + '?view=creator-earnings'),
+  ]);
+  return shape(t, e);
+}
+
+async function peakMultiple(address) {
+  try {
+    const data = await up(
+      '/api/launches/' + address + '?view=candles&interval=1h&limit=1000'
+    );
+    const c = Array.isArray(data) ? data : (data && data.candles) || [];
+    if (!c.length) return null;
+    const first = Number(c[0].open) || 0;
+    const high = Math.max.apply(null, c.map((x) => Number(x.high) || 0));
+    if (!first || !high) return null;
+    const vol = c.reduce((s, x) => s + (Number(x.volumeQuote) || 0), 0);
+
+    // Serie para dibujar: cierre y volumen por vela.
+    const points = c.map((x) => ({
+      t: x.time,
+      c: Number(Number(x.close).toPrecision(6)) || 0,
+      v: Math.round((Number(x.volumeQuote) || 0) * 1000) / 1000,
+    }));
+
+    return {
+      multiple: high / first,
+      from: first,
+      high,
+      hours: c.length,
+      candleVolume: vol,
+      coversLaunch: c.length < 1000,
+      points,
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+let LB_CACHE = { at: 0, data: null };
+const LB_TTL = 5 * 60 * 1000;
+
+async function leaderboard(limit) {
+  if (LB_CACHE.data && Date.now() - LB_CACHE.at < LB_TTL) {
+    return Object.assign({}, LB_CACHE.data, { rows: LB_CACHE.data.rows.slice(0, limit) });
+  }
+
+  const first = await up('/api/launches');
+  let items = (first.items || []).slice(0, 40);
+
+  // Una segunda página amplía la muestra: 80 tokens en vez de 40.
+  if (first.nextCursor) {
+    try {
+      const second = await up('/api/launches?cursor=' + first.nextCursor);
+      items = items.concat((second.items || []).slice(0, 40));
+    } catch (_) {
+      /* con una página alcanza */
+    }
+  }
+
+  const rows = await mapLimit(items, 12, async (t) => {
+    try {
+      const e = await up('/api/launches/' + t.address + '?view=creator-earnings');
+      const s = shape(t, e);
+      return {
+        address: s.address,
+        symbol: s.symbol,
+        name: s.name,
+        artwork: s.artwork,
+        quoteSymbol: s.quoteSymbol,
+        pairClass: s.pairClass,
+        marketCapUsd: s.marketCapUsd,
+        creator: s.creator,
+        taxPct: s.taxPct,
+        earned: s.earned,
+        earnedUsd: s.earnedUsd,
+        earningsKnown: s.earningsKnown,
+        volumeUsd: s.volumeUsd,
+        trades: s.trades,
+        stage: s.stage,
+      };
+    } catch (_) {
+      return null;
+    }
+  });
+
+  const clean = rows.filter(Boolean).sort((a, b) => b.earnedUsd - a.earnedUsd);
+  const out = {
+    count: clean.length,
+    totalUsd: clean.reduce((s, r) => s + r.earnedUsd, 0),
+    rows: clean,
+  };
+  LB_CACHE = { at: Date.now(), data: out };
+  return Object.assign({}, out, { rows: out.rows.slice(0, limit) });
+}
+
+/** Lo más grande en Pons ahora (por market cap), con lo que ganó cada creador. Reusa la muestra del leaderboard. */
+async function trending(limit) {
+  await leaderboard(1); // llena LB_CACHE si hace falta
+  const rows = LB_CACHE.data.rows.slice().sort((a, b) => b.marketCapUsd - a.marketCapUsd);
+  return { count: rows.length, rows: rows.slice(0, limit) };
+}
+
+async function profile(address) {
+  const p = await up('/api/profile/' + address);
+  const launches = (p.launches || []).slice(0, 8);
+  const withEarnings = await mapLimit(launches, 6, async (t) => {
+    try {
+      const e = await up('/api/launches/' + t.address + '?view=creator-earnings');
+      return shape(t, e);
+    } catch (_) {
+      return shape(t, null);
+    }
+  });
+  const rows = withEarnings.filter(Boolean).sort((a, b) => b.earnedUsd - a.earnedUsd);
+  return {
+    address: p.address || address,
+    identity: p.identity || {},
+    stats: p.stats || {},
+    launches: rows,
+    totalEarnedUsd: rows.reduce((s, r) => s + r.earnedUsd, 0),
+  };
+}
+
+async function feed(limit) {
+  const data = await up('/api/launches?sort=newest');
+  const items = (data.items || []).slice(0, limit);
+
+  // Historial del creador: una sola llamada por lote de 20 direcciones.
+  const addrs = Array.from(new Set(items.map((t) => t.deployer).filter(Boolean)));
+  const dep = {};
+  for (let i = 0; i < addrs.length; i += 20) {
+    try {
+      const d = await up('/api/deployers?addresses=' + addrs.slice(i, i + 20).join(','));
+      Object.assign(dep, d.deployers || {});
+    } catch (_) {
+      /* sin historial: la fila se muestra igual */
+    }
+  }
+
+  return {
+    rows: items.map((t) => {
+      const key = String(t.deployer || '').toLowerCase();
+      const h = dep[key] || dep[t.deployer] || null;
+      return {
+        address: t.address,
+        symbol: t.symbol,
+        name: t.name,
+        artwork: t.artwork || null,
+        quoteSymbol: (t.quote && t.quote.symbol) || '?',
+        pairClass: pairClass(t),
+        stage: t.stage,
+        taxPct: (Number(t.creatorTaxBps) || 0) / 100,
+        createdAt: t.createdAt || null,
+        progress: t.progress || 0,
+        marketCapUsd: t.marketCapUsd || 0,
+        trades: t.tradeCount || 0,
+        volumeUsd: t.volumeUsd || 0,
+        creator: t.deployer,
+        launches: h ? h.launches : null,
+        graduated: h ? h.graduated : null,
+      };
+    }),
+  };
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader('access-control-allow-origin', '*');
+
+  const q = req.query || {};
+  const route = String(q.r || '');
+  const a = String(q.a || '');
+
+  // Cache en el borde: protege al upstream y hace la página instantánea.
+  const cacheFor = (s) =>
+    res.setHeader('cache-control', 'public, s-maxage=' + s + ', stale-while-revalidate=' + s * 2);
+
+  try {
+    switch (route) {
+      case 'analytics': {
+        cacheFor(120);
+        const d = await up('/api/analytics');
+        return res.status(200).json({
+          earnings: d.earnings,
+          indexer: d.indexer,
+          today: d.today,
+          traders: d.traders && d.traders.windows,
+          milestones: d.milestones,
+          months: d.months,
+          // serie diaria: el histórico que la web no muestra
+          series: (d.series || []).map((x) => ({
+            t: x.timestamp,
+            volume: x.volumeUsd,
+            fees: x.feesUsd,
+            launches: x.launches,
+            trades: x.trades,
+          })),
+          generatedAt: d.generatedAt,
+        });
+      }
+
+      case 'token': {
+        if (!ADDR.test(a)) return res.status(400).json({ error: 'invalid address' });
+        cacheFor(40);
+        const s = await tokenShape(a);
+        const peak = await peakMultiple(a);
+        let history = null;
+        try {
+          const d = await up('/api/deployers?addresses=' + s.creator);
+          history = (d.deployers || {})[String(s.creator).toLowerCase()] || null;
+        } catch (_) {
+          /* sin historial */
+        }
+        return res.status(200).json({ token: s, peak, creatorHistory: history });
+      }
+
+      case 'earnings': {
+        if (!ADDR.test(a)) return res.status(400).json({ error: 'invalid address' });
+        cacheFor(40);
+        return res.status(200).json(await up('/api/launches/' + a + '?view=creator-earnings'));
+      }
+
+      case 'candles': {
+        if (!ADDR.test(a)) return res.status(400).json({ error: 'invalid address' });
+        cacheFor(60);
+        return res.status(200).json(await peakMultiple(a));
+      }
+
+      case 'identity': {
+        const term = String(q.q || '').slice(0, 60);
+        if (!term) return res.status(400).json({ error: 'missing q' });
+        cacheFor(60);
+        return res.status(200).json(await up('/api/identities?q=' + encodeURIComponent(term)));
+      }
+
+      case 'profile': {
+        if (!ADDR.test(a)) return res.status(400).json({ error: 'invalid address' });
+        cacheFor(40);
+        return res.status(200).json(await profile(a));
+      }
+
+      case 'leaderboard': {
+        cacheFor(300);
+        const n = Math.min(Math.max(parseInt(q.n, 10) || 15, 1), 25);
+        return res.status(200).json(await leaderboard(n));
+      }
+
+      case 'search': {
+        // buscar tokens por nombre o ticker (la API de Pons acepta ?q=)
+        const term = String(q.q || '').trim().slice(0, 40);
+        if (!term) return res.status(400).json({ error: 'missing q' });
+        cacheFor(60);
+        const d = await up('/api/launches?q=' + encodeURIComponent(term));
+        return res.status(200).json({
+          rows: (d.items || []).slice(0, 10).map((t) => ({
+            address: t.address,
+            symbol: t.symbol,
+            name: t.name,
+            artwork: t.artwork || null,
+            quoteSymbol: (t.quote && t.quote.symbol) || '?',
+            pairClass: pairClass(t),
+            stage: t.stage,
+            marketCapUsd: t.marketCapUsd || 0,
+            trades: t.tradeCount || 0,
+            createdAt: t.createdAt || null,
+            creator: t.deployer,
+          })),
+        });
+      }
+
+      case 'trending': {
+        cacheFor(300);
+        const n = Math.min(Math.max(parseInt(q.n, 10) || 10, 1), 25);
+        return res.status(200).json(await trending(n));
+      }
+
+      case 'feed': {
+        cacheFor(45);
+        const n = Math.min(Math.max(parseInt(q.n, 10) || 20, 1), 40);
+        return res.status(200).json(await feed(n));
+      }
+
+      case 'art': {
+        const src = String(q.src || '').slice(0, 300);
+        const m = src.match(/(baf[a-z0-9]{20,})/i) || src.match(/(Qm[1-9A-HJ-NP-Za-km-z]{40,})/);
+        if (!m) return res.status(400).json({ error: 'bad artwork' });
+        const img = await fetch(
+          'https://dbk-vercel.vercel.app/api/ipfs/content/' + m[1] + '?variant=compact',
+          { headers: { 'user-agent': UA } }
+        );
+        if (!img.ok) return res.status(404).json({ error: 'artwork unavailable' });
+        const buf = Buffer.from(await img.arrayBuffer());
+        res.setHeader('content-type', img.headers.get('content-type') || 'image/webp');
+        res.setHeader('cache-control', 'public, s-maxage=604800, stale-while-revalidate=86400, immutable');
+        return res.status(200).send(buf);
+      }
+
+      default:
+        return res.status(404).json({ error: 'unknown route', routes: [
+          'analytics', 'token', 'earnings', 'candles', 'identity', 'profile', 'leaderboard', 'trending', 'search', 'feed', 'art',
+        ] });
+    }
+  } catch (err) {
+    return res.status(502).json({ error: 'upstream', detail: String(err && err.message) });
+  }
+};
