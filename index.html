@@ -109,6 +109,12 @@
   .xtk span{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
   .xmore{display:block;margin:18px auto 0;padding:10px 20px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink);font:600 13.5px var(--sans);cursor:pointer}
   .xmore:hover{border-color:var(--muted)}
+  @media (max-width:760px){
+    /* tablets angostas y móviles: la tabla pierde las columnas secundarias */
+    .xt .hm{display:none}
+    .xt .lf,.xtk .xn{display:none}
+    .xt .ls{display:inline}
+  }
   @media (max-width:640px){
     .xpage{padding:20px 20px 110px}
     .xbar{flex-direction:column;align-items:stretch}
@@ -290,7 +296,10 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:900px){
-    .links{gap:14px;font-size:13px;margin-left:16px}
+    .links{gap:12px;font-size:13px;margin-left:12px}
+    .nav{gap:14px}
+    .search{flex:1 1 140px;min-width:0}
+    .search kbd{display:none}
     .page{grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:32px 24px}
     .nav{padding:12px 24px}
   }
