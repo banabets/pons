@@ -120,7 +120,7 @@ async function loadHere() {
     box.replaceChildren(
       h('div', { class: 'top' }, avatar(t.symbol, t.artwork),
         h('div', { class: 'nm' }, h('b', null, t.symbol || '?'), h('span', null, t.name || ''))),
-      h('div', { class: 'label' }, 'The creator made'),
+      h('div', { class: 'label' }, t.feeRecipient === 'holders' ? 'Paid to holders' : 'The creator made'),
       h('div', { class: 'big' + (known ? '' : ' nodata') }, known ? usdExact(t.earnedUsd) : 'No data'),
       h('div', { class: 'sub' }, known
         ? (t.volumeKnown === false

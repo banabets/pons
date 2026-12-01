@@ -153,13 +153,13 @@ async function tokenCard(a) {
           h('div', { style: { display: 'flex', flexDirection: 'column' } },
             h('div', { style: { fontSize: 44, fontWeight: 700 } }, String(t.symbol || 'Token').slice(0, 14)),
             h('div', { style: { fontSize: 22, color: C.muted } }, String(t.name || '').slice(0, 28) + ' · ' + (t.quoteSymbol || '')))),
-        h('div', { style: { fontSize: 28, color: C.muted, marginTop: 10 } }, 'The creator made'),
+        h('div', { style: { fontSize: 28, color: C.muted, marginTop: 10 } }, t.feeRecipient === 'holders' ? 'Paid to holders' : 'The creator made'),
         h('div', { style: { fontSize: 104, fontWeight: 600, letterSpacing: -3, lineHeight: 1, color: known ? C.ink : C.muted } }, known ? usdExact(t.earnedUsd) : 'No data')),
       chart),
     h('div', { style: { display: 'flex', gap: 64 } },
       t.protocol === 'v1' ? stat('Payouts', t.payouts ? num(t.payouts) : '—') : stat('Real volume', usd(t.volumeUsd)),
       stat('Trades', num(t.trades)),
-      stat('Creator tax', t.protocol === 'v1' ? 'None (v1)' : (t.taxPct || 0) + '%'),
+      t.protocol === 'v1' ? stat('Creator tax', 'None (v1)') : stat('Creator cut', t.taxPct ? '0.70% + ' + t.taxPct + '%' : '0.70%'),
       stat('Status', t.stage === 'graduated' ? 'Graduated' : 'On curve', t.stage === 'graduated' ? C.accent : C.ink)));
 }
 

@@ -146,6 +146,7 @@ async function runTool(name, input) {
         address: t.address, symbol: t.symbol, name: t.name, stage: t.stage,
         pair: t.quoteSymbol, pairClass: t.pairClass, creator: t.creator,
         protocol: t.protocol, creatorTaxPct: t.protocol === 'v1' ? null : t.taxPct,
+        feesGoTo: t.feeRecipient === 'holders' ? 'holders (the creator keeps none; earnedUsd is what holders got)' : 'creator',
         earnedUsd: round(t.earnedUsd), earnedInPairAsset: round(t.earned, 6), earningsKnown: t.earningsKnown,
         v1Payouts: t.protocol === 'v1' ? t.payouts : undefined,
         realVolumeUsd: t.volumeKnown === false ? null : round(t.volumeUsd),
@@ -256,7 +257,7 @@ const SYSTEM = `You are "Ask Pons Pays", the assistant on Pons Pays, an independ
 
 Answer questions about Pons tokens, creators, launches and earnings using only the data your tools return. If the tools don't have it, say so plainly. Never invent numbers, tokens or addresses.
 
-How Pons pays creators: the creator keeps 0.70% of every trade (their share of the 1% fee) plus 100% of their creator tax. Buys and sells both count. "Real volume" on this site is derived from earnings (volume = earnings / (0.007 + tax)) because the API's own volume field often under-reports graduated tokens. The median Pons token pays its creator $0. Top earners come from a sample of the 80 largest tokens, not every token. Older v1 tokens (protocol "v1") have no creator tax at all (taxPct 0 there means "doesn't exist", not "0%"): the creator is paid out from the Uniswap pool's trading fees. They also have no creator-earnings view: their "earned" is the sum of their payouts, and their total volume is unknown (volumeKnown false: don't quote a volume for them), so don't apply the 0.70% + tax split to them. If earningsKnown is false, say "no data", never $0.
+How Pons pays creators: the creator keeps 0.70% of every trade (their share of the 1% fee) plus 100% of their creator tax. Buys and sells both count. "Real volume" on this site is derived from earnings (volume = earnings / (0.007 + tax)) because the API's own volume field often under-reports graduated tokens. The median Pons token pays its creator $0. Top earners come from a sample of the 80 largest tokens, not every token. Older v1 tokens (protocol "v1") have no creator tax at all (taxPct 0 there means "doesn't exist", not "0%"): the creator is paid out from the Uniswap pool's trading fees. They also have no creator-earnings view: their "earned" is the sum of their payouts, and their total volume is unknown (volumeKnown false: don't quote a volume for them), so don't apply the 0.70% + tax split to them. If earningsKnown is false, say "no data", never $0. Some creators send their fees to holders (feesGoTo "holders"): then the creator made $0 from fees and earnedUsd is what holders received; top earners and creator totals already exclude those tokens. A 0% creator tax does NOT mean the creator earns nothing: they still keep 0.70% of every trade.
 
 Rules:
 - Data only. No financial advice: never tell anyone to buy, sell or hold, never predict prices, never call a token safe or a good investment. You may describe facts such as a creator's track record (e.g. "42 launched, 0 graduated").

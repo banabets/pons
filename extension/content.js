@@ -177,7 +177,8 @@
 
   function body(d) {
     const t = d.token;
-    const out = [h('div', { class: 'label' }, 'The creator made')];
+    const holders = t.feeRecipient === 'holders'; // fees van a los holders, no al creador
+    const out = [h('div', { class: 'label' }, holders ? 'Paid to holders' : 'The creator made')];
 
     if (t.earningsKnown === false) {
       out.push(
@@ -198,7 +199,9 @@
     const row = (k, v) => rows.append(h('div', { class: 'row' }, h('span', null, k), h('b', null, v)));
 
     // v1 no tiene creator tax: Pons manda 0 porque el campo no existe ahí.
-    row('Creator tax', t.protocol === 'v1' ? 'None (v1)' : pct(t.taxPct));
+    // "Creator cut" deja claro que con 0% de tax igual cobra el 0.70% de cada trade
+    if (t.protocol === 'v1') row('Creator tax', 'None (v1)');
+    else row(holders ? 'Fees to holders' : 'Creator cut', t.taxPct ? '0.70% + ' + pct(t.taxPct) + ' tax' : '0.70% · no tax');
     if (t.protocol === 'v1') row('Paid from', 'Pool fees');
     row('Trades', num(t.trades));
     // Same rule as the site: only show a real run-up, and flag it when the

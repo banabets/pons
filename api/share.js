@@ -59,7 +59,7 @@ async function tokenMeta(address) {
   const symbol = t.symbol || 'Token';
 
   return {
-    title: symbol + ': the creator made ' + money(earned * quoteUsd),
+    title: symbol + (((t.fees && t.fees.recipient) === 'holders') ? ': holders got ' : ': the creator made ') + money(earned * quoteUsd),
     desc:
       (v1 ? 'v1 launch · ' : money(volumeQuote * quoteUsd) + ' of real volume · ') + nf(t.tradeCount) +
       ' trades · ' + (v1 ? 'no creator tax' : tax + '% creator tax') + ' · earned ' +
@@ -74,6 +74,7 @@ async function creatorMeta(wallet) {
   const earnings = await Promise.all(
     rows.map(async (t) => {
       try {
+        if (t.fees && t.fees.recipient === 'holders') return 0; // esos fees no son del creador
         return (await earnedQuote(t)) * (t.quoteUsd || 1);
       } catch (_) {
         return 0;

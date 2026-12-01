@@ -104,6 +104,8 @@ function shape(t, earnings) {
     pairClass: pairClass(t),
     creator: t.deployer,
     feeWallet: (t.fees && t.fees.creatorRecipient) || t.deployer,
+    // "holders": el creador mandó sus fees a los holders (Pons: "Community earned"); él no se queda nada.
+    feeRecipient: (t.fees && t.fees.recipient) === 'holders' ? 'holders' : 'creator',
     taxPct: (Number(t.creatorTaxBps) || 0) / 100,
     earned,
     earningsKnown: !!(earnings && earnings.quote != null),
@@ -182,7 +184,7 @@ async function peakMultiple(address) {
   }
 }
 
-let LB_CACHE = { at: 0, data: null };
+let LB_CACHE = { at: 0, data: null, all: null };
 const LB_TTL = 5 * 60 * 1000;
 
 async function leaderboard(limit) {
@@ -223,6 +225,7 @@ async function leaderboard(limit) {
         volumeUsd: s.volumeUsd,
         volumeKnown: s.volumeKnown,
         protocol: s.protocol,
+        feeRecipient: s.feeRecipient,
         payouts: s.payouts,
         trades: s.trades,
         stage: s.stage,
@@ -232,20 +235,22 @@ async function leaderboard(limit) {
     }
   });
 
-  const clean = rows.filter(Boolean).sort((a, b) => b.earnedUsd - a.earnedUsd);
+  // Top earners = lo que ganaron los creadores: fuera los tokens que pagan a sus holders.
+  const clean = rows.filter((r) => r && r.feeRecipient !== 'holders').sort((a, b) => b.earnedUsd - a.earnedUsd);
   const out = {
     count: clean.length,
     totalUsd: clean.reduce((s, r) => s + r.earnedUsd, 0),
     rows: clean,
   };
-  LB_CACHE = { at: Date.now(), data: out };
+  // all: la muestra completa (con los que pagan a holders), para "trending" por market cap
+  LB_CACHE = { at: Date.now(), data: out, all: rows.filter(Boolean) };
   return Object.assign({}, out, { rows: out.rows.slice(0, limit) });
 }
 
 /** Lo más grande en Pons ahora (por market cap), con lo que ganó cada creador. Reusa la muestra del leaderboard. */
 async function trending(limit) {
   await leaderboard(1); // llena LB_CACHE si hace falta
-  const rows = LB_CACHE.data.rows.slice().sort((a, b) => b.marketCapUsd - a.marketCapUsd);
+  const rows = (LB_CACHE.all || LB_CACHE.data.rows).slice().sort((a, b) => b.marketCapUsd - a.marketCapUsd);
   return { count: rows.length, rows: rows.slice(0, limit) };
 }
 
@@ -267,7 +272,7 @@ async function profile(address) {
     identity: p.identity || {},
     stats: p.stats || {},
     launches: rows,
-    totalEarnedUsd: rows.reduce((s, r) => s + r.earnedUsd, 0),
+    totalEarnedUsd: rows.reduce((s, r) => s + (r.feeRecipient === 'holders' ? 0 : r.earnedUsd), 0),
   };
 }
 
