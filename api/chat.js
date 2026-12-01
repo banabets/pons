@@ -10,12 +10,21 @@
  * POST /api/chat  { messages: [{ role: "user"|"assistant", content: "..." }] }
  *   -> { reply: "...", tools: ["get_token", ...] }
  *
- * Requiere ANTHROPIC_API_KEY en el entorno (Vercel → Settings → Environment Variables).
+ * Proveedor (Vercel → Settings → Environment Variables), el primero que esté puesto:
+ *   AI_API_KEY   cualquier API compatible con OpenAI. Por defecto Groq (capa gratis):
+ *                AI_BASE_URL=https://api.groq.com/openai/v1  AI_MODEL=llama-3.3-70b-versatile
+ *                Gemini: AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai  AI_MODEL=gemini-2.5-flash
+ *                OpenRouter: AI_BASE_URL=https://openrouter.ai/api/v1  AI_MODEL=<modelo>
+ *   ANTHROPIC_API_KEY   (opcional) usa Claude si no hay AI_API_KEY.
  */
 
 const pons = require('./pons.js');
 
 const MODEL = process.env.CHAT_MODEL || 'claude-opus-5-5';
+const OA_KEY = process.env.AI_API_KEY || '';
+const OA_BASE = (process.env.AI_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/$/, '');
+const OA_MODEL = process.env.AI_MODEL || 'llama-3.3-70b-versatile';
+const configured = () => Boolean(OA_KEY || process.env.ANTHROPIC_API_KEY);
 // Si el modelo rechaza una petición, la API la reintenta en otro modelo. Haiku no lo soporta.
 const FALLBACK = /haiku/.test(MODEL) ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
 const MAX_TOOL_ROUNDS = 6;
@@ -191,7 +200,7 @@ async function runTool(name, input) {
     case 'top_earners': {
       const d = await callPons({ r: 'leaderboard', n: '25' });
       return {
-        note: 'Sample: the ' + d.count + ' largest tokens on Pons, ranked by creator earnings.',
+        note: 'From the 80 largest tokens on Pons; ' + d.count + ' of them pay their creator (the rest send fees to holders). Ranked by creator earnings.',
         rows: byPair(d.rows, input.pair).slice(0, clampInt(input.limit, 1, 25, 10)).map((r, i) => ({
           rank: i + 1, symbol: r.symbol, address: r.address, pair: r.quoteSymbol, pairClass: r.pairClass,
           earnedUsd: round(r.earnedUsd), realVolumeUsd: r.volumeKnown === false ? null : round(r.volumeUsd), trades: r.trades,
@@ -299,13 +308,58 @@ function cleanHistory(raw) {
   return msgs;
 }
 
+/* ---------------- proveedor compatible con OpenAI (Groq, Gemini, OpenRouter…) ---------------- */
+
+const OA_TOOLS = TOOLS.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.input_schema } }));
+
+async function openAICompatible(history, res) {
+  const msgs = [{ role: 'system', content: SYSTEM }].concat(history);
+  const used = [];
+  try {
+    for (let round_ = 0; round_ < MAX_TOOL_ROUNDS; round_++) {
+      const r = await fetch(OA_BASE + '/chat/completions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + OA_KEY },
+        body: JSON.stringify({ model: OA_MODEL, messages: msgs, tools: OA_TOOLS, tool_choice: 'auto', temperature: 0.3, max_tokens: 1200 }),
+        signal: AbortSignal.timeout(45000),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 429) return res.status(429).json({ error: 'The assistant is busy. Try again in a minute.' });
+      if (r.status === 401 || r.status === 403) return res.status(503).json({ error: 'The assistant is misconfigured (API key).' });
+      if (!r.ok) return res.status(502).json({ error: 'The assistant is unavailable right now.', status: r.status, detail: j && j.error && j.error.message });
+
+      const msg = (j.choices && j.choices[0] && j.choices[0].message) || {};
+      const calls = msg.tool_calls || [];
+      if (!calls.length) {
+        return res.status(200).json({ reply: String(msg.content || '').trim() || "I couldn't find an answer for that.", tools: used });
+      }
+      msgs.push({ role: 'assistant', content: msg.content || null, tool_calls: calls });
+      const results = await Promise.all(calls.map(async (c) => {
+        used.push(c.function && c.function.name);
+        let out;
+        try {
+          const args = c.function && c.function.arguments ? JSON.parse(c.function.arguments) : {};
+          out = JSON.stringify(await runTool(c.function.name, args));
+        } catch (err) {
+          out = JSON.stringify({ error: String((err && err.message) || err) });
+        }
+        return { role: 'tool', tool_call_id: c.id, content: out.slice(0, 20000) };
+      }));
+      msgs.push(...results);
+    }
+    return res.status(200).json({ reply: 'That needed too many lookups. Try a more specific question.', tools: used });
+  } catch (err) {
+    return res.status(500).json({ error: 'Something went wrong.', detail: String((err && err.message) || err) });
+  }
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   // GET: la página pregunta si el asistente está encendido (sin revelar nada más)
-  if (req.method === 'GET') return res.status(200).json({ ready: Boolean(process.env.ANTHROPIC_API_KEY) });
+  if (req.method === 'GET') return res.status(200).json({ ready: configured() });
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return res.status(503).json({ error: 'The assistant is not configured yet (missing ANTHROPIC_API_KEY).' });
+  if (!configured()) {
+    return res.status(503).json({ error: 'The assistant is not configured yet (missing AI_API_KEY).' });
   }
 
   let body = req.body;
@@ -315,6 +369,8 @@ module.exports = async function handler(req, res) {
 
   const blocked = allow(clientIp(req));
   if (blocked) return res.status(429).json({ error: blocked });
+
+  if (OA_KEY) return openAICompatible(messages, res);
 
   const { Anthropic, client } = await getClient();
   const used = [];

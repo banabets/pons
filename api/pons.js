@@ -397,7 +397,7 @@ module.exports = async function handler(req, res) {
 
       case 'leaderboard': {
         cacheFor(300);
-        const n = Math.min(Math.max(parseInt(q.n, 10) || 15, 1), 25);
+        const n = Math.min(Math.max(parseInt(q.n, 10) || 15, 1), 80); // la muestra es de 80
         return res.status(200).json(await leaderboard(n));
       }
 
@@ -426,7 +426,7 @@ module.exports = async function handler(req, res) {
 
       case 'trending': {
         cacheFor(300);
-        const n = Math.min(Math.max(parseInt(q.n, 10) || 10, 1), 25);
+        const n = Math.min(Math.max(parseInt(q.n, 10) || 10, 1), 80);
         return res.status(200).json(await trending(n));
       }
 

@@ -30,11 +30,14 @@ Things only the owner can do, in order:
    | Variable | What for | Where to get it |
    |---|---|---|
    | `SITE_URL` | Absolute links in sitemap and Telegram | `https://ponspays.xyz` |
-   | `ANTHROPIC_API_KEY` | The "Ask" AI chat | console.anthropic.com. **Set a monthly spend limit there.** |
+   | `AI_API_KEY` | The "Ask" AI chat (any OpenAI-compatible API) | Free: console.groq.com → API Keys. Or Gemini (aistudio.google.com) / OpenRouter |
+   | `AI_BASE_URL` | Optional. Default `https://api.groq.com/openai/v1` | Gemini: `https://generativelanguage.googleapis.com/v1beta/openai` |
+   | `AI_MODEL` | Optional. Default `llama-3.3-70b-versatile` | Gemini: `gemini-2.5-flash` |
+   | `ANTHROPIC_API_KEY` | Optional: use Claude for the chat instead | console.anthropic.com |
    | `TELEGRAM_BOT_TOKEN` | Daily recap | Telegram → @BotFather → `/newbot` |
    | `TELEGRAM_CHAT_ID` | Daily recap | Your channel, e.g. `@ponspays`. Add the bot as channel admin. |
    | `CRON_SECRET` | Protects the daily recap endpoint | Any long random string |
-   | `CHAT_MODEL` | Optional. Default `claude-opus-5-5`; `claude-haiku-5-5` is ~40x cheaper | — |
+   | `CHAT_MODEL` | Optional, only with `ANTHROPIC_API_KEY` | — |
 
 4. **`config.json`**: fill in what you have. Empty fields are simply hidden.
 
