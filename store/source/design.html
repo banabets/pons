@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  :root{--bg:#0a0b08;--panel:#11130d;--line:#1c2016;--line2:#2c3222;--ink:#e9ecdf;--muted:#8e9583;--dim:#5d6455;--accent:#c8f542}
+  *{box-sizing:border-box;margin:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+  .v{display:none;position:relative;overflow:hidden;background:var(--bg)}
+  body[data-v] .v.on{display:block}
+  .mark{display:block}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);background:rgba(200,245,66,.13);pointer-events:none}
+  .kicker{color:var(--accent);font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-weight:650;letter-spacing:-.035em;line-height:1.04}
+  p.sub{color:var(--muted);line-height:1.45}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:-.01em}
+  .shot{position:absolute;border-radius:18px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#f4f4f5}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .bar{height:34px;background:#1a1d15;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line2)}
+  .bar i{width:10px;height:10px;border-radius:50%;background:#3a3f30;display:block}
+  .bar span{margin-left:14px;font-size:12.5px;color:var(--muted);background:#0f110c;border-radius:999px;padding:4px 14px}
+  .pop{position:absolute;border-radius:16px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .pop img{display:block;width:100%}
+  .pill{display:inline-block;background:rgba(200,245,66,.14);color:var(--accent);font-weight:650;border-radius:999px}
+  svg.chart polyline{fill:none;stroke:var(--accent);stroke-linejoin:round;stroke-linecap:round}
+</style></head>
+<body>
+<!-- ============ 1280x800: screenshot 1 ============ -->
+<div class="v" id="s1" style="width:1280px;height:800px">
+  <div class="glow" style="width:520px;height:520px;left:-160px;top:-160px"></div>
+  <div style="position:absolute;left:72px;top:92px;width:420px">
+    <div class="brand" style="font-size:20px;margin-bottom:44px"><svg class="mark" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>Pons Pays</div>
+    <div class="kicker" style="font-size:14px;margin-bottom:16px">On every Pons token</div>
+    <h1 style="font-size:56px;margin-bottom:22px">See what the creator actually made</h1>
+    <p class="sub" style="font-size:19px">Open any token on ponsfamily.com. A small card shows the creator's earnings, the volume behind them, and who launched it.</p>
+  </div>
+  <div class="shot" style="left:540px;top:70px;width:900px;height:680px">
+    <div class="bar"><i></i><i></i><i></i><span>ponsfamily.com/launchpad/…</span></div>
+    <img src="raw_page_ubik.png" style="height:calc(100% - 34px);object-fit:cover;object-position:0 0;width:auto;max-width:none;height:646px">
+  </div>
+</div>
+
+<!-- ============ 1280x800: screenshot 2 (v1) ============ -->
+<div class="v" id="s2" style="width:1280px;height:800px">
+  <div class="glow" style="width:520px;height:520px;right:-180px;bottom:-200px"></div>
+  <div style="position:absolute;left:72px;top:92px;width:420px">
+    <div class="brand" style="font-size:20px;margin-bottom:44px"><svg class="mark" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>Pons Pays</div>
+    <div class="kicker" style="font-size:14px;margin-bottom:16px">Old launches too</div>
+    <h1 style="font-size:56px;margin-bottom:22px">v1 tokens, every payout added up</h1>
+    <p class="sub" style="font-size:19px">Older v1 tokens have no creator tax. Pons Pays adds up every payout from the pool, so you still see the real number.</p>
+  </div>
+  <div class="shot" style="left:540px;top:70px;width:900px;height:680px">
+    <div class="bar"><i></i><i></i><i></i><span>ponsfamily.com/launchpad/…</span></div>
+    <img src="raw_page_pons.png" style="object-fit:cover;object-position:0 0;width:auto;max-width:none;height:646px">
+  </div>
+</div>
+
+<!-- ============ 1280x800: screenshot 3 (popup) ============ -->
+<div class="v" id="s3" style="width:1280px;height:800px">
+  <div class="glow" style="width:600px;height:600px;left:520px;top:120px"></div>
+  <div style="position:absolute;left:72px;top:92px;width:520px">
+    <div class="brand" style="font-size:20px;margin-bottom:44px"><svg class="mark" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>Pons Pays</div>
+    <div class="kicker" style="font-size:14px;margin-bottom:16px">One click away</div>
+    <h1 style="font-size:56px;margin-bottom:22px">Top earners, from the toolbar</h1>
+    <p class="sub" style="font-size:19px">Click the icon: the total paid to Pons creators and the tokens whose creators made the most, live.</p>
+  </div>
+  <div class="pop" style="left:760px;top:60px;width:380px"><img src="raw_popup.png"></div>
+</div>
+
+<!-- ============ 1280x800: screenshot 4 (search) ============ -->
+<div class="v" id="s4" style="width:1280px;height:800px">
+  <div class="glow" style="width:600px;height:600px;left:520px;top:120px"></div>
+  <div style="position:absolute;left:72px;top:92px;width:520px">
+    <div class="brand" style="font-size:20px;margin-bottom:44px"><svg class="mark" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>Pons Pays</div>
+    <div class="kicker" style="font-size:14px;margin-bottom:16px">Search</div>
+    <h1 style="font-size:56px;margin-bottom:22px">Any token, by name or 0x</h1>
+    <p class="sub" style="font-size:19px">Type a name or ticker, or paste a contract address, and jump straight to what its creator made.</p>
+  </div>
+  <div class="pop" style="left:760px;top:60px;width:380px"><img src="raw_popup_search.png"></div>
+</div>
+
+<!-- ============ 440x280: small promo tile ============ -->
+<div class="v" id="tile" style="width:440px;height:280px">
+  <div class="glow" style="width:300px;height:300px;right:-120px;top:-120px"></div>
+  <div style="position:absolute;left:30px;top:30px" class="brand"><svg class="mark" width="30" height="30" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg><span style="font-size:18px">Pons Pays</span></div>
+  <div style="position:absolute;left:30px;top:92px;color:var(--muted);font-size:15px">The creator made</div>
+  <div style="position:absolute;left:30px;top:112px;font-size:54px;font-weight:700;letter-spacing:-.035em">$521,965</div>
+  <div style="position:absolute;left:30px;top:196px;font-size:16px;color:var(--ink);line-height:1.35;width:380px">See it on every Pons token, <span style="color:var(--accent)">right on the page.</span></div>
+</div>
+
+<!-- ============ 1400x560: marquee ============ -->
+<div class="v" id="marquee" style="width:1400px;height:560px">
+  <div class="glow" style="width:600px;height:600px;left:-200px;top:-260px"></div>
+  <div style="position:absolute;left:80px;top:80px;width:600px">
+    <div class="brand" style="font-size:22px;margin-bottom:40px"><svg class="mark" width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>Pons Pays</div>
+    <h1 style="font-size:62px;margin-bottom:20px">What did the creator make?</h1>
+    <p class="sub" style="font-size:21px">The answer, on every token page on ponsfamily.com.</p>
+  </div>
+  <div class="shot" style="left:760px;top:60px;width:760px;height:560px">
+    <div class="bar"><i></i><i></i><i></i><span>ponsfamily.com/launchpad/…</span></div>
+    <img src="raw_page_ubik.png" style="object-fit:cover;object-position:0 0;width:auto;max-width:none;height:600px;margin-top:-40px">
+  </div>
+</div>
+
+<!-- ============ 512x512: avatar ============ -->
+<div class="v" id="avatar" style="width:512px;height:512px">
+  <svg width="512" height="512" viewBox="0 0 512 512" style="display:block">
+    <rect width="512" height="512" fill="#c8f542"/>
+    <!-- la P centrada, con margen para el recorte circular de X/Telegram -->
+    <path transform="translate(256 256) scale(5.4) translate(-32.75 -32)" d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/>
+  </svg>
+</div>
+
+<!-- ============ 1500x500: banner (X header) ============ -->
+<div class="v" id="banner" style="width:1500px;height:500px">
+  <div class="glow" style="width:700px;height:500px;right:-100px;top:-160px;background:rgba(200,245,66,.10)"></div>
+  <svg class="chart" width="1500" height="500" viewBox="0 0 1500 500" style="position:absolute;left:0;top:0">
+    <defs><linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#c8f542" stop-opacity="0"/><stop offset=".45" stop-color="#c8f542" stop-opacity=".9"/><stop offset="1" stop-color="#c8f542"/></linearGradient></defs>
+    <polyline id="bline" style="stroke:url(#fade)" stroke-width="4" points=""/>
+    <circle id="bdot" r="9" fill="#c8f542"/><circle id="bpulse" r="22" fill="#c8f542" opacity=".18"/>
+  </svg>
+  <!-- texto en el centro-derecha: X tapa la esquina inferior izquierda con la foto de perfil -->
+  <div style="position:absolute;left:470px;top:96px;width:620px">
+    <div style="color:var(--muted);font-size:24px;margin-bottom:6px">Paid to Pons creators</div>
+    <div style="font-size:92px;font-weight:700;letter-spacing:-.04em;line-height:1">$158M+</div>
+    <div style="margin-top:22px;font-size:26px;font-weight:600;letter-spacing:-.01em">What did the creator make? <span style="color:var(--accent)">ponspays.xyz</span></div>
+  </div>
+</div>
+
+<script>
+  var v = new URLSearchParams(location.search).get('v') || 's1';
+  document.body.setAttribute('data-v', v);
+  document.getElementById(v).classList.add('on');
+  // curva del banner: la forma real de lo pagado a creadores (S suave), de izquierda a derecha
+  if (v === 'banner') {
+    var pts = [], n = 120;
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, x = 40 + t * 1420;
+      // plano a la izquierda (bajo el texto) y sube a la derecha, como el gráfico real
+      var s = 1 / (1 + Math.exp(-(t - 0.78) * 14));
+      var y = 452 - s * 330 - t * 22;
+      pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    document.getElementById('bline').setAttribute('points', pts.join(' '));
+    var last = pts[pts.length - 1].split(',');
+    ['bdot', 'bpulse'].forEach(function (id) { var c = document.getElementById(id); c.setAttribute('cx', last[0]); c.setAttribute('cy', last[1]); });
+  }
+</script>
+</body></html>

@@ -161,7 +161,7 @@ async function search(term) {
     list.replaceChildren(...rows.map((r) =>
       tokenRow(r, r._earn
         ? h('span', { class: 'pill' + (r.earningsKnown === false ? ' n' : '') }, r.earningsKnown === false ? 'No data' : usdK(r.earnedUsd))
-        : h('span', { class: 'pill mc', title: 'Market cap' }, usd(r.marketCapUsd)))));
+        : h('span', { class: 'pill mc', title: 'Market cap' }, usd(r.marketCapUsd) + ' mcap'))));
   } catch (_) {
     if (my === searchSeq) list.replaceChildren(h('div', { class: 'muted' }, 'Search failed. Try again.'));
   }
