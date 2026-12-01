@@ -26,7 +26,11 @@ async function up(path) {
   const res = await fetch(url, {
     headers: { 'user-agent': UA, accept: 'application/json' },
   });
-  if (!res.ok) throw new Error('upstream ' + res.status + ' ' + path);
+  if (!res.ok) {
+    const err = new Error('upstream ' + res.status + ' ' + path);
+    err.status = res.status;
+    throw err;
+  }
   return res.json();
 }
 
@@ -446,6 +450,10 @@ module.exports = async function handler(req, res) {
         ] });
     }
   } catch (err) {
-    return res.status(502).json({ error: 'upstream', detail: String(err && err.message) });
+    if (err && err.status === 404) {
+      res.setHeader('cache-control', 'public, s-maxage=60');
+      return res.status(404).json({ error: 'Pons has nothing at this address.' });
+    }
+    return res.status(502).json({ error: "Pons isn't responding right now. Try again in a minute.", detail: String(err && err.message) });
   }
 };

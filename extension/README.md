@@ -28,11 +28,16 @@ After changing code, hit the reload icon on the extension's card in `chrome://ex
 
 No wallet access, no tracking, nothing sent anywhere except the token address to ponspays.xyz.
 
-## Publish
+## Build
 
 ```bash
-cd extension && zip -r ../pons-pays-extension.zip . -x README.md
+sh extension/build.sh
 ```
+
+Makes `downloads/pons-pays-extension.zip` (the one ponspays.xyz/extension serves; commit it and
+deploy) and `pons-pays-extension.zip` (for the stores, git-ignored). Run it after every change here.
+
+## Publish
 
 - **Chrome Web Store**: developer account (one-time $5), upload the zip. Privacy tab:
   single purpose "show creator earnings on Pons token pages"; host permission justification

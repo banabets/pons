@@ -101,7 +101,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // espejo del rewrite /simulator -> index.html
-  const page = ['/', '/simulator', '/how-it-works', '/methodology', '/explore'].includes(url.pathname) ? 'index.html' : url.pathname;
+  const page = ['/', '/simulator', '/how-it-works', '/methodology', '/explore', '/extension'].includes(url.pathname) ? 'index.html' : url.pathname;
   const file = path.join(__dirname, page);
   fs.readFile(file, (err, data) => {
     if (err) {
@@ -122,6 +122,7 @@ const server = http.createServer(async (req, res) => {
       '.webmanifest': 'application/manifest+json',
       '.txt': 'text/plain; charset=utf-8',
       '.md': 'text/plain; charset=utf-8',
+      '.zip': 'application/zip',
     };
     res.setHeader('content-type', types[ext] || 'application/octet-stream');
     res.end(data);

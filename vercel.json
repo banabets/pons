@@ -40,6 +40,10 @@
     {
       "source": "/explore",
       "destination": "/index.html"
+    },
+    {
+      "source": "/extension",
+      "destination": "/index.html"
     }
   ],
   "crons": [

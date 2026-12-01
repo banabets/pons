@@ -396,6 +396,29 @@
   .how-item code{font-family:var(--mono);font-size:13px;background:var(--panel2);padding:2px 7px;border-radius:6px;color:var(--accent);white-space:nowrap}
   .how-cta{display:flex;align-items:center;gap:20px;margin-top:20px;padding-top:24px;border-top:1px solid var(--line)}
   .how-cta .btn{margin-top:0;font-size:14px;padding:11px 18px}
+  /* extension page */
+  .ext-hero{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:center;margin:6px 0 30px}
+  .ext-hero .how-head{margin:0}
+  .ext-hero .how-cta{border:0;padding:0;margin-top:22px}
+  .ext-note{font-size:13px;color:var(--dim);margin-top:12px}
+  .ext-mobile{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel2);color:var(--muted);font-size:13.5px;line-height:1.45}
+  .ext-card{background:#0a0b08;border:1px solid var(--line2);border-radius:18px;padding:16px 18px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .ext-card .t{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px}
+  .ext-card .t b{font-weight:600}.ext-card .t span{color:var(--muted)}
+  .ext-card .l{color:var(--muted);font-size:13px}
+  .ext-card .n{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:2px 0 4px}
+  .ext-card .s{color:var(--muted);font-size:12.5px}
+  .ext-card .rows{margin:14px 0 16px;border-top:1px solid var(--line)}
+  .ext-card .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .ext-card .r span{color:var(--muted)}.ext-card .r b{font-weight:600}
+  .ext-card .pl{padding:1px 8px;border-radius:999px;background:rgba(200,245,66,.14);color:var(--accent);font-size:12px}
+  .ext-card .c{display:block;text-align:center;background:var(--accent);color:#0a0b08;font-weight:650;font-size:14px;padding:11px;border-radius:999px}
+  .ext-steps{counter-reset:st;list-style:none;padding:0;margin:4px 0 0}
+  .ext-steps li{counter-increment:st;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted);line-height:1.55}
+  .ext-steps li:first-child{border-top:0}
+  .ext-steps li::before{content:counter(st);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(200,245,66,.14);color:var(--accent);font-weight:700;font-size:14px;display:grid;place-items:center}
+  .ext-steps b{color:var(--ink);font-weight:600}
+  .ext-steps code{font-family:var(--mono);font-size:13px;background:var(--panel2);padding:2px 7px;border-radius:6px;color:var(--accent)}
   .how-link{font-size:14px;font-weight:600;color:var(--accent)}
   @media (max-width:640px){
     .how{padding:24px 20px 30px}
@@ -406,6 +429,10 @@
     .split{flex-direction:column}
     .split>div{flex:none!important}
     .how-cta{flex-direction:column;align-items:flex-start;gap:14px}
+    .ext-hero{grid-template-columns:1fr;gap:26px}
+    .ext-card{max-width:340px}
+    .ext-mobile{display:block}
+    .ext-steps li{font-size:15px}
   }
 
   /* ---------- Ask Pons Pays (chat) ---------- */
@@ -466,6 +493,7 @@
     <a href="/explore" data-page="explore">Explore</a>
     <a href="/simulator" data-page="simulator">Simulator</a>
     <a href="/how-it-works" data-page="methodology">How it works</a>
+    <a href="/extension" data-page="extension">Extension</a>
   </nav>
   <a class="follow" id="nav-follow" hidden target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.3l-7.2 8.2L22.3 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16h1.8L6.7 4.9H4.8z"/></svg>Follow</a>
   <span class="upd" id="hdr-updated"></span>
@@ -505,6 +533,11 @@
           <div class="box-h"><b>Top earners</b><span>what creators made</span></div>
           <div id="lb-mini"><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div><div class="sk" style="height:57px"></div></div>
           <a class="box-f" href="/explore" data-page="explore" data-tab="top">See all →</a>
+        </div>
+        <div class="promo">
+          <b>Pons Pays in your browser</b>
+          <p>Open any token on ponsfamily.com and see what its creator made, right on the page.</p>
+          <a class="btn" href="/extension" data-page="extension">Get the extension</a>
         </div>
         <div class="promo">
           <b>What would you make?</b>
@@ -703,12 +736,68 @@
   </div>
 </div>
 
+<!-- ======================= EXTENSION ======================= -->
+<div id="extpage" hidden>
+  <div class="how">
+    <button class="back" data-home><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
+
+    <div class="ext-hero">
+      <header class="how-head">
+        <div class="label">Browser extension</div>
+        <h1>See what the creator made, right on Pons</h1>
+        <p>Open any token on ponsfamily.com and a small card shows what its creator actually made, the peak, and who launched it. Click the icon for top earners and search.</p>
+        <div class="how-cta">
+          <a class="btn" href="/downloads/pons-pays-extension.zip" download>Download for Chrome</a>
+          <a class="how-link" href="#ext-install" id="ext-howto">How to install →</a>
+        </div>
+        <div class="ext-note">Chrome, Brave and Edge · Free · No wallet access, no tracking</div>
+        <div class="ext-mobile">It's for desktop browsers. Open ponspays.xyz/extension on your computer to install it.</div>
+      </header>
+      <div class="ext-card" aria-label="Example of the card on a token page">
+        <div class="t"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg><b>Pons Pays</b><span id="ext-sym">· $UBIK</span></div>
+        <div class="l">The creator made</div>
+        <div class="n" id="ext-n">$521,998</div>
+        <div class="s" id="ext-s">from $30.7M of trading</div>
+        <div class="rows">
+          <div class="r"><span>Creator tax</span><b id="ext-tax">1%</b></div>
+          <div class="r"><span>Trades</span><b id="ext-trades">89,882</b></div>
+          <div class="r"><span>Launched by</span><b id="ext-by">0xc08c…c362</b></div>
+        </div>
+        <span class="c">Full breakdown on Pons Pays →</span>
+      </div>
+    </div>
+
+    <section class="how-card" id="ext-install">
+      <div class="how-k">Install · about a minute</div>
+      <h2>Four steps</h2>
+      <ol class="ext-steps">
+        <li><b>Download</b> the zip above and double-click it to unzip. You get a <b>pons-pays-extension</b> folder.</li>
+        <li>In Chrome, type <code>chrome://extensions</code> in the address bar. Brave: <code>brave://extensions</code>. Edge: <code>edge://extensions</code>.</li>
+        <li>Turn on <b>Developer mode</b> (top right).</li>
+        <li>Click <b>Load unpacked</b> and pick the folder. Done: open any token on ponsfamily.com.</li>
+      </ol>
+      <p class="how-fine">Keep the folder somewhere it won't get deleted: Chrome loads the extension from it. To update, download it again, replace the folder and hit reload on the extension.</p>
+    </section>
+
+    <section class="how-list">
+      <div class="how-item">
+        <h3>What it can see</h3>
+        <p>It only runs on ponsfamily.com. It reads the token address of the page you're on and asks Pons Pays for that token's numbers. No wallet, no keys, no browsing history, nothing sent anywhere else.</p>
+      </div>
+      <div class="how-item">
+        <h3>Why "Developer mode"?</h3>
+        <p>Because it's installed from a file instead of the Chrome Web Store. It's a small card and a popup, nothing else.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
 <!-- ======================= DETAIL (token / creator / matches) ======================= -->
 <div id="detail" hidden></div>
 
 <footer>
   <div>Data from Pons's public API · Not affiliated with Pons<span id="foot-follow"></span></div>
-  <div><a href="/how-it-works" data-page="methodology" style="color:var(--accent)">How it works</a> · No wallet · No login</div>
+  <div><a href="/how-it-works" data-page="methodology" style="color:var(--accent)">How it works</a> · <a href="/extension" data-page="extension" style="color:var(--accent)">Extension</a> · No wallet · No login</div>
 </footer>
 
 <nav class="tabbar" aria-label="Sections">
@@ -831,9 +920,12 @@
   }
   function artUrl(a) {
     if (!a) return null;
-    if (/^https?:\/\//i.test(a)) return a;
+    // Cualquier CID de IPFS (ipfs://… o un gateway como ipfs.io/ipfs/…) va por nuestro proxy:
+    // varios gateways bloquean la carga desde otros dominios.
     var m = String(a).match(/(baf[a-z0-9]{20,})/i) || String(a).match(/(Qm[1-9A-HJ-NP-Za-km-z]{40,})/);
-    return m ? (API + "?r=art&src=" + encodeURIComponent("ipfs://" + m[1])) : null;
+    if (m) return API + "?r=art&src=" + encodeURIComponent("ipfs://" + m[1]);
+    // otras imágenes: solo https (http se bloquea en una página https); si fallan queda la inicial
+    return /^https:\/\//i.test(a) ? a : null;
   }
   function avHtml(sym, artwork, cls) {
     var u = artUrl(artwork);
@@ -1271,6 +1363,7 @@
     $("home").hidden = true;
     $("simpage").hidden = true;
     $("methpage").hidden = true;
+    $("extpage").hidden = true;
     $("explorepage").hidden = true;
     $("explorepage").hidden = false;
     document.body.className = "home on-explore";
@@ -1289,6 +1382,7 @@
     $("home").hidden = true;
     $("simpage").hidden = true;
     $("methpage").hidden = false;
+    $("extpage").hidden = true;
     $("explorepage").hidden = true;
     document.body.className = "home on-meth";
     if (push) history.pushState(null, "", "/how-it-works");
@@ -1296,11 +1390,43 @@
     window.scrollTo(0, 0);
   }
 
+  function showExt(push) {
+    detail.hidden = true; detail.innerHTML = "";
+    $("home").hidden = true;
+    $("simpage").hidden = true;
+    $("methpage").hidden = true;
+    $("explorepage").hidden = true;
+    $("extpage").hidden = false;
+    document.body.className = "home on-ext";
+    if (push) history.pushState(null, "", "/extension");
+    document.title = "Browser extension · Pons Pays";
+    window.scrollTo(0, 0);
+    fillExtCard();
+  }
+
+  // La tarjeta de ejemplo usa al top earner en vivo (si falla, queda el ejemplo estático).
+  var extFilled = false;
+  function fillExtCard() {
+    if (extFilled) return;
+    extFilled = true;
+    api({ r: "leaderboard", n: 1 }).then(function (d) {
+      var r = d && d.rows && d.rows[0];
+      if (!r || r.earningsKnown === false) return;
+      setTxt("ext-sym", "· $" + r.symbol);
+      setTxt("ext-n", usdExact(r.earnedUsd));
+      setTxt("ext-s", r.volumeKnown === false ? num(r.trades) + " trades" : "from " + usd(r.volumeUsd) + " of trading");
+      setTxt("ext-tax", r.protocol === "v1" ? "None (v1)" : pct(r.taxPct));
+      setTxt("ext-trades", num(r.trades));
+      setTxt("ext-by", short(r.creator));
+    }).catch(function () { extFilled = false; });
+  }
+
   function showSim(push) {
     detail.hidden = true; detail.innerHTML = "";
     $("home").hidden = true;
     $("simpage").hidden = false;
     $("methpage").hidden = true;
+    $("extpage").hidden = true;
     $("explorepage").hidden = true;
     document.body.className = "home on-sim";
     if (push) history.pushState(null, "", "/simulator");
@@ -1320,6 +1446,7 @@
     detail.hidden = true; detail.innerHTML = "";
     $("simpage").hidden = true;
     $("methpage").hidden = true;
+    $("extpage").hidden = true;
     $("explorepage").hidden = true;
     $("home").hidden = false;
     document.body.className = "home";
@@ -1329,6 +1456,7 @@
     $("home").hidden = true;
     $("simpage").hidden = true;
     $("methpage").hidden = true;
+    $("extpage").hidden = true;
     $("explorepage").hidden = true;
     detail.hidden = false;
     shareAction = null; copyAction = null;
@@ -1431,6 +1559,7 @@
     if (location.pathname === "/" && qParam) return lookup(qParam);
     if (location.pathname === "/simulator") return showSim(false);
     if (location.pathname === "/how-it-works" || location.pathname === "/methodology") return showMeth(false);
+    if (location.pathname === "/extension") return showExt(false);
     if (location.pathname === "/explore") return showExplore(false, new URLSearchParams(location.search).get("tab") || "trend");
     var pm = location.pathname.match(/^\/([tc])\/(0x[0-9a-fA-F]{40})$/);
     var params = new URLSearchParams(location.search);
@@ -1861,6 +1990,7 @@
       var which = pg.getAttribute("data-page");
       if (which === "explore") showExplore(true, pg.getAttribute("data-tab") || "trend");
       else if (which === "methodology") { if ($("methpage").hidden) showMeth(true); }
+      else if (which === "extension") { if ($("extpage").hidden) showExt(true); }
       else if ($("simpage").hidden) showSim(true);
       document.querySelectorAll(".tabbar a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-page") === which); });
       return;
@@ -1883,6 +2013,10 @@
       else window.scrollTo({ top: 0, behavior: "smooth" });
       document.querySelectorAll(".tabbar a").forEach(function (a) { a.classList.toggle("on", a === g); });
     }
+  });
+  $("ext-howto").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    $("ext-install").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("home-link").addEventListener("click", function (ev) {
     ev.preventDefault();

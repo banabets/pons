@@ -88,7 +88,7 @@ const TOOLS = [
   },
   {
     name: 'trending',
-    description: 'The biggest tokens on Pons right now by market cap, with what each creator earned. Some older (v1) tokens report no creator earnings: earningsKnown=false means "no data", not $0.',
+    description: 'The biggest tokens on Pons right now by market cap, with what each creator earned. earningsKnown=false means "no data", not $0. v1 tokens have no creator tax and an unknown total volume (null).',
     input_schema: { type: 'object', properties: { limit: { type: 'integer', minimum: 1, maximum: 25 }, pair: PAIR } },
   },
   {
@@ -145,9 +145,11 @@ async function runTool(name, input) {
       return {
         address: t.address, symbol: t.symbol, name: t.name, stage: t.stage,
         pair: t.quoteSymbol, pairClass: t.pairClass, creator: t.creator,
-        creatorTaxPct: t.taxPct,
+        protocol: t.protocol, creatorTaxPct: t.protocol === 'v1' ? null : t.taxPct,
         earnedUsd: round(t.earnedUsd), earnedInPairAsset: round(t.earned, 6), earningsKnown: t.earningsKnown,
-        realVolumeUsd: round(t.volumeUsd), apiReportedVolumeUsd: round(t.reportedVolumeUsd),
+        v1Payouts: t.protocol === 'v1' ? t.payouts : undefined,
+        realVolumeUsd: t.volumeKnown === false ? null : round(t.volumeUsd),
+        apiReportedVolumeUsd: t.volumeKnown === false ? undefined : round(t.reportedVolumeUsd),
         trades: t.trades, marketCapUsd: round(t.marketCapUsd),
         createdAt: t.createdAt ? new Date(t.createdAt * 1000).toISOString() : null,
         graduatedAt: t.graduatedAt ? new Date(t.graduatedAt * 1000).toISOString() : null,
@@ -179,7 +181,8 @@ async function runTool(name, input) {
         totalEarnedUsd: round(p.totalEarnedUsd),
         tokens: (p.launches || []).map((t) => ({
           symbol: t.symbol, address: t.address, pair: t.quoteSymbol, stage: t.stage,
-          earnedUsd: round(t.earnedUsd), realVolumeUsd: round(t.volumeUsd), taxPct: t.taxPct,
+          earnedUsd: t.earningsKnown === false ? null : round(t.earnedUsd), protocol: t.protocol,
+          realVolumeUsd: t.volumeKnown === false ? null : round(t.volumeUsd), taxPct: t.protocol === 'v1' ? null : t.taxPct,
         })),
         page: '/c/' + p.address,
       };
@@ -190,7 +193,8 @@ async function runTool(name, input) {
         note: 'Sample: the ' + d.count + ' largest tokens on Pons, ranked by creator earnings.',
         rows: byPair(d.rows, input.pair).slice(0, clampInt(input.limit, 1, 25, 10)).map((r, i) => ({
           rank: i + 1, symbol: r.symbol, address: r.address, pair: r.quoteSymbol, pairClass: r.pairClass,
-          earnedUsd: round(r.earnedUsd), realVolumeUsd: round(r.volumeUsd), trades: r.trades, taxPct: r.taxPct,
+          earnedUsd: round(r.earnedUsd), realVolumeUsd: r.volumeKnown === false ? null : round(r.volumeUsd), trades: r.trades,
+          taxPct: r.protocol === 'v1' ? null : r.taxPct, protocol: r.protocol,
         })),
       };
     }
@@ -199,7 +203,7 @@ async function runTool(name, input) {
       return byPair(d.rows, input.pair).slice(0, clampInt(input.limit, 1, 25, 8)).map((r) => ({
         symbol: r.symbol, address: r.address, pair: r.quoteSymbol, pairClass: r.pairClass,
         marketCapUsd: round(r.marketCapUsd), earnedUsd: r.earningsKnown === false ? null : round(r.earnedUsd),
-        earningsKnown: r.earningsKnown !== false, realVolumeUsd: round(r.volumeUsd),
+        earningsKnown: r.earningsKnown !== false, realVolumeUsd: r.volumeKnown === false ? null : round(r.volumeUsd), protocol: r.protocol,
       }));
     }
     case 'new_launches': {

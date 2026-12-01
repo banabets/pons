@@ -59,6 +59,7 @@ Things only the owner can do, in order:
 | `/explore` | Trending · New launches · Top earners, with pair filters |
 | `/simulator` | What you'd make for a given volume and tax (`?tax=2&vol=50000` to share) |
 | `/how-it-works` | Where the numbers come from |
+| `/extension` | The browser extension: what it does, download (`downloads/pons-pays-extension.zip`) and install steps |
 | `/#ask` | Opens the AI chat (when `ANTHROPIC_API_KEY` is set) |
 
 ## API (`api/`)
