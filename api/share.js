@@ -38,21 +38,30 @@ function nf(n) {
   return Math.round(Number(n) || 0).toLocaleString('en-US');
 }
 
+/** Ganancias del creador en la moneda del par. v1 no tiene creator-earnings: sumamos ?view=payouts (como Pons). */
+async function earnedQuote(t) {
+  if (t.protocol === 'v1') {
+    const p = await up('/api/launches/' + t.address + '?view=payouts');
+    return Array.isArray(p) ? p.reduce((s, x) => s + (Number(x.quoteAmount) || 0), 0) : 0;
+  }
+  const e = await up('/api/launches/' + t.address + '?view=creator-earnings');
+  return Number(e && e.quote) || 0;
+}
+
 async function tokenMeta(address) {
-  const [t, e] = await Promise.all([
-    up('/api/launches/' + address),
-    up('/api/launches/' + address + '?view=creator-earnings'),
-  ]);
-  const earned = Number(e && e.quote) || 0;
+  const t = await up('/api/launches/' + address);
+  const earned = await earnedQuote(t).catch(() => 0);
   const quoteUsd = t.quoteUsd || 1;
   const tax = (Number(t.creatorTaxBps) || 0) / 100;
-  const volumeQuote = earned / (0.007 + tax / 100);
+  // la fórmula 0.70% + tax es de v2; en v1 usamos el volumen de Pons
+  const v1 = t.protocol === 'v1';
+  const volumeQuote = v1 ? 0 : earned / (0.007 + tax / 100);
   const symbol = t.symbol || 'Token';
 
   return {
     title: symbol + ': the creator made ' + money(earned * quoteUsd),
     desc:
-      money(volumeQuote * quoteUsd) + ' of real volume · ' + nf(t.tradeCount) +
+      (v1 ? 'v1 launch · ' : money(volumeQuote * quoteUsd) + ' of real volume · ') + nf(t.tradeCount) +
       ' trades · ' + tax + '% creator tax · earned ' +
       (earned < 1 ? earned.toFixed(4) : earned.toFixed(3)) + ' ' +
       ((t.quote && t.quote.symbol) || ''),
@@ -65,8 +74,7 @@ async function creatorMeta(wallet) {
   const earnings = await Promise.all(
     rows.map(async (t) => {
       try {
-        const e = await up('/api/launches/' + t.address + '?view=creator-earnings');
-        return (Number(e && e.quote) || 0) * (t.quoteUsd || 1);
+        return (await earnedQuote(t)) * (t.quoteUsd || 1);
       } catch (_) {
         return 0;
       }

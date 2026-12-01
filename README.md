@@ -80,7 +80,9 @@ Everything is cached at the edge (`s-maxage`) so Pons isn't hammered.
 - **Real volume** is derived: `volume = earnings / (0.007 + tax)`. On graduated tokens Pons's own
   `volume` field often comes in far too low; the hourly candles match the derived number.
 - **Top earners** is a sample: the 80 largest tokens by market cap, not every token ever.
-- **Older v1 tokens** don't report creator earnings: shown as "No data", never as $0.
+- **Older v1 tokens** have no `creator-earnings` view. Like Pons's own site, we add up their
+  `?view=payouts` instead (paid in the quote token). Their total volume is unknown (the formula
+  is v2-only and Pons's `volume` field there is 24h), so we show the payout count instead. If payouts can't be loaded: "No data", never $0.
 
 ## Known limits
 

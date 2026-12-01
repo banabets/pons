@@ -994,7 +994,7 @@
     return p === "all" ? rows : rows.filter(function (r) { return r.pairClass === p; });
   }
   function earnedPill(r, cls) {
-    if (r.earningsKnown === false) return '<span class="' + cls + ' n" title="This token does not report creator earnings (older v1 launch)">No data</span>';
+    if (r.earningsKnown === false) return '<span class="' + cls + ' n" title="Pons has no creator earnings for this token yet">No data</span>';
     return '<span class="' + cls + (r.earnedUsd > 0 ? " g" : " n") + '">' + usdK(r.earnedUsd) + "</span>";
   }
 
@@ -1006,7 +1006,7 @@
     el.innerHTML = '<div class="hc-k">Example · top earner</div>' +
       '<div class="hc-row">' + avHtml(r.symbol, r.artwork) + '<div><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + "</span></div></div>" +
       '<div class="hc-big g">' + usdExact(r.earnedUsd) + "</div>" +
-      '<div class="hc-sub">What its creator made, from ' + usd(r.volumeUsd) + " of trading and " + num(r.trades) + " trades.</div>" +
+      '<div class="hc-sub">What its creator made, ' + (r.volumeKnown === false ? "in " + (r.payouts ? num(r.payouts) + " payouts and " : "") : "from " + usd(r.volumeUsd) + " of trading and ") + num(r.trades) + " trades.</div>" +
       '<span class="hc-go">See how →</span>';
   }
 
@@ -1117,7 +1117,7 @@
     $("trend").innerHTML = rows.map(function (r, i) {
       return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
         '<div class="nm"><b>' + esc(r.symbol) + "</b><span>" + pairTag(r) + " " + usd(r.marketCapUsd) + " market cap</span></div>" +
-        '<div class="meta">' + (r.earningsKnown === false ? "" : usd(r.volumeUsd) + " volume") + "</div>" +
+        '<div class="meta">' + (r.earningsKnown === false || r.volumeKnown === false ? "" : usd(r.volumeUsd) + " volume") + "</div>" +
         earnedPill(r, "pill") + "</div>";
     }).join("") || '<div class="empty">No ' + (PAIR_NAME[state.trendPair] || "").toLowerCase() + "-paired tokens among the biggest right now.</div>";
   }
@@ -1253,7 +1253,7 @@
           '<div class="meta"></div><span class="pill g">' + usdExact(r.earnedUsd) + "</span></div>";
       }
       return '<div class="row" data-t="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) +
-        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>#" + rank + " · " + usd(r.volumeUsd) + " volume</span></div>" +
+        '<div class="nm"><b>' + esc(r.symbol) + "</b><span>#" + rank + (r.volumeKnown === false ? " · v1" : " · " + usd(r.volumeUsd) + " volume") + "</span></div>" +
         '<div class="meta">' + pct(r.taxPct) + " tax</div>" +
         '<span class="pill n">' + usdExact(r.earnedUsd) + "</span></div>";
     }).join("");
@@ -1453,6 +1453,7 @@
     api({ r: "token", a: address }).then(function (d) {
       var t = d.token || {}, peak = d.peak, h = d.creatorHistory;
       var rate = 0.007 + (t.taxPct || 0) / 100;
+      var v1 = t.protocol === "v1";
       var pts = (peak && peak.points ? peak.points : []).filter(function (p) { return p.c > 0; });
       var first = pts[0], last = pts[pts.length - 1];
       var chg = first && last ? (last.c / first.c - 1) * 100 : null;
@@ -1464,16 +1465,18 @@
       var hit = h && h.launches ? Math.round(((h.graduated || 0) / h.launches) * 100) : 0;
 
       var stats = [
-        ["Real volume", usd(t.volumeUsd)],
+        v1 ? ["Payouts", t.payouts ? num(t.payouts) : "—"] : ["Real volume", usd(t.volumeUsd)],
         ["Trades", num(t.trades)],
         ["Creator tax", pct(t.taxPct)],
         ["Market cap", usd(t.marketCapUsd)],
         ["Launched", t.createdAt ? DATE.format(new Date(t.createdAt * 1000)) : "—"],
-        t.graduatedAt ? ["Time to graduate", duration(t.daysToGraduate), "g"] : ["Status", "On the curve"],
+        t.graduatedAt ? ["Time to graduate", duration(t.daysToGraduate), "g"]
+          : t.stage === "graduated" ? ["Status", "Graduated", "g"] : ["Status", "On the curve"],
         peak && peak.multiple > 1.02
           ? ["Peak", "×" + nf2.format(peak.multiple) + (peak.coversLaunch ? "" : " <small>partial</small>"), "g", true]
           : ["Peak", "—"],
-        ["Volume for $1K", usd(1000 / rate) + " <small>volume</small>", "", true]
+        v1 ? ["Protocol", "v1"]
+           : ["Volume for $1K", usd(1000 / rate) + " <small>volume</small>", "", true]
       ];
 
       var html =
@@ -1496,17 +1499,21 @@
             return '<div><div class="k">' + s[0] + '</div><div class="v ' + (s[2] || "") + '">' + (s[3] ? s[1] : esc(s[1])) + "</div></div>";
           }).join("") + "</div>" +
           "<h2>How the creator got paid</h2>" +
-          '<p class="about">The creator keeps <b>0.70% of every trade</b> plus <b>100% of their ' + pct(t.taxPct) + ' creator tax</b>. ' +
-            "Buys and sells both count. " +
+          (v1
+            ? '<p class="about">This is an older v1 launch. Pons pays its creator in ' + esc(t.quoteSymbol) + " payouts, and this is all of them added up" + (t.payouts ? " (" + num(t.payouts) + " payouts)" : "") + ". "
+            : '<p class="about">The creator keeps <b>0.70% of every trade</b> plus <b>100% of their ' + pct(t.taxPct) + ' creator tax</b>. ' +
+            "Buys and sells both count. ") +
             (down ? "That's how a creator gets paid while the price falls: what pays is volume, not price."
                   : "What pays is volume, not price.") +
           "</p>" +
         "</main>" +
         "<aside><div class=\"side-stick\">" +
           '<div class="panel"><h3>Breakdown</h3>' +
-            '<div class="ln"><span>Real volume</span><b>' + usdExact(t.volumeUsd) + "</b></div>" +
-            '<div class="ln"><span>Fee share · 0.70%</span><b>' + usdExact(t.volumeUsd * 0.007) + "</b></div>" +
-            '<div class="ln"><span>Creator tax · ' + pct(t.taxPct) + "</span><b>" + usdExact(t.volumeUsd * (t.taxPct || 0) / 100) + "</b></div>" +
+            (v1
+              ? '<div class="ln"><span>Payouts to creator</span><b>' + (t.payouts ? num(t.payouts) : "—") + "</b></div>"
+              : '<div class="ln"><span>Real volume</span><b>' + usdExact(t.volumeUsd) + "</b></div>" +
+                '<div class="ln"><span>Fee share · 0.70%</span><b>' + usdExact(t.volumeUsd * 0.007) + "</b></div>" +
+                '<div class="ln"><span>Creator tax · ' + pct(t.taxPct) + "</span><b>" + usdExact(t.volumeUsd * (t.taxPct || 0) / 100) + "</b></div>") +
             '<div class="ln tot"><span>Creator made</span><b>' + usdExact(t.earnedUsd) + "</b></div>" +
             '<div class="ln" style="padding-top:2px"><span></span><span style="font-size:12px;color:var(--dim)">' + amt(t.earned) + " " + esc(t.quoteSymbol) + "</span></div>" +
             '<button class="cta" id="d-share">Share image</button>' +
@@ -1614,7 +1621,7 @@
             return '<div class="row" data-t="' + esc(t.address) + '">' + avHtml(t.symbol, t.artwork) +
               '<div class="nm"><b>' + esc(t.symbol) + "</b><span>" + esc(t.quoteSymbol) + " · tax " + pct(t.taxPct) + " · " +
                 (t.stage === "graduated" ? "graduated" : "on curve") + "</span></div>" +
-              '<div class="meta">' + usd(t.volumeUsd) + " volume</div>" +
+              '<div class="meta">' + (t.volumeKnown === false ? "" : usd(t.volumeUsd) + " volume") + "</div>" +
               '<span class="pill ' + (t.earnedUsd > 0 ? "g" : "n") + '">' + usdExact(t.earnedUsd) + "</span></div>";
           }).join("") : '<div class="empty">No launches found.</div>') +
         "</main>" +
@@ -1741,7 +1748,7 @@
         x.stroke();
       }
       cardLines(x, W, 990, [
-        ["Real volume", usd(t.volumeUsd)],
+        t.protocol === "v1" ? ["Payouts", t.payouts ? num(t.payouts) : "—"] : ["Real volume", usd(t.volumeUsd)],
         ["Trades", num(t.trades)],
         ["Creator tax", pct(t.taxPct)]
       ]);

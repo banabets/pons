@@ -157,7 +157,7 @@ async function tokenCard(a) {
         h('div', { style: { fontSize: 104, fontWeight: 600, letterSpacing: -3, lineHeight: 1, color: known ? C.ink : C.muted } }, known ? usdExact(t.earnedUsd) : 'No data')),
       chart),
     h('div', { style: { display: 'flex', gap: 64 } },
-      stat('Real volume', usd(t.volumeUsd)),
+      t.protocol === 'v1' ? stat('Payouts', t.payouts ? num(t.payouts) : '—') : stat('Real volume', usd(t.volumeUsd)),
       stat('Trades', num(t.trades)),
       stat('Creator tax', (t.taxPct || 0) + '%'),
       stat('Status', t.stage === 'graduated' ? 'Graduated' : 'On curve', t.stage === 'graduated' ? C.accent : C.ink)));

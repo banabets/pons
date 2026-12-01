@@ -78,7 +78,13 @@ function pairClass(t) {
 function shape(t, earnings) {
   const earned = Number(earnings && earnings.quote) || 0;
   const quoteUsd = t.quoteUsd || 1;
-  const { volumeQuote, volumeUsd } = deriveVolume(earned, t.creatorTaxBps, quoteUsd);
+  const v1 = t.protocol === 'v1';
+  // En v1 no hay forma de sacar el volumen total: la fórmula 0.70% + tax es
+  // de v2 y el campo volume de Pons ahí es solo de 24h. Mejor 0 + volumeKnown
+  // false que un número engañoso.
+  const { volumeQuote, volumeUsd } = v1
+    ? { volumeQuote: 0, volumeUsd: 0 }
+    : deriveVolume(earned, t.creatorTaxBps, quoteUsd);
   const days =
     t.graduatedAt && t.createdAt
       ? (t.graduatedAt - t.createdAt) / 86400
@@ -97,6 +103,8 @@ function shape(t, earnings) {
     taxPct: (Number(t.creatorTaxBps) || 0) / 100,
     earned,
     earningsKnown: !!(earnings && earnings.quote != null),
+    protocol: t.protocol || null,
+    volumeKnown: !v1,
     earnedUsd: earned * quoteUsd,
     volumeQuote,
     volumeUsd,
@@ -108,16 +116,33 @@ function shape(t, earnings) {
     graduatedAt: t.graduatedAt || null,
     daysToGraduate: days,
     credits: (earnings && earnings.credits) || 0,
+    payouts: (earnings && earnings.payouts) || null, // v1: cuántos pagos se sumaron
     socials: t.socials || {},
   };
 }
 
+/**
+ * Lo que ganó el creador, en el mismo formato que ?view=creator-earnings.
+ * Los tokens v1 no tienen esa vista (devuelve null): ahí Pons suma los pagos
+ * de ?view=payouts, y hacemos lo mismo para que los números cuadren con su web.
+ */
+async function earningsFor(t) {
+  if (t.protocol === 'v1') {
+    try {
+      const p = await up('/api/launches/' + t.address + '?view=payouts');
+      if (!Array.isArray(p) || !p.length) return null;
+      const quote = p.reduce((sum, x) => sum + (Number(x.quoteAmount) || 0), 0);
+      return { quote, credits: 0, source: 'payouts', payouts: p.length };
+    } catch (_) {
+      return null;
+    }
+  }
+  return up('/api/launches/' + t.address + '?view=creator-earnings');
+}
+
 async function tokenShape(address) {
-  const [t, e] = await Promise.all([
-    up('/api/launches/' + address),
-    up('/api/launches/' + address + '?view=creator-earnings'),
-  ]);
-  return shape(t, e);
+  const t = await up('/api/launches/' + address);
+  return shape(t, await earningsFor(t));
 }
 
 async function peakMultiple(address) {
@@ -176,7 +201,7 @@ async function leaderboard(limit) {
 
   const rows = await mapLimit(items, 12, async (t) => {
     try {
-      const e = await up('/api/launches/' + t.address + '?view=creator-earnings');
+      const e = await earningsFor(t);
       const s = shape(t, e);
       return {
         address: s.address,
@@ -192,6 +217,9 @@ async function leaderboard(limit) {
         earnedUsd: s.earnedUsd,
         earningsKnown: s.earningsKnown,
         volumeUsd: s.volumeUsd,
+        volumeKnown: s.volumeKnown,
+        protocol: s.protocol,
+        payouts: s.payouts,
         trades: s.trades,
         stage: s.stage,
       };
@@ -223,7 +251,7 @@ async function profile(address) {
   const launches = (p.launches || []).slice(0, 40);
   const withEarnings = await mapLimit(launches, 6, async (t) => {
     try {
-      const e = await up('/api/launches/' + t.address + '?view=creator-earnings');
+      const e = await earningsFor(t);
       return shape(t, e);
     } catch (_) {
       return shape(t, null);

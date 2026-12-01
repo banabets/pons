@@ -6,3 +6,5 @@ preview*.png
 og.html
 node_modules/
 .env*
+extension/
+pons-pays-extension.zip
