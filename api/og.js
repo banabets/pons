@@ -159,7 +159,7 @@ async function tokenCard(a) {
     h('div', { style: { display: 'flex', gap: 64 } },
       t.protocol === 'v1' ? stat('Payouts', t.payouts ? num(t.payouts) : '—') : stat('Real volume', usd(t.volumeUsd)),
       stat('Trades', num(t.trades)),
-      stat('Creator tax', (t.taxPct || 0) + '%'),
+      stat('Creator tax', t.protocol === 'v1' ? 'None (v1)' : (t.taxPct || 0) + '%'),
       stat('Status', t.stage === 'graduated' ? 'Graduated' : 'On curve', t.stage === 'graduated' ? C.accent : C.ink)));
 }
 

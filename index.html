@@ -1467,7 +1467,7 @@
       var stats = [
         v1 ? ["Payouts", t.payouts ? num(t.payouts) : "—"] : ["Real volume", usd(t.volumeUsd)],
         ["Trades", num(t.trades)],
-        ["Creator tax", pct(t.taxPct)],
+        v1 ? ["Creator tax", "None (v1)"] : ["Creator tax", pct(t.taxPct)],
         ["Market cap", usd(t.marketCapUsd)],
         ["Launched", t.createdAt ? DATE.format(new Date(t.createdAt * 1000)) : "—"],
         t.graduatedAt ? ["Time to graduate", duration(t.daysToGraduate), "g"]
@@ -1500,7 +1500,7 @@
           }).join("") + "</div>" +
           "<h2>How the creator got paid</h2>" +
           (v1
-            ? '<p class="about">This is an older v1 launch. Pons pays its creator in ' + esc(t.quoteSymbol) + " payouts, and this is all of them added up" + (t.payouts ? " (" + num(t.payouts) + " payouts)" : "") + ". "
+            ? '<p class="about">This is an older v1 launch. v1 tokens have <b>no creator tax</b>: the creator is paid out from the trading fees of its Uniswap pool, in ' + esc(t.quoteSymbol) + ". This is all of those payouts added up" + (t.payouts ? " (" + num(t.payouts) + " payouts)" : "") + ". "
             : '<p class="about">The creator keeps <b>0.70% of every trade</b> plus <b>100% of their ' + pct(t.taxPct) + ' creator tax</b>. ' +
             "Buys and sells both count. ") +
             (down ? "That's how a creator gets paid while the price falls: what pays is volume, not price."
@@ -1588,12 +1588,14 @@
     return [
       t.symbol + " (" + t.name + ") · " + t.quoteSymbol + " pair", "",
       "The creator made " + usdExact(t.earnedUsd) + " (" + amt(t.earned) + " " + t.quoteSymbol + ")",
-      "Real volume: " + usd(t.volumeUsd) + " · " + num(t.trades) + " trades",
-      "Creator tax: " + pct(t.taxPct),
-      t.graduatedAt ? "Graduated in " + duration(t.daysToGraduate) : "Still on the curve", "",
-      "$1,000 here needs " + usd(1000 / rate) + " of volume.",
+      t.protocol === "v1"
+        ? (t.payouts ? num(t.payouts) + " payouts · " : "") + num(t.trades) + " trades"
+        : "Real volume: " + usd(t.volumeUsd) + " · " + num(t.trades) + " trades",
+      t.protocol === "v1" ? "v1 launch: no creator tax, paid out from pool fees" : "Creator tax: " + pct(t.taxPct),
+      t.graduatedAt ? "Graduated in " + duration(t.daysToGraduate) : t.stage === "graduated" ? "Graduated" : "Still on the curve", "",
+      t.protocol === "v1" ? null : "$1,000 here needs " + usd(1000 / rate) + " of volume.",
       "via ponspays"
-    ].join("\n");
+    ].filter(function (l) { return l !== null; }).join("\n");
   }
 
   /* ---------------- creator page ---------------- */
@@ -1750,7 +1752,7 @@
       cardLines(x, W, 990, [
         t.protocol === "v1" ? ["Payouts", t.payouts ? num(t.payouts) : "—"] : ["Real volume", usd(t.volumeUsd)],
         ["Trades", num(t.trades)],
-        ["Creator tax", pct(t.taxPct)]
+        t.protocol === "v1" ? ["Creator tax", "None (v1)"] : ["Creator tax", pct(t.taxPct)]
       ]);
       x.fillStyle = "#5d6455"; x.font = "400 26px " + SANS;
       x.fillText("Volume, not price. · ponspays", 96, H - 70);

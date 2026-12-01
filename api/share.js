@@ -62,7 +62,7 @@ async function tokenMeta(address) {
     title: symbol + ': the creator made ' + money(earned * quoteUsd),
     desc:
       (v1 ? 'v1 launch · ' : money(volumeQuote * quoteUsd) + ' of real volume · ') + nf(t.tradeCount) +
-      ' trades · ' + tax + '% creator tax · earned ' +
+      ' trades · ' + (v1 ? 'no creator tax' : tax + '% creator tax') + ' · earned ' +
       (earned < 1 ? earned.toFixed(4) : earned.toFixed(3)) + ' ' +
       ((t.quote && t.quote.symbol) || ''),
   };

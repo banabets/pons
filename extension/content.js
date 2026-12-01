@@ -197,7 +197,9 @@
     const rows = h('div', { class: 'rows' });
     const row = (k, v) => rows.append(h('div', { class: 'row' }, h('span', null, k), h('b', null, v)));
 
-    row('Creator tax', pct(t.taxPct));
+    // v1 no tiene creator tax: Pons manda 0 porque el campo no existe ahí.
+    row('Creator tax', t.protocol === 'v1' ? 'None (v1)' : pct(t.taxPct));
+    if (t.protocol === 'v1') row('Paid from', 'Pool fees');
     row('Trades', num(t.trades));
     // Same rule as the site: only show a real run-up, and flag it when the
     // hourly candles don't reach back to launch.

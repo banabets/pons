@@ -124,7 +124,7 @@ async function loadHere() {
       h('div', { class: 'big' + (known ? '' : ' nodata') }, known ? usdExact(t.earnedUsd) : 'No data'),
       h('div', { class: 'sub' }, known
         ? (t.volumeKnown === false
-            ? (t.payouts ? num(t.payouts) + ' payouts · ' : '') + num(t.trades) + ' trades'
+            ? 'v1 · no creator tax · ' + (t.payouts ? num(t.payouts) + ' payouts' : num(t.trades) + ' trades')
             : 'From ' + usd(t.volumeUsd) + ' of trading · ' + num(t.trades) + ' trades')
         : 'Pons has no creator earnings for this token yet.'),
       h('a', { class: 'cta', href: SITE + '/t/' + t.address, target: '_blank' }, 'Full breakdown →'));
