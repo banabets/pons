@@ -709,6 +709,16 @@
     .ask-lamp .lamp-orb{width:76px;height:76px}
     .ask-lamp .lamp-t{font-size:30px}
   }
+
+  /* ---------- móvil: sin zoom al escribir, redes en una línea ---------- */
+  @media (max-width:640px){
+    /* iOS hace zoom si el texto de un campo mide menos de 16px */
+    input,select,textarea,.search input,.ask-f input,.lamp-bar input,#q{font-size:16px!important}
+    .socials{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-right:-20px;padding-right:20px;scrollbar-width:none}
+    .socials::-webkit-scrollbar{display:none}
+    .soc{flex:none;font-size:12.5px;padding:7px 11px;gap:6px}
+    .soc span{max-width:120px}
+  }
   /* monitores grandes: la página crece en vez de quedar como una franja en el medio */
   @media (min-width:1600px){
     .page{max-width:1480px;grid-template-columns:minmax(0,1fr) 380px;gap:72px;padding-left:56px;padding-right:56px}
