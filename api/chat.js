@@ -21,9 +21,42 @@
 const pons = require('./pons.js');
 
 const MODEL = process.env.CHAT_MODEL || 'claude-opus-5-5';
-const OA_KEY = process.env.AI_API_KEY || '';
-const OA_BASE = (process.env.AI_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/$/, '');
-const OA_MODEL = process.env.AI_MODEL || 'llama-3.3-70b-versatile';
+// .trim(): al pegar en Vercel se cuelan espacios o saltos de línea
+const OA_KEY = (process.env.AI_API_KEY || '').trim();
+const OA_BASE = (process.env.AI_BASE_URL || 'https://api.groq.com/openai/v1').trim().replace(/\/+$/, '');
+const OA_MODEL = (process.env.AI_MODEL || 'llama-3.3-70b-versatile').trim();
+// Opcional: modelos de respaldo si el principal está saturado (503/429), separados por coma.
+const OA_FALLBACKS = (process.env.AI_MODEL_FALLBACK ||
+  // con Gemini, si no se indica otra cosa: modelos más chicos y con más capacidad
+  (/generativelanguage\.googleapis\.com/.test(OA_BASE) ? 'gemini-flash-lite-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite' : ''))
+  .split(',').map((m) => m.trim()).filter((m) => m && m !== OA_MODEL);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Una llamada con respaldo: si un modelo está saturado o se cuelga, prueba el siguiente.
+ *  deadline: hora límite (ms) para no pasarnos de los 60 s de la función en Vercel. */
+async function oaCall(body, deadline) {
+  const models = [OA_MODEL].concat(OA_FALLBACKS);
+  let last = null;
+  for (let i = 0; i < models.length; i++) {
+    const left = deadline - Date.now();
+    if (left < 4000) break;
+    if (i > 0) await sleep(300);
+    try {
+      const r = await fetch(OA_BASE + '/chat/completions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + OA_KEY },
+        body: JSON.stringify(Object.assign({}, body, { model: models[i] })),
+        signal: AbortSignal.timeout(Math.min(15000, left - 2000)),
+      });
+      const j = await r.json().catch(() => ({}));
+      last = { r, j, model: models[i] };
+      if (r.status !== 503 && r.status !== 429 && r.status !== 500) return last; // solo saltamos por saturación
+    } catch (err) {
+      last = { r: { status: 504, ok: false }, j: {}, model: models[i] }; // se colgó: siguiente modelo
+    }
+  }
+  return last || { r: { status: 504, ok: false }, j: {}, model: OA_MODEL };
+}
 const configured = () => Boolean(OA_KEY || process.env.ANTHROPIC_API_KEY);
 // Si el modelo rechaza una petición, la API la reintenta en otro modelo. Haiku no lo soporta.
 const FALLBACK = /haiku/.test(MODEL) ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
@@ -315,18 +348,17 @@ const OA_TOOLS = TOOLS.map((t) => ({ type: 'function', function: { name: t.name,
 async function openAICompatible(history, res) {
   const msgs = [{ role: 'system', content: SYSTEM }].concat(history);
   const used = [];
+  const deadline = Date.now() + 55000;
   try {
     for (let round_ = 0; round_ < MAX_TOOL_ROUNDS; round_++) {
-      const r = await fetch(OA_BASE + '/chat/completions', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + OA_KEY },
-        body: JSON.stringify({ model: OA_MODEL, messages: msgs, tools: OA_TOOLS, tool_choice: 'auto', temperature: 0.3, max_tokens: 1200 }),
-        signal: AbortSignal.timeout(45000),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (r.status === 429) return res.status(429).json({ error: 'The assistant is busy. Try again in a minute.' });
+      const { r, j, model } = await oaCall({ messages: msgs, tools: OA_TOOLS, tool_choice: 'auto', temperature: 0.3, max_tokens: 1200 }, deadline);
+      if ([429, 503, 504].includes(r.status)) return res.status(503).json({ error: 'The assistant is very busy right now. Try again in a minute.', model });
       if (r.status === 401 || r.status === 403) return res.status(503).json({ error: 'The assistant is misconfigured (API key).' });
-      if (!r.ok) return res.status(502).json({ error: 'The assistant is unavailable right now.', status: r.status, detail: j && j.error && j.error.message });
+      if (!r.ok) {
+        // Gemini a veces responde con un array de errores
+        const e = Array.isArray(j) ? j[0] && j[0].error : j && j.error;
+        return res.status(502).json({ error: 'The assistant is unavailable right now.', status: r.status, model, detail: (e && (e.message || e.status)) || null });
+      }
 
       const msg = (j.choices && j.choices[0] && j.choices[0].message) || {};
       const calls = msg.tool_calls || [];
