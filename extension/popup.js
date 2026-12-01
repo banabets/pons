@@ -25,11 +25,13 @@ const usd = (n) => {
 };
 const usdK = (n) => {
   if (!isFinite(n) || n <= 0) return '$0';
+  if (n < 1) return '<$1';
   if (n >= 1e6) return '$' + nf2.format(n / 1e6) + 'M';
   if (n >= 1e4) return '$' + nf1.format(n / 1e3) + 'K';
   return '$' + nfInt.format(n);
 };
-const usdExact = (n) => '$' + nfInt.format(Math.round(n || 0));
+// menos de $100 con centavos: unos centavos no deben leerse como "$0"
+const usdExact = (n) => { n = n || 0; return n > 0 && n < 100 ? '$' + nf2.format(n) : '$' + nfInt.format(Math.round(n)); };
 const num = (n) => (isFinite(n) ? nfInt.format(Math.round(n)) : '—');
 const pct = (n) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(n || 0) + '%';
 const short = (a) => (a ? a.slice(0, 6) + '…' + a.slice(-4) : '—');

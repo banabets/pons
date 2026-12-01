@@ -944,12 +944,14 @@
   }
   function usdK(n) {
     if (!isFinite(n) || n <= 0) return "$0";
+    if (n < 1) return "<$1";
     if (n >= 1e6) return "$" + nf2.format(n / 1e6) + "M";
     if (n >= 1e4) return "$" + nf1.format(n / 1e3) + "K";
     return "$" + nfInt.format(n);
   }
   function setTxt(id, v) { var el = $(id); if (el) el.textContent = v; }
-  function usdExact(n) { return "$" + nfInt.format(Math.round(n || 0)); }
+  // menos de $100: con centavos, para que unos centavos no se lean como "$0"
+  function usdExact(n) { n = n || 0; return n > 0 && n < 100 ? "$" + nf2.format(n) : "$" + nfInt.format(Math.round(n)); }
   function amt(n) {
     if (!isFinite(n)) return "—";
     return new Intl.NumberFormat("en-US", { maximumFractionDigits: n < 1 ? 6 : 4 }).format(n);
@@ -1758,8 +1760,13 @@
       bindBack();
 
       function subDefault() {
+        if (t.earningsKnown !== false && !(t.earnedUsd > 0)) {
+          $("t-sub").textContent = t.trades ? "Nothing yet: its trades haven't paid any fees to the creator." : "Nothing yet: nobody has traded it.";
+          $("t-label").textContent = madeLabel;
+          return;
+        }
         var s = "Market cap " + usd(t.marketCapUsd);
-        if (chg != null) s += ' · price <span class="' + (down ? "dn" : "up") + '">' + (chg >= 0 ? "+" : "−") + nf1.format(Math.abs(chg)) + "%</span> past " + spanDays + " days";
+        if (chg != null) s += ' · price <span class="' + (down ? "dn" : "up") + '">' + (chg >= 0 ? "+" : "−") + nf1.format(Math.abs(chg)) + "%</span> past " + spanDays + (spanDays === 1 ? " day" : " days");
         $("t-sub").innerHTML = s;
         $("t-label").textContent = madeLabel;
       }

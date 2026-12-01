@@ -84,7 +84,7 @@ async function artData(artwork) {
   }
 }
 
-const usdExact = (n) => '$' + Math.round(n || 0).toLocaleString('en-US');
+const usdExact = (n) => { n = n || 0; return n > 0 && n < 100 ? '$' + n.toFixed(2) : '$' + Math.round(n).toLocaleString('en-US'); };
 function usd(n) {
   if (!isFinite(n) || n <= 0) return '$0';
   if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';

@@ -108,7 +108,9 @@ function shape(t, earnings) {
     feeRecipient: (t.fees && t.fees.recipient) === 'holders' ? 'holders' : 'creator',
     taxPct: (Number(t.creatorTaxBps) || 0) / 100,
     earned,
-    earningsKnown: !!(earnings && earnings.quote != null),
+    // v2 sin registro de ganancias (token recién lanzado) = $0 de verdad, no "sin datos".
+    // Solo v1 sin payouts legibles queda como "No data".
+    earningsKnown: !!(earnings && earnings.quote != null) || t.protocol !== 'v1',
     protocol: t.protocol || null,
     volumeKnown: !v1,
     earnedUsd: earned * quoteUsd,

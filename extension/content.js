@@ -18,7 +18,8 @@
     if (n >= 1e6) return '$' + nf2.format(n / 1e6) + 'M';
     return '$' + nfInt.format(n);
   };
-  const usdExact = (n) => '$' + nfInt.format(Math.round(n || 0));
+  // menos de $100 con centavos: unos centavos no deben leerse como "$0"
+const usdExact = (n) => { n = n || 0; return n > 0 && n < 100 ? '$' + nf2.format(n) : '$' + nfInt.format(Math.round(n)); };
   const amt = (n) =>
     isFinite(n) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: n < 1 ? 6 : 4 }).format(n) : '—';
   const num = (n) => (isFinite(n) ? nfInt.format(Math.round(n)) : '—');
@@ -188,6 +189,7 @@
     } else {
       out.push(
         h('div', { class: 'big' }, usdExact(t.earnedUsd)),
+        !(t.earnedUsd > 0) ? h('div', { class: 'sub' }, t.trades ? "Nothing yet: its trades haven't paid fees to the creator." : 'Nothing yet: nobody has traded it.') : null,
         h('div', { class: 'sub' },
           amt(t.earned) + ' ' + t.quoteSymbol + (t.protocol === 'v1' && t.payouts
             ? ' · ' + num(t.payouts) + ' payouts'
@@ -219,7 +221,7 @@
     }
     out.push(rows);
     out.push(h('a', { class: 'cta', href: SITE + '/t/' + t.address, target: '_blank', rel: 'noopener' }, 'Full breakdown on Pons Pays →'));
-    return out;
+    return out.filter(Boolean);
   }
 
   function load(address, force) {
