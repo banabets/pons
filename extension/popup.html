@@ -9,100 +9,121 @@
     --ink:#e9ecdf; --muted:#8e9583; --dim:#5d6455; --accent:#c8f542; --red:#ff6b5a;
   }
   * { box-sizing: border-box; margin: 0; }
-  html, body { background: var(--bg); }
+  /* tamaño fijo: el popup nunca hace scroll */
+  html, body { background: var(--bg); width: 360px; height: 540px; overflow: hidden; }
   body {
-    width: 360px; min-height: 420px; color: var(--ink);
+    color: var(--ink); display: flex; flex-direction: column;
     font: 14px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  [hidden] { display: none !important; }
 
-  header { display: flex; align-items: center; gap: 9px; padding: 14px 16px 10px; }
+  header { display: flex; align-items: center; gap: 9px; padding: 14px 12px 8px 16px; flex: none; }
   header b { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
-  header a.site { margin-left: auto; color: var(--muted); font-size: 12.5px; padding: 4px 8px; border-radius: 999px; }
-  header a.site:hover { color: var(--ink); background: var(--line); }
+  .icons { margin-left: auto; display: flex; gap: 2px; }
+  .ib { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+  .ib:hover { background: var(--panel2); color: var(--ink); }
 
-  .search { position: relative; margin: 2px 16px 6px; }
-  .search input {
-    width: 100%; background: var(--panel); border: 1px solid var(--line2); color: var(--ink);
-    border-radius: 999px; padding: 10px 14px 10px 36px; font: inherit; font-size: 14px; outline: none;
-  }
-  .search input::placeholder { color: var(--dim); }
-  .search input:focus { border-color: var(--accent); }
-  .search input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.7); cursor: pointer; }
-  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--dim); }
-
-  .hero { padding: 14px 16px 4px; }
-  .label { color: var(--muted); font-size: 13px; }
-  .big { font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1.12; margin-top: 2px; }
+  .view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .pad { padding: 0 16px; }
+  .label { color: var(--muted); font-size: 12.5px; }
+  .big { font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
   .big.nodata { color: var(--dim); font-size: 28px; }
-  .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-  .sub .up { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .up { color: var(--accent); }
+  svg.spark { display: block; flex: none; }
 
-  /* token de la pestaña actual */
-  .here { margin: 10px 16px 2px; padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line2); }
-  .here .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .here .cta { display: block; margin-top: 12px; text-align: center; background: var(--accent); color: var(--bg); font-weight: 650; padding: 10px; border-radius: 999px; }
-  .here .cta:hover { filter: brightness(1.06); }
-
-  h2 { font-size: 15px; font-weight: 650; padding: 18px 16px 6px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; }
-  h2 small { color: var(--dim); font-size: 12px; font-weight: 500; }
-
-  .list { padding: 0 8px 10px; }
-  .row { display: flex; align-items: center; gap: 11px; padding: 9px 8px; border-radius: 12px; cursor: pointer; }
+  .h3 { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 16px 4px; font-size: 13px; font-weight: 650; }
+  .h3 small { color: var(--dim); font-weight: 500; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 6px 16px; cursor: pointer; }
   .row:hover { background: var(--panel); }
-  .av { width: 34px; height: 34px; border-radius: 50%; flex: none; background: var(--panel2); object-fit: cover;
-        display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); overflow: hidden; }
-  .nm { min-width: 0; flex: 1; }
-  .nm b { display: block; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .nm span { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pill { flex: none; font-weight: 650; font-size: 13px; padding: 5px 10px; border-radius: 999px; background: rgba(200,245,66,.14); color: var(--accent); min-width: 74px; text-align: center; }
+  .av { width: 30px; height: 30px; border-radius: 50%; flex: none; background: var(--panel2); object-fit: cover;
+        display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); overflow: hidden; }
+  .nm { flex: 1; min-width: 0; }
+  .nm b { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nm span { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill { flex: none; font-weight: 650; font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: rgba(200,245,66,.14); color: var(--accent); min-width: 66px; text-align: center; }
   .pill.n { background: var(--panel2); color: var(--dim); }
   .pill.mc { background: var(--panel2); color: var(--ink); }
 
-  .muted { color: var(--muted); font-size: 13px; padding: 10px 16px; }
-  .skel { height: 34px; margin: 6px 8px; border-radius: 10px; background: linear-gradient(90deg,var(--line),var(--line2),var(--line)); background-size: 200% 100%; animation: sh 1.2s infinite linear; }
-  .skel.big { height: 40px; width: 60%; margin: 6px 0; }
+  .foot { margin-top: auto; padding: 10px 16px 13px; border-top: 1px solid var(--line); text-align: center; flex: none; }
+  .foot a { color: var(--accent); font-weight: 600; font-size: 13px; }
+
+  /* token */
+  .tk { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .tk .av { width: 36px; height: 36px; }
+  .tk b { font-size: 15px; font-weight: 650; }
+  .tk span { display: block; color: var(--muted); font-size: 12px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .kv span { color: var(--muted); } .kv b { font-weight: 600; text-align: right; }
+  .btns { display: flex; gap: 8px; padding: 12px 16px 0; flex: none; }
+  .cta { flex: 1; display: block; text-align: center; background: var(--accent); color: var(--bg); font-weight: 650; font-size: 13.5px; padding: 10px; border-radius: 999px; }
+  .cta.dark { background: var(--panel2); color: var(--ink); }
+  .cta:hover { filter: brightness(1.06); }
+
+  /* búsqueda */
+  .search { margin: 2px 16px 8px; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--accent); border-radius: 999px; padding: 0 6px 0 14px; flex: none; }
+  .search svg { color: var(--dim); flex: none; }
+  .search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font: inherit; font-size: 14px; padding: 10px 0; }
+  .search input::placeholder { color: var(--dim); }
+  .hint { color: var(--dim); font-size: 12.5px; padding: 8px 16px; }
+
+  .skel { height: 30px; margin: 6px 16px; border-radius: 10px; background: linear-gradient(90deg,var(--line),var(--line2),var(--line)); background-size: 200% 100%; animation: sh 1.2s infinite linear; }
+  .skel.big { height: 38px; width: 60%; margin: 4px 0 6px; }
   @keyframes sh { to { background-position: -200% 0; } }
-  footer { color: var(--dim); font-size: 11.5px; padding: 6px 16px 14px; }
-  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
   <header>
     <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>
     <b>Pons Pays</b>
-    <a class="site" href="https://www.ponspays.xyz" target="_blank">ponspays.xyz ↗</a>
+    <div class="icons">
+      <button class="ib" id="search-btn" title="Search" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="ib" href="https://www.ponspays.xyz" target="_blank" title="Open ponspays.xyz" aria-label="Open ponspays.xyz">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
   </header>
 
-  <div class="search">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search a token or paste 0x…" autocomplete="off" spellcheck="false">
-  </div>
-
-  <!-- resultados de búsqueda -->
-  <section id="results" hidden>
-    <div class="list" id="results-list"></div>
-  </section>
-
-  <!-- vista normal -->
-  <section id="home">
-    <div id="here" class="here" hidden></div>
-
-    <div class="hero">
+  <!-- cualquier página: total + gráfico + top 5 -->
+  <section class="view" id="home">
+    <div class="pad">
       <div class="label">Paid to Pons creators</div>
       <div class="big" id="total"><div class="skel big"></div></div>
-      <div class="sub" id="total-sub">&nbsp;</div>
+      <div class="sub" id="today">&nbsp;</div>
     </div>
-
-    <h2>Top earners <small>what the creator made</small></h2>
-    <div class="list" id="top">
-      <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
-    </div>
+    <svg class="spark" id="spark" width="360" height="92" viewBox="0 0 360 92" aria-hidden="true"></svg>
+    <div class="h3">Top earners <small>what the creator made</small></div>
+    <div id="top5"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="foot"><a href="https://www.ponspays.xyz/explore?tab=top" target="_blank">See all on ponspays.xyz →</a></div>
   </section>
 
-  <footer>Live data from Pons. Not financial advice.</footer>
+  <!-- en una página de token de ponsfamily.com -->
+  <section class="view" id="token" hidden>
+    <div class="pad" id="tok-head"><div class="skel big"></div></div>
+    <svg class="spark" id="tok-spark" width="360" height="80" viewBox="0 0 360 80" aria-hidden="true"></svg>
+    <div class="pad" id="tok-kv"></div>
+    <div class="btns" id="tok-btns"></div>
+    <div class="h3" style="padding-top:12px">Top earners <small>right now</small></div>
+    <div id="top2"><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
+  <!-- búsqueda (se abre con la lupa) -->
+  <section class="view" id="find" hidden>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="Token name, ticker or 0x…" autocomplete="off" spellcheck="false">
+      <button class="ib" id="close-search" title="Close search" aria-label="Close search" style="width:28px;height:28px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="results"><div class="hint">Type a name or ticker, or paste a contract address.</div></div>
+  </section>
+
   <script src="popup.js"></script>
 </body>
 </html>
