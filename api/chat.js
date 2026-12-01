@@ -19,6 +19,23 @@
  */
 
 const pons = require('./pons.js');
+const xp = require('./_xp.js');
+
+/** XP por pregunta respondida (si la persona firmó). Nunca rompe el chat. */
+async function xpFor(req, messages) {
+  try {
+    const token = String((req.headers && req.headers['x-xp-token']) || '').trim();
+    if (!token || !xp.enabled()) return null;
+    const a = await xp.sessionAddress(token);
+    if (!a) return null;
+    const last = [...messages].reverse().find((m) => m.role === 'user' && typeof m.content === 'string');
+    const r = await xp.awardQuestion(a, last && last.content);
+    const p = await xp.profile(a);
+    return { gained: r.gained, left: r.left, reason: r.reason || null, total: p.xp, level: p.level, name: p.name, floor: p.floor, next: p.next };
+  } catch (_) {
+    return null;
+  }
+}
 
 const MODEL = process.env.CHAT_MODEL || 'claude-opus-5-5';
 // .trim(): al pegar en Vercel se cuelan espacios o saltos de línea
@@ -346,7 +363,7 @@ function cleanHistory(raw) {
 
 const OA_TOOLS = TOOLS.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.input_schema } }));
 
-async function openAICompatible(history, res) {
+async function openAICompatible(history, res, req) {
   const msgs = [{ role: 'system', content: SYSTEM }].concat(history);
   const used = [];
   const deadline = Date.now() + 55000;
@@ -364,7 +381,8 @@ async function openAICompatible(history, res) {
       const msg = (j.choices && j.choices[0] && j.choices[0].message) || {};
       const calls = msg.tool_calls || [];
       if (!calls.length) {
-        return res.status(200).json({ reply: String(msg.content || '').trim() || "I couldn't find an answer for that.", tools: used });
+        const reply = String(msg.content || '').trim();
+        return res.status(200).json({ reply: reply || "I couldn't find an answer for that.", tools: used, xp: reply ? await xpFor(req, history) : null });
       }
       msgs.push({ role: 'assistant', content: msg.content || null, tool_calls: calls });
       const results = await Promise.all(calls.map(async (c) => {
@@ -403,7 +421,7 @@ module.exports = async function handler(req, res) {
   const blocked = allow(clientIp(req));
   if (blocked) return res.status(429).json({ error: blocked });
 
-  if (OA_KEY) return openAICompatible(messages, res);
+  if (OA_KEY) return openAICompatible(messages, res, req);
 
   const { Anthropic, client } = await getClient();
   const used = [];

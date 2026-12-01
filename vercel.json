@@ -48,6 +48,10 @@
     {
       "source": "/privacy",
       "destination": "/index.html"
+    },
+    {
+      "source": "/xp",
+      "destination": "/index.html"
     }
   ],
   "crons": [

@@ -24,6 +24,7 @@ const shareHandler = require('./api/share.js');
 const chatHandler = require('./api/chat.js');
 const ogHandler = require('./api/og.js');
 const seoHandler = require('./api/seo.js');
+const xpHandler = require('./api/xp.js');
 const PORT = process.env.PORT || 8787;
 
 function makeShim(req, res, query) {
@@ -70,6 +71,20 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (url.pathname === '/api/xp') {
+    const query = {};
+    url.searchParams.forEach((v, k) => (query[k] = v));
+    let raw = '';
+    req.on('data', (c) => { raw += c; if (raw.length > 16e3) req.destroy(); });
+    req.on('end', async () => {
+      const shim = makeShim(req, res, query);
+      shim.method = req.method;
+      try { shim.body = raw ? JSON.parse(raw) : null; } catch (_) { shim.body = null; }
+      try { await xpHandler(shim, shim); } catch (err) { res.statusCode = 500; res.end(JSON.stringify({ error: String(err && err.message) })); }
+    });
+    return;
+  }
+
   if (url.pathname === '/api/chat') {
     let raw = '';
     req.on('data', (c) => { raw += c; if (raw.length > 64e3) req.destroy(); });
@@ -101,7 +116,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // espejo del rewrite /simulator -> index.html
-  const page = ['/', '/simulator', '/how-it-works', '/methodology', '/explore', '/extension', '/privacy'].includes(url.pathname) ? 'index.html' : url.pathname;
+  const page = ['/', '/simulator', '/how-it-works', '/methodology', '/explore', '/extension', '/privacy', '/xp'].includes(url.pathname) ? 'index.html' : url.pathname;
   const file = path.join(__dirname, page);
   fs.readFile(file, (err, data) => {
     if (err) {

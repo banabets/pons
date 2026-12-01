@@ -761,6 +761,56 @@
     .wbtn.on::before{margin:0}
     .nav .wbtn{margin-left:0}
   }
+
+  /* ---------- XP ---------- */
+  html.no-xp .xp-only{display:none!important}
+  .xp-pill{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:4px 12px 4px 4px;border-radius:999px;background:var(--panel2);color:var(--ink);font:650 13px var(--sans);white-space:nowrap}
+  .xp-pill[hidden]{display:none}
+  .xp-pill .xp-u{color:var(--muted);font-weight:600}
+  .xp-ring{--p:0%;width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--accent) 0 var(--p),var(--line2) 0);display:grid;place-items:center}
+  .xp-ring i{width:18px;height:18px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
+  .xp-pill.bump{animation:xpBump .6s ease-out}
+  @keyframes xpBump{40%{transform:scale(1.12)}}
+  .xp-toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--ink);color:var(--bg);font:650 13px var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.2);white-space:nowrap}
+  .xp-toast[hidden]{display:none}
+  .xp-toast .b{background:var(--accent);color:#0a0b08;border-radius:999px;padding:2px 9px;font-weight:800}
+  .xp-toast.go{animation:xpToast 2.6s ease-out forwards}
+  @keyframes xpToast{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+  .ask-xp{font-size:12px;color:var(--muted);text-align:center;padding:0 12px 4px}
+  .ask-xp:empty{display:none}
+  .ask-xp button{background:none;border:0;color:var(--accent-text);font:650 12.5px var(--sans);cursor:pointer;padding:2px}
+  .ask-xp .xp-mini{color:var(--ink);font-weight:650}
+  .xp-err{color:var(--red);font-size:12.5px;margin-top:6px}
+  .xp-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+  .xp-muted{color:var(--muted);margin:6px 0 14px}
+  .xp-lvl{display:flex;align-items:center;gap:16px}
+  .xp-bigring{--p:0%;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 0 var(--p),var(--line2) 0);display:grid;place-items:center;flex:none}
+  .xp-bigring i{width:66px;height:66px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:800}
+  .xp-lvl b{display:block;font-size:22px;font-weight:650}
+  .xp-lvl span{color:var(--muted)}
+  .xp-bar{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:16px 0 4px}
+  .xp-bar i{display:block;height:100%;background:var(--accent)}
+  .xp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+  .xp-kpis div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+  .xp-kpis span{display:block;color:var(--muted);font-size:12px}
+  .xp-kpis b{display:block;font-size:19px;font-weight:700;margin-top:2px}
+  .xp-badges{display:flex;gap:8px;flex-wrap:wrap}
+  .xp-badge{padding:6px 11px;border-radius:999px;border:1px solid var(--line2);font-size:12.5px;font-weight:600}
+  .xp-badge.off{opacity:.4}
+  .xp-earn .xp-e{padding:12px 0;border-top:1px solid var(--line)}
+  .xp-earn .xp-e:first-of-type{border-top:0}
+  .xp-earn b{display:block;font-size:22px;color:var(--accent-text);font-weight:700}
+  .xp-earn span{color:var(--muted);font-size:13.5px}
+  .xp-bh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 8px}
+  .xp-bh span{color:var(--muted);font-size:13px}
+  #xp-board tr.me td{background:rgba(200,245,66,.14)}
+  @media (max-width:1180px){ .xp-pill{padding:3px} .xp-pill b,.xp-pill .xp-u{display:none} }
+  @media (max-width:760px){
+    /* tablets angostas: los links secundarios quedan en el footer y en "More" */
+    .links a[data-page=methodology],.links a[data-page=extension],.links a[data-page=simulator]{display:none}
+  }
+  @media (max-width:760px){ .xp-grid{grid-template-columns:1fr} }
+  @media (max-width:640px){ .xp-pill{padding:3px 9px 3px 3px} .xp-pill b{font-size:12px} }
   /* monitores grandes: la página crece en vez de quedar como una franja en el medio */
   @media (min-width:1600px){
     .page{max-width:1480px;grid-template-columns:minmax(0,1fr) 380px;gap:72px;padding-left:56px;padding-right:56px}
@@ -799,6 +849,7 @@
     <a href="/how-it-works" data-page="methodology">How it works</a>
     <a href="/extension" data-page="extension">Extension</a>
   </nav>
+  <a class="xp-pill" id="xp-pill" href="/xp" data-page="xp" hidden><span class="xp-ring" id="xp-ring"><i id="xp-lvl">1</i></span><b id="xp-total">0</b><span class="xp-u">XP</span></a>
   <button class="wbtn" id="wallet-btn" type="button" aria-haspopup="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 14.5h1"/></svg><span id="wallet-label">Connect wallet</span></button>
   <button class="theme-btn search-tgl" id="search-tgl" type="button" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode" title="Light / dark">
@@ -868,6 +919,11 @@
             <span class="tool-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 14.5h1"/></svg></span>
             <span class="nm"><b id="tool-wallet-t">Your creator page</b><span id="tool-wallet-s">See what you made as a creator</span></span>
             <span class="tool-go" id="tool-wallet-go">Connect</span>
+          </a>
+          <a class="tool xp-only" href="/xp" data-page="xp">
+            <span class="tool-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <span class="nm"><b>Earn XP</b><span>Ask questions, climb the board</span></span>
+            <span class="tool-go">XP</span>
           </a>
           <a class="tool ai-only" href="#" data-ask>
             <span class="tool-ico"><span class="nav-orb" aria-hidden="true"></span></span>
@@ -1137,6 +1193,31 @@
   </div>
 </div>
 
+<!-- ======================= XP ======================= -->
+<div id="xppage" hidden>
+  <div class="how">
+    <button class="back" data-home><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
+    <header class="how-head">
+      <div class="label">XP</div>
+      <h1>Earn XP for using Pons Pays</h1>
+      <p>Ask the AI and come back every day. XP is tied to your wallet, levels unlock badges, and there's a weekly leaderboard. XP is points on this site, not a token.</p>
+    </header>
+    <div class="xp-grid">
+      <section class="how-card xp-card" id="xp-card"></section>
+      <section class="how-card xp-earn">
+        <div class="how-k">How you earn</div>
+        <div class="xp-e"><b>+10 XP</b><span>each question the AI answers, up to 20 a day</span></div>
+        <div class="xp-e"><b>+25 XP</b><span>first visit of the day; double from a 7-day streak</span></div>
+        <div class="xp-e"><b>+100 XP</b><span>once, when you verify your wallet</span></div>
+      </section>
+    </div>
+    <section class="how-card" style="padding:0;overflow:hidden">
+      <div class="xp-bh"><div><div class="how-k" style="margin:0">Weekly leaderboard</div><span id="xp-week">Resets every Monday (UTC)</span></div></div>
+      <div class="xt-wrap"><table class="xt" id="xp-board"></table></div>
+    </section>
+  </div>
+</div>
+
 <!-- ======================= DETAIL (token / creator / matches) ======================= -->
 <div id="detail" hidden></div>
 
@@ -1156,6 +1237,7 @@
 <div class="more-sheet" id="more-sheet" hidden>
   <div class="ask-grab" style="display:block"></div>
   <a href="/how-it-works" data-page="methodology">How it works</a>
+  <a href="/xp" data-page="xp" class="xp-only">Your XP & leaderboard</a>
   <a href="/extension" data-page="extension">Browser extension</a>
   <a href="/privacy">Privacy</a>
   <button type="button" id="more-theme">Switch light / dark</button>
@@ -1174,6 +1256,8 @@
 </div>
 <div class="wal-menu" id="wal-menu" hidden>
   <a href="#" id="wal-me">Your creator page</a>
+  <a href="/xp" id="wal-xp" data-page="xp" class="xp-only">Your XP</a>
+  <button type="button" id="wal-verify" class="xp-only" hidden>Verify wallet to earn XP</button>
   <button type="button" id="wal-copy">Copy address</button>
   <button type="button" id="wal-off">Disconnect</button>
 </div>
@@ -1198,10 +1282,12 @@
       </div>
     </div>
   </div>
+  <div class="xp-toast" id="xp-toast" hidden><span class="b" id="xp-toast-n">+10 XP</span><span id="xp-toast-t">Question answered</span></div>
   <form class="ask-f" id="ask-form" autocomplete="off">
     <input id="ask-q" maxlength="600" placeholder="Ask about any token or creator…" aria-label="Your question" />
     <button id="ask-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
+  <div class="ask-xp xp-only" id="ask-xp"></div>
   <div class="ask-fine">Not financial advice. AI can get things wrong, so double-check on the token page.</div>
 </section>
 
@@ -1808,6 +1894,7 @@
     $("simpage").hidden = true;
     $("methpage").hidden = true;
     $("extpage").hidden = true;
+    $("xppage").hidden = true;
     $("explorepage").hidden = true;
     $("explorepage").hidden = false;
     document.body.className = "home on-explore";
@@ -1827,6 +1914,7 @@
     $("simpage").hidden = true;
     $("methpage").hidden = false;
     $("extpage").hidden = true;
+    $("xppage").hidden = true;
     $("explorepage").hidden = true;
     document.body.className = "home on-meth";
     if (push) history.pushState(null, "", "/how-it-works");
@@ -1841,6 +1929,7 @@
     $("methpage").hidden = true;
     $("explorepage").hidden = true;
     $("extpage").hidden = false;
+    $("xppage").hidden = true;
     document.body.className = "home on-ext";
     if (push) history.pushState(null, "", "/extension");
     document.title = "Browser extension · Pons Pays";
@@ -1865,12 +1954,24 @@
     }).catch(function () { extFilled = false; });
   }
 
+  function showXp(push) {
+    detail.hidden = true; detail.innerHTML = "";
+    $("home").hidden = true; $("simpage").hidden = true; $("methpage").hidden = true;
+    $("explorepage").hidden = true; $("extpage").hidden = true; $("xppage").hidden = false;
+    document.body.className = "home on-xp";
+    if (push) history.pushState(null, "", "/xp");
+    document.title = "XP · Pons Pays";
+    window.scrollTo(0, 0);
+    if (window.__xpRender) window.__xpRender();
+  }
+
   function showSim(push) {
     detail.hidden = true; detail.innerHTML = "";
     $("home").hidden = true;
     $("simpage").hidden = false;
     $("methpage").hidden = true;
     $("extpage").hidden = true;
+    $("xppage").hidden = true;
     $("explorepage").hidden = true;
     document.body.className = "home on-sim";
     if (push) history.pushState(null, "", "/simulator");
@@ -1891,6 +1992,7 @@
     $("simpage").hidden = true;
     $("methpage").hidden = true;
     $("extpage").hidden = true;
+    $("xppage").hidden = true;
     $("explorepage").hidden = true;
     $("home").hidden = false;
     document.body.className = "home";
@@ -1901,6 +2003,7 @@
     $("simpage").hidden = true;
     $("methpage").hidden = true;
     $("extpage").hidden = true;
+    $("xppage").hidden = true;
     $("explorepage").hidden = true;
     detail.hidden = false;
     shareAction = null; copyAction = null;
@@ -2004,6 +2107,7 @@
     if (location.pathname === "/simulator") return showSim(false);
     if (location.pathname === "/how-it-works" || location.pathname === "/methodology") return showMeth(false);
     if (location.pathname === "/extension") return showExt(false);
+    if (location.pathname === "/xp") return showXp(false);
     if (location.pathname === "/privacy") {
       showExt(false);
       document.title = "Privacy · Pons Pays";
@@ -2481,6 +2585,7 @@
       if (which === "explore") showExplore(true, pg.getAttribute("data-tab") || "trend");
       else if (which === "methodology") { if ($("methpage").hidden) showMeth(true); }
       else if (which === "extension") { if ($("extpage").hidden) showExt(true); }
+      else if (which === "xp") { if ($("xppage").hidden) showXp(true); }
       else if ($("simpage").hidden) showSim(true);
       document.querySelectorAll(".tabbar a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-page") === which); });
       return;
@@ -2604,6 +2709,7 @@
     if (open) { window.dispatchEvent(new Event("eip6963:requestProvider")); walRenderList(); }
   }
   function walConnect(p) {
+    wallet.provider = p.provider;
     p.provider.request({ method: "eth_requestAccounts" }).then(function (accs) {
       var a = accs && accs[0];
       if (!/^0x[0-9a-fA-F]{40}$/.test(a || "")) throw new Error("No account");
@@ -2615,6 +2721,7 @@
         walPaint();
       });
       walOpen(false); walPaint();
+      if (window.__xpOnWallet) window.__xpOnWallet();
       openCreator(a, true);
     }).catch(function (e) {
       walRenderList(e && e.code === 4001 ? "You cancelled the connection." : "Couldn't connect. Try again.");
@@ -2640,6 +2747,7 @@
   $("wal-off").addEventListener("click", function () {
     wallet.address = null; try { localStorage.removeItem("wallet"); } catch (e) {}
     walMenu(false); walPaint();
+    if (window.__xpOnWallet) window.__xpOnWallet();
   });
   $("tool-wallet").addEventListener("click", function (ev) {
     ev.preventDefault();
@@ -2648,6 +2756,127 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { walOpen(false); walMenu(false); } });
   walPaint();
   window.__walletAddr = function () { return wallet.address || ""; };
+  window.__walletProvider = function () {
+    return wallet.provider || (wallet.providers[0] && wallet.providers[0].provider) || window.ethereum || null;
+  };
+
+  /* ---------------- XP ---------------- */
+  var xps = { enabled: false, token: null, profile: null };
+  try { xps.token = localStorage.getItem("xpToken") || null; } catch (e) {}
+  function xpHeaders() { var h = { "content-type": "application/json" }; if (xps.token) h["x-xp-token"] = xps.token; return h; }
+  function xpSave(token) { xps.token = token; try { token ? localStorage.setItem("xpToken", token) : localStorage.removeItem("xpToken"); } catch (e) {} }
+  function xpToast(n, text) {
+    var t = $("xp-toast"), pill = $("xp-pill");
+    $("xp-toast-n").textContent = "+" + n + " XP"; $("xp-toast-t").textContent = text;
+    t.hidden = false; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
+    clearTimeout(xpToast.tm); xpToast.tm = setTimeout(function () { t.hidden = true; }, 2600);
+    if (pill) { pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump"); }
+  }
+  function xpPaint() {
+    var p = xps.profile, on = xps.enabled;
+    document.documentElement.classList.toggle("no-xp", !on);
+    $("xp-pill").hidden = !(on && p);
+    if (p) {
+      var span = p.next ? p.next - p.floor : 1, prog = p.next ? Math.max(0, Math.min(1, (p.xp - p.floor) / span)) : 1;
+      $("xp-ring").style.setProperty("--p", Math.round(prog * 100) + "%");
+      $("xp-lvl").textContent = p.level;
+      $("xp-total").textContent = nfInt.format(p.xp);
+      $("xp-pill").title = "Level " + p.level + " · " + p.name + (p.next ? " · " + nfInt.format(p.next - p.xp) + " XP to level " + (p.level + 1) : "");
+    }
+    var hasWallet = !!(window.__walletAddr && window.__walletAddr());
+    $("wal-verify").hidden = !(on && hasWallet && !xps.token);
+    var f = $("ask-xp");
+    if (!on) f.innerHTML = "";
+    else if (p) f.innerHTML = '<span class="xp-mini">⚡ ' + nfInt.format(p.xp) + " XP</span> · " + (p.questionsLeftToday != null ? p.questionsLeftToday : 20) + " of 20 XP questions left today";
+    else f.innerHTML = '<button type="button" id="ask-xp-go">⚡ ' + (hasWallet ? "Verify your wallet" : "Connect a wallet") + " to earn XP</button>";
+    var go = $("ask-xp-go");
+    if (go) go.onclick = function () { hasWallet ? xpVerify() : (askOpen(false), $("wallet-btn").click()); };
+    if (!$("xppage").hidden) xpRender();
+  }
+  function xpLoadMe() {
+    if (!xps.token) { xps.profile = null; xpPaint(); return Promise.resolve(); }
+    return fetch("/api/xp?me=1", { headers: xpHeaders() }).then(function (r) {
+      if (r.status === 401) { xpSave(null); xps.profile = null; return null; }
+      return r.json();
+    }).then(function (j) { if (j && j.profile) xps.profile = j.profile; xpPaint(); }).catch(function () {});
+  }
+  function xpCheckin() {
+    if (!xps.token) return;
+    fetch("/api/xp", { method: "POST", headers: xpHeaders(), body: JSON.stringify({ action: "checkin" }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.profile) { xps.profile = j.profile; xpPaint(); if (j.gained) xpToast(j.gained, j.profile.streak > 1 ? "Daily visit · " + j.profile.streak + "-day streak" : "Daily visit"); } })
+      .catch(function () {});
+  }
+  function xpHexUtf8(str) { return "0x" + Array.from(new TextEncoder().encode(str)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""); }
+  function xpVerify() {
+    var p = (window.__walletProvider && window.__walletProvider()) || null;
+    if (!p) { $("wallet-btn").click(); return; }
+    var addr;
+    p.request({ method: "eth_requestAccounts" }).then(function (accs) {
+      addr = accs && accs[0];
+      if (!addr) throw new Error("No account");
+      return fetch("/api/xp?nonce=1&address=" + addr).then(function (r) { return r.json(); });
+    }).then(function (n) {
+      if (!n || !n.message) throw new Error((n && n.error) || "No sign-in text");
+      return p.request({ method: "personal_sign", params: [xpHexUtf8(n.message), addr] }).then(function (sig) { return { n: n, sig: sig }; });
+    }).then(function (x) {
+      return fetch("/api/xp", { method: "POST", headers: xpHeaders(), body: JSON.stringify({ action: "verify", nonce: x.n.nonce, signature: x.sig }) }).then(function (r) { return r.json(); });
+    }).then(function (j) {
+      if (!j || !j.token) throw new Error((j && j.error) || "Verification failed");
+      xpSave(j.token); xps.profile = j.profile; xpPaint();
+      if (j.gained) xpToast(j.gained, "Wallet verified");
+      xpCheckin();
+    }).catch(function (e) {
+      var msg = e && e.code === 4001 ? "You cancelled the signature." : (e && e.message) || "Couldn't verify.";
+      var f = $("ask-xp"); if (f && !xps.token) f.insertAdjacentHTML("beforeend", '<div class="xp-err">' + esc(msg) + "</div>");
+      if (!$("xppage").hidden) { var c = $("xp-card"); if (c) c.insertAdjacentHTML("beforeend", '<div class="xp-err">' + esc(msg) + "</div>"); }
+    });
+  }
+  function xpShort(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
+  function xpRender() {
+    var c = $("xp-card"), p = xps.profile;
+    if (!xps.enabled) { c.innerHTML = '<div class="how-k">Your XP</div><p class="xp-muted">XP is switching on soon.</p>'; }
+    else if (!p) {
+      var hasW = !!(window.__walletAddr && window.__walletAddr());
+      c.innerHTML = '<div class="how-k">Your XP</div><h2 style="margin-top:4px">Start earning</h2><p class="xp-muted">' +
+        (hasW ? "Verify your wallet with one free signature (no gas, no transaction) and every question starts counting." : "Connect a wallet, then verify it with one free signature (no gas, no transaction).") +
+        '</p><button type="button" class="btn" id="xp-start">' + (hasW ? "Verify wallet · +100 XP" : "Connect wallet") + "</button>";
+      $("xp-start").onclick = function () { hasW ? xpVerify() : $("wallet-btn").click(); };
+    } else {
+      var span = p.next ? p.next - p.floor : 1, prog = p.next ? Math.max(0, Math.min(1, (p.xp - p.floor) / span)) : 1;
+      c.innerHTML = '<div class="xp-lvl"><span class="xp-bigring" style="--p:' + Math.round(prog * 100) + '%"><i>' + p.level + "</i></span><div><b>Level " + p.level + " · " + esc(p.name) + "</b><span>" +
+        nfInt.format(p.xp) + " XP" + (p.next ? " · " + nfInt.format(p.next - p.xp) + " to level " + (p.level + 1) : " · max level") + "</span></div></div>" +
+        '<div class="xp-bar"><i style="width:' + Math.round(prog * 100) + '%"></i></div>' +
+        '<div class="xp-kpis"><div><span>Questions</span><b>' + nfInt.format(p.questions) + "</b></div><div><span>Day streak</span><b>" + (p.streak ? "🔥 " + p.streak : "0") +
+        "</b></div><div><span>Rank this week</span><b>" + (p.week.rank ? "#" + p.week.rank : "—") + "</b></div></div>" +
+        '<div class="xp-badges">' + p.badges.map(function (b) { return '<span class="xp-badge' + (b.on ? "" : " off") + '">' + esc(b.label) + "</span>"; }).join("") + "</div>";
+    }
+    fetch("/api/xp?board=1&n=20").then(function (r) { return r.json(); }).then(function (j) {
+      var me = p ? p.address : "";
+      var rows = (j && j.rows) || [];
+      setTxt("xp-week", "Week " + ((j && j.week) || "") + " · resets every Monday (UTC)");
+      $("xp-board").innerHTML = "<thead><tr><th>#</th><th>Wallet</th><th class=\"r\">XP this week</th></tr></thead><tbody>" +
+        (rows.map(function (r) {
+          return '<tr data-w="' + esc(r.address) + '"' + (r.address === me ? ' class="me"' : "") + '><td class="rank">' + r.rank + "</td><td>" + (r.address === me ? "You · " : "") + esc(xpShort(r.address)) +
+            '</td><td class="r"><b>' + nfInt.format(r.xp) + "</b></td></tr>";
+        }).join("") || '<tr><td colspan="3" class="xempty">No one yet this week. Be the first.</td></tr>') + "</tbody>";
+    }).catch(function () {});
+  }
+  window.__xpRender = xpRender;
+  window.__xpHeaders = xpHeaders;
+  window.__xpGot = function (x) {
+    if (!x) return;
+    if (xps.profile) { xps.profile.xp = x.total; xps.profile.level = x.level; xps.profile.name = x.name; xps.profile.floor = x.floor; xps.profile.next = x.next; xps.profile.questionsLeftToday = x.left; if (x.gained) xps.profile.questions++; }
+    xpPaint();
+    if (x.gained) xpToast(x.gained, "Question answered");
+  };
+  window.__xpOnWallet = function () { if (!(window.__walletAddr && window.__walletAddr())) { xpSave(null); xps.profile = null; } xpPaint(); };
+  $("wal-verify").addEventListener("click", function () { $("wal-menu").hidden = true; xpVerify(); });
+  fetch("/api/xp").then(function (r) { return r.json(); }).then(function (j) {
+    xps.enabled = !!(j && j.enabled);
+    xpPaint();
+    if (xps.enabled && xps.token) xpLoadMe().then(xpCheckin);
+  }).catch(function () { xpPaint(); });
 
   // barra fija de abajo (móvil): cada página pone sus botones con setSticky()
   function setSticky(html) { $("sticky-cta").innerHTML = html; }
@@ -2704,7 +2933,7 @@
     askAdd("u", esc(q));
     ask.history.push({ role: "user", content: q });
     var typing = askAdd("a typing", "<i></i><i></i><i></i> Looking it up");
-    fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: ask.history.slice(-10) }) })
+    fetch("/api/chat", { method: "POST", headers: window.__xpHeaders ? window.__xpHeaders() : { "content-type": "application/json" }, body: JSON.stringify({ messages: ask.history.slice(-10) }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         typing.remove();
@@ -2715,6 +2944,7 @@
         }
         ask.history.push({ role: "assistant", content: x.j.reply });
         askAdd("a", askRender(x.j.reply));
+        if (window.__xpGot) window.__xpGot(x.j.xp);
       })
       .catch(function () { typing.remove(); ask.history.pop(); askAdd("a err", "Could not reach the assistant."); })
       .then(function () { ask.busy = false; document.documentElement.classList.remove("ai-thinking"); $("ask-send").disabled = false; $("ask-q").focus(); });
