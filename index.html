@@ -48,8 +48,14 @@
   .search kbd{font:500 11px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
   .links{margin-left:auto;display:flex;gap:24px;font-size:14px;color:var(--muted)}
   .links a:hover,.links a.on{color:var(--ink)}
-  .nav .upd{font-size:12px;color:var(--dim);white-space:nowrap}
+  .links a{white-space:nowrap}
+  /* el link de la sección actual se marca (body lleva on-explore, on-sim…) */
+  body.home:not(.on-explore):not(.on-sim):not(.on-meth):not(.on-ext) .links a[data-home],
+  body.on-explore .links a[data-page=explore],body.on-sim .links a[data-page=simulator],
+  body.on-meth .links a[data-page=methodology],body.on-ext .links a[data-page=extension]{color:var(--ink)}
 
+  @keyframes tick{0%{color:var(--accent)}100%{color:inherit}}
+  .big.tick{animation:tick 1.6s ease-out}
   .page{max-width:1180px;margin:0 auto;padding:40px 40px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px}
   .page>*{min-width:0}
 
@@ -202,13 +208,13 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:900px){
-    .links{display:none}
+    .links{gap:14px;font-size:13px;margin-left:16px}
     .page{grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:32px 24px}
     .nav{padding:12px 24px}
   }
   @media (max-width:640px){
+    .links{display:none}
     .nav{flex-wrap:wrap;gap:12px;padding:12px 20px}
-    .nav .upd{margin-left:auto}
     .search{order:3;flex:1 1 100%}
     .search kbd{display:none}
     .page{grid-template-columns:minmax(0,1fr);padding:20px 20px 40px;gap:28px}
@@ -490,13 +496,13 @@
     <kbd>/</kbd>
   </form>
   <nav class="links">
+    <a href="/" data-home>Home</a>
     <a href="/explore" data-page="explore">Explore</a>
     <a href="/simulator" data-page="simulator">Simulator</a>
     <a href="/how-it-works" data-page="methodology">How it works</a>
     <a href="/extension" data-page="extension">Extension</a>
   </nav>
   <a class="follow" id="nav-follow" hidden target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.3l-7.2 8.2L22.3 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16h1.8L6.7 4.9H4.8z"/></svg>Follow</a>
-  <span class="upd" id="hdr-updated"></span>
 </header>
 
 <!-- ======================= HOME ======================= -->
@@ -853,7 +859,7 @@
     creatorTotal: 0, lbTotal: 0, lbRows: [], lbAll: false, lbPair: "all",
     trendRows: [], trendPair: "all", feedPair: "all",
     feedRows: [], feedFilter: "all",
-    series: [], range: 0
+    series: [], range: 0, todayFees: 0
   };
 
   /* ---------------- formatting ---------------- */
@@ -905,10 +911,6 @@
     if (m < 90) return Math.max(1, Math.round(m)) + " min";
     if (m < 2880) return Math.round(m / 60) + " h";
     return nf1.format(days) + " days";
-  }
-  function clockNow() {
-    var d = new Date();
-    return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + " UTC";
   }
 
   /* ---------------- artwork ---------------- */
@@ -1003,9 +1005,15 @@
     var gFrom = state.range ? from : Math.max(0, s.length - 7);
     var gain = cum[cum.length - 1] - (gFrom > 0 ? cum[gFrom - 1] : 0);
     var label = state.range ? RANGE_LABEL[state.range] : RANGE_LABEL[7];
+    // En ALL mostramos lo de hoy (UTC): cambia durante el día, el total casi no se nota.
+    if (!state.range && state.todayFees > 0) { gain = state.todayFees * share; label = "today so far (UTC)"; }
 
     function rest() {
-      $("h-big").textContent = usdExact(state.creatorTotal);
+      var big = $("h-big"), txt = usdExact(state.creatorTotal);
+      if (big.textContent !== txt && /\$/.test(big.textContent) && !scrubbing) {
+        big.classList.remove("tick"); void big.offsetWidth; big.classList.add("tick"); // destello al subir
+      }
+      big.textContent = txt;
       $("h-delta").innerHTML = "+" + usdExact(gain) + " <span>" + esc(label) + "</span>";
       $("h-label").textContent = "Paid to Pons creators";
     }
@@ -1016,14 +1024,16 @@
     lineChart($("h-chart"), win, {
       W: 700, H: 300, color: "#c8f542", zero: !state.range,
       onScrub: function (i) {
+        scrubbing = true;
         var gi = from + i;
         $("h-label").textContent = "Paid to creators by " + DATE.format(new Date(s[gi].t * 1000));
         $("h-big").textContent = usdExact(cum[gi]);
         $("h-delta").innerHTML = "+" + usdExact(fees[gi] * share) + " <span>that day</span>";
       },
-      onLeave: rest
+      onLeave: function () { scrubbing = false; rest(); }
     });
   }
+  var scrubbing = false;
 
   function renderVolume() {
     if (!$("v-chart")) return; // sección quitada de la portada
@@ -1054,6 +1064,7 @@
       var paid = (d.earnings && d.earnings.creatorUsd) || 0;
       var tokens = (d.indexer && d.indexer.launchedTokens) || 0;
       state.creatorTotal = paid;
+      state.todayFees = (d.today && Number(d.today.feesUsd)) || 0;
       $("s-tokens").textContent = num(tokens);
       $("s-avg").textContent = tokens ? usd(paid / tokens) : "—";
       var td = d.today || {};
@@ -1062,10 +1073,11 @@
       if (td.feesUsd != null) setTxt("t-fees", usd(td.feesUsd));
       if (d.traders && d.traders["24h"] != null) $("t-traders").textContent = num(d.traders["24h"]);
       state.series = d.series || [];
-      renderHero();
+      if (!scrubbing) renderHero();
       renderVolume();
       refreshTopShare();
     }).catch(function () {
+      if (state.creatorTotal) return; // si falla un refresco, se queda el último número bueno
       $("h-big").textContent = "—";
       $("h-delta").innerHTML = "<span>Could not reach the Pons API.</span>";
     });
@@ -1261,7 +1273,6 @@
       var serial = state.feedRows.filter(function (r) { return (r.launches || 0) >= 20; }).length;
       $("feed-note").textContent = "The " + state.feedRows.length + " newest tokens, next to their creator's record. " +
         serial + " come from serial launchers.";
-      $("hdr-updated").textContent = "Updated " + clockNow();
     }).catch(function () {
       $("feed").innerHTML = '<div class="empty">Could not load the feed.</div>';
     });
@@ -2195,6 +2206,8 @@
   loadTrending();
   loadFeed();
   setInterval(loadFeed, 60000);
+  // Pons recalcula el total más o menos cada hora; lo pedimos cada minuto para no quedarnos atrás.
+  setInterval(function () { if (!document.hidden) loadAnalytics(); }, 60000);
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
