@@ -764,6 +764,11 @@
 
   /* ---------- XP ---------- */
   html.no-xp .xp-only{display:none!important}
+  .xp-cta{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:7px 13px;border-radius:999px;border:0;background:var(--accent);color:#0a0b08;font:700 13px var(--sans);cursor:pointer;white-space:nowrap}
+  .xp-cta[hidden]{display:none}
+  .xp-cta:hover{filter:brightness(1.05)}
+  .you-banner{justify-content:space-between;flex-wrap:wrap}
+  .you-xp{border:0;background:var(--accent);color:#0a0b08;font:700 13px var(--sans);padding:7px 13px;border-radius:999px;cursor:pointer}
   .xp-pill{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:4px 12px 4px 4px;border-radius:999px;background:var(--panel2);color:var(--ink);font:650 13px var(--sans);white-space:nowrap}
   .xp-pill[hidden]{display:none}
   .xp-pill .xp-u{color:var(--muted);font-weight:600}
@@ -804,7 +809,8 @@
   .xp-bh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 8px}
   .xp-bh span{color:var(--muted);font-size:13px}
   #xp-board tr.me td{background:rgba(200,245,66,.14)}
-  @media (max-width:1180px){ .xp-pill{padding:3px} .xp-pill b,.xp-pill .xp-u{display:none} }
+  @media (max-width:1280px) and (min-width:641px){ .nav{gap:18px} .links{gap:18px} }
+  @media (max-width:1180px){ .xp-pill{padding:3px} .xp-pill b,.xp-pill .xp-u{display:none} .xp-cta{padding:0;width:36px;height:36px;justify-content:center;border-radius:50%} .xp-cta span{display:none} }
   @media (max-width:760px){
     /* tablets angostas: los links secundarios quedan en el footer y en "More" */
     .links a[data-page=methodology],.links a[data-page=extension],.links a[data-page=simulator]{display:none}
@@ -849,6 +855,7 @@
     <a href="/how-it-works" data-page="methodology">How it works</a>
     <a href="/extension" data-page="extension">Extension</a>
   </nav>
+  <button class="xp-cta xp-only" id="xp-cta" type="button" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Earn XP</span></button>
   <a class="xp-pill" id="xp-pill" href="/xp" data-page="xp" hidden><span class="xp-ring" id="xp-ring"><i id="xp-lvl">1</i></span><b id="xp-total">0</b><span class="xp-u">XP</span></a>
   <button class="wbtn" id="wallet-btn" type="button" aria-haspopup="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 14.5h1"/></svg><span id="wallet-label">Connect wallet</span></button>
   <button class="theme-btn search-tgl" id="search-tgl" type="button" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -2350,7 +2357,13 @@
       bindBack();
       if (window.__walletAddr && window.__walletAddr().toLowerCase() === String(p.address || wallet).toLowerCase()) {
         var mainEl = detail.querySelector("main");
-        if (mainEl) mainEl.insertAdjacentHTML("afterbegin", '<div class="you-banner">This is <b>you</b>: the wallet you connected.</div>');
+        if (mainEl) {
+          var needXp = !document.documentElement.classList.contains("no-xp") && !(function () { try { return localStorage.getItem("xpToken"); } catch (e) { return null; } })();
+          mainEl.insertAdjacentHTML("afterbegin", '<div class="you-banner"><span>This is <b>you</b>: the wallet you connected.</span>' +
+            (needXp ? '<button type="button" class="you-xp" id="you-xp">⚡ Verify to earn XP · +100</button>' : "") + "</div>");
+          var yx = document.getElementById("you-xp");
+          if (yx) yx.addEventListener("click", function () { if (window.__xpVerify) window.__xpVerify(); });
+        }
       }
       var link = location.origin + "/c/" + (p.address || wallet);
       shareAction = function () { return makeCreatorCard(p, name); };
@@ -2723,6 +2736,7 @@
       walOpen(false); walPaint();
       if (window.__xpOnWallet) window.__xpOnWallet();
       openCreator(a, true);
+      if (window.__xpAfterConnect && window.__xpVerify) { window.__xpAfterConnect = false; setTimeout(window.__xpVerify, 400); }
     }).catch(function (e) {
       walRenderList(e && e.code === 4001 ? "You cancelled the connection." : "Couldn't connect. Try again.");
     });
@@ -2776,6 +2790,7 @@
     var p = xps.profile, on = xps.enabled;
     document.documentElement.classList.toggle("no-xp", !on);
     $("xp-pill").hidden = !(on && p);
+    $("xp-cta").hidden = !(on && !p);
     if (p) {
       var span = p.next ? p.next - p.floor : 1, prog = p.next ? Math.max(0, Math.min(1, (p.xp - p.floor) / span)) : 1;
       $("xp-ring").style.setProperty("--p", Math.round(prog * 100) + "%");
@@ -2872,6 +2887,13 @@
   };
   window.__xpOnWallet = function () { if (!(window.__walletAddr && window.__walletAddr())) { xpSave(null); xps.profile = null; } xpPaint(); };
   $("wal-verify").addEventListener("click", function () { $("wal-menu").hidden = true; xpVerify(); });
+  // "Earn XP": sin wallet -> conectar; con wallet -> firmar
+  window.__xpAfterConnect = false;
+  $("xp-cta").addEventListener("click", function () {
+    if (window.__walletAddr && window.__walletAddr()) xpVerify();
+    else { window.__xpAfterConnect = true; $("wallet-btn").click(); }
+  });
+  window.__xpVerify = xpVerify;
   fetch("/api/xp").then(function (r) { return r.json(); }).then(function (j) {
     xps.enabled = !!(j && j.enabled);
     xpPaint();
