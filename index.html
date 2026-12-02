@@ -1351,33 +1351,32 @@
     </section>
 
     <section class="how-card doc-tk" id="d-token">
-      <div class="doc-tk-h"><div class="how-k" style="margin:0">Tokenomics</div><span class="doc-tk-st" id="tk-status">Not launched yet</span></div>
-      <h2>The Pons Pays token</h2>
+      <div class="doc-tk-h"><div class="how-k" style="margin:0">Tokenomics</div><span class="doc-tk-st live" id="tk-status">Live</span></div>
+      <h2>$PONSPAYS</h2>
       <div class="doc-tk-tax">
         <div><span>Tax</span><b>3%</b></div>
         <div><span>Buy</span><b>3%</b></div>
         <div><span>Sell</span><b>3%</b></div>
       </div>
-      <p>Every buy and sell pays a <b>3% tax</b> that goes to Pons Pays. It launches on Pons like any other token, with the same rules we show for every token on this site.</p>
+      <p>Every buy and sell pays a <b>3% tax</b> that goes to Pons Pays. It launched on Pons like any other token, with the same rules we show for every token on this site.</p>
       <p class="how-fine">On top of the tax, Pons charges its standard 1% fee on every token it hosts (0.70% of it also goes to the creator, 0.30% to Pons). That's not ours to change.</p>
 
-      <h3 class="doc-tk-sub">Supply: 1,000,000,000</h3>
-      <div class="split" aria-label="Where the supply goes">
-        <div class="seg-c" style="flex:71.4"><b>71.4%</b><span>sold on the bonding curve</span></div>
-        <div class="seg-t" style="flex:20.4"><b>20.4%</b><span>pool at graduation</span></div>
-        <div class="seg-p" style="flex:8.2"><b>8.2%</b><span>locked</span></div>
+      <h3 class="doc-tk-sub">Supply: 1,000,000,000 $PONSPAYS</h3>
+      <div class="split" aria-label="Where the supply went at launch">
+        <div class="seg-c" style="flex:97.57"><b>97.57%</b><span>in the Uniswap pool, open to everyone</span></div>
+        <div class="seg-p" style="flex:12"><b>2.43%</b><span>opening buy</span></div>
       </div>
-      <p class="how-fine">All of it goes to the bonding curve at launch. There's no team or creator allocation and no presale. At graduation, 20.4% seeds the Uniswap pool and 8.2% is locked forever.</p>
+      <p class="how-fine">No bonding curve: all 1B went straight into a Uniswap pool at launch, paired with ETH. No team allocation and no presale. The creator wallet made one opening buy, 24.3M tokens for 0.0421 ETH, at the same price as anyone in that first block. You can check it on <a href="https://robin.etherscan.io/address/0xba18c9ae33693d2e9f0e361984c550163f29fe02" target="_blank" rel="noopener" style="color:var(--accent-text)">the explorer</a> or on our <a href="/c/0xba18c9ae33693d2e9f0e361984c550163f29fe02" data-w="0xba18c9ae33693d2e9f0e361984c550163f29fe02" style="color:var(--accent-text)">creator page</a>.</p>
 
       <div class="doc-tk-facts">
         <div><b>Tax is fixed</b><span>Set at launch. Pons doesn't let anyone raise it or add a new one later.</span></div>
-        <div><b>Liquidity locked</b><span>The pool is locked for good at graduation. Neither we nor Pons can pull it.</span></div>
+        <div><b>Liquidity locked</b><span>Pons locks the pool position for good at launch. Neither we nor Pons can pull it.</span></div>
         <div><b>Earnings are public</b><span>What the token makes us shows on its Pons Pays page, like every other token.</span></div>
-        <div><b>Chain</b><span>Robinhood Chain, launched on ponsfamily.com.</span></div>
+        <div><b>Chain</b><span>Robinhood Chain, paired with ETH, launched on ponsfamily.com.</span></div>
       </div>
       <div class="doc-tk-ca" id="tk-ca">
         <span>Contract</span>
-        <b id="tk-addr">Not launched yet. The only real address will be posted here and on <a href="https://x.com/payponseth" target="_blank" rel="noopener">@payponseth</a>. Anything else is fake.</b>
+        <b id="tk-addr">0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297</b>
       </div>
       <p class="how-fine">Numbers from Pons's docs (docs.ponsfamily.com). Not financial advice.</p>
     </section>
@@ -3606,7 +3605,7 @@
     cfg = cfg || {};
     var x = xUrl(cfg.x), tg = tgUrl(cfg.telegram), foot = [];
     if (/^0x[0-9a-fA-F]{40}$/.test(cfg.token || "")) {
-      $("tk-addr").innerHTML = '<a href="/t/' + esc(cfg.token) + '" data-t="' + esc(cfg.token) + '">' + esc(cfg.token) + "</a>";
+      $("tk-addr").innerHTML = '<a href="/t/' + esc(cfg.token) + '" data-t="' + esc(cfg.token) + '">' + esc(cfg.token) + '</a> · <a href="https://ponsfamily.com/launchpad/' + esc(cfg.token) + '" target="_blank" rel="noopener">Buy on Pons</a>';
       $("tk-status").textContent = "Live"; $("tk-status").className = "doc-tk-st live";
     }
     if (x) {
