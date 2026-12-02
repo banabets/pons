@@ -9,6 +9,9 @@
     },
     "api/telegram.js": {
       "maxDuration": 60
+    },
+    "api/pons.js": {
+      "maxDuration": 30
     }
   },
   "rewrites": [
@@ -50,6 +53,14 @@
     },
     {
       "source": "/xp",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/changes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/changes/:addr",
       "destination": "/index.html"
     }
   ],

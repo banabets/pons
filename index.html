@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23c8f542%22%2F%3E%20%3Cpath%20d%3D%22M18%2013h16.5a13%2013%200%200%201%200%2026H25v12h-7z%22%20fill%3D%22%230a0b08%22%2F%3E%20%3C%2Fsvg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23c8f542%22%2F%3E%20%3Cpath%20d%3D%22M12%2045c11%200%2015-1%2020-9s9-17%2019-18%22%20fill%3D%22none%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2218%22%20r%3D%226%22%20fill%3D%22%230a0b08%22%2F%3E%20%3C%2Fsvg%3E" />
 
 <style>
   :root{
@@ -75,8 +75,82 @@
   :root[data-theme="light"] .theme-btn .i-moon{display:block}
   /* la tarjeta de ejemplo de la extensión es oscura en los dos temas */
   .ext-card{--ink:#e9ecdf;--muted:#8e9583;--line:#1c2016;--line2:#2c3222;--accent-text:#c8f542;color:var(--ink)}
+  /* ---------- what changed ---------- */
+  body:not(.on-chg) #chgpage{display:none}
+  #chgpage{--up:var(--accent-text);--upbg:color-mix(in srgb,var(--accent-text) 13%,transparent);--redbg:color-mix(in srgb,var(--red) 11%,transparent)}
+  .wc-page{max-width:1180px;margin:0 auto;padding:34px 40px 70px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px}
+  .wc-page>*{min-width:0}
+  .wc-paste{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:999px;padding:6px 6px 6px 20px;margin-bottom:30px}
+  .wc-paste input{flex:1;min-width:0;border:0;background:none;color:var(--ink);outline:none;font-family:var(--mono);font-size:13.5px}
+  .wc-paste input::placeholder{color:var(--dim);font-family:var(--sans);font-size:15px}
+  .wc-paste button{background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px}
+  .wc-empty h1{font-size:44px;font-weight:500;letter-spacing:-.035em;line-height:1.08;margin:6px 0 12px;max-width:16ch}
+  .wc-empty p{font-size:16px;color:var(--muted);max-width:52ch;line-height:1.55}
+  .wc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .wc-chips a{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:5px 14px 5px 5px;font-size:14px;font-weight:600}
+  .wc-chips a:hover{border-color:var(--ink)}
+  .wc-chips .av{width:26px;height:26px;font-size:12px}
+  .wc-tk{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .wc-tk .av{width:44px;height:44px;font-size:17px}
+  .wc-tk b{font-size:15px;font-weight:600;display:block}
+  .wc-tk span{font-size:13px;color:var(--muted)}
+  .wc-tk .px{margin-left:auto;text-align:right}
+  .wc-label{font-size:15px;color:var(--muted);font-weight:500;display:flex;gap:8px;align-items:center}
+  .wc-live{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 4px var(--upbg)}
+  .wc-head{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:10px 0 10px;max-width:20ch}
+  .wc-head .u{color:var(--up)} .wc-head .d{color:var(--red)}
+  .wc-sub{font-size:15px;color:var(--muted)}
+  .wc-sub a{color:var(--accent-text);font-weight:600}
+  .wc-chart{margin:24px 0 0}
+  .wc-chart svg{width:100%;height:220px;display:block;overflow:visible}
+  .wc-ranges{display:flex;gap:4px;padding:14px 0 6px;border-bottom:1px solid var(--line)}
+  .wc-ranges button{font-size:13px;font-weight:600;color:var(--c,var(--up));padding:7px 12px;border-radius:999px}
+  .wc-ranges button.on{background:var(--c,var(--up));color:var(--bg)}
+  .wc-ranges .note{margin-left:auto;color:var(--dim);font-size:12px;padding:7px 0}
+  #chgpage h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:32px 0 6px}
+  .wc-h2sub{font-size:14px;color:var(--muted);margin-bottom:10px}
+  .wc-row{display:grid;grid-template-columns:1fr auto 92px;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .wc-row .k b{font-size:15px;font-weight:600;display:block}
+  .wc-row .k span{font-size:13px;color:var(--muted)}
+  .wc-row .v{font-size:15px;font-weight:500;text-align:right}
+  .wc-row .v small{display:block;font-size:12px;color:var(--dim);font-weight:400}
+  .wc-row.sub{border-top:0;padding-top:0;margin-top:-6px}
+  .wc-row.soon{opacity:.55}
+  .wc-pill{justify-self:end;font-size:13px;font-weight:600;padding:6px 0;width:84px;text-align:center;border-radius:8px}
+  .wc-pill.up{background:var(--up);color:var(--bg)} .wc-pill.dn{background:var(--red);color:#fff}
+  .wc-pill.fl{background:var(--panel2);color:var(--muted)} .wc-pill.ok{background:var(--upbg);color:var(--up)}
+  .wc-bar{height:6px;border-radius:3px;background:var(--red);overflow:hidden;margin-top:7px;width:180px}
+  .wc-bar i{display:block;height:100%;background:var(--up)}
+  .wc-side{position:sticky;top:84px;align-self:start}
+  .wc-box{border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;margin-bottom:18px}
+  .wc-box h3{font-size:16px;font-weight:600;margin-bottom:4px}
+  .wc-box .bs{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .wc-tr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .wc-tr:first-child{border-top:0}
+  .wc-dot{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .wc-dot.b{background:var(--upbg);color:var(--up)} .wc-dot.s{background:var(--redbg);color:var(--red)}
+  .wc-tr .w{flex:1;min-width:0}
+  .wc-tr .w b{font-size:14px;font-weight:500;font-family:var(--mono)}
+  .wc-tr .w span{display:block;font-size:12px;color:var(--muted)}
+  .wc-tr .amt{font-size:14px;font-weight:600}
+  .wc-tr .amt.b{color:var(--up)} .wc-tr .amt.s{color:var(--red)}
+  .wc-alert{background:var(--panel);border-radius:14px;padding:18px 20px}
+  .wc-alert b{font-size:15px;display:block;margin-bottom:4px}
+  .wc-alert p{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .wc-alert a{display:inline-block;background:var(--accent);color:#0a0b08;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+  .wc-msg{padding:40px 0;color:var(--muted);font-size:15px}
+  .wc-msg b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+  @media (max-width:900px){
+    .wc-page{grid-template-columns:1fr;padding:20px 18px 50px;gap:28px}
+    .wc-head{font-size:30px} .wc-empty h1{font-size:34px}
+    .wc-side{position:static}
+    .wc-row{grid-template-columns:1fr auto 78px;gap:10px} .wc-pill{width:74px}
+    .wc-bar{width:120px}
+  }
+
   /* el link de la sección actual se marca (body lleva on-explore, on-sim…) */
-  body.home:not(.on-explore):not(.on-sim):not(.on-meth):not(.on-ext) .links a[data-home],
+  body.home:not(.on-explore):not(.on-sim):not(.on-meth):not(.on-ext):not(.on-chg) .links a[data-home],
+  body.on-chg .links a[href="/changes"],
   body.on-explore .links a[data-page=explore],body.on-sim .links a[data-page=simulator],
   body.on-meth .links a[data-page=methodology],body.on-ext .links a[data-page=extension]{color:var(--ink)}
 
@@ -827,10 +901,12 @@
   .xp-bh span{color:var(--muted);font-size:13px}
   #xp-board tr.me td{background:rgba(200,245,66,.14)}
   @media (max-width:1280px) and (min-width:641px){ .nav{--nav-gap:18px} .links{gap:18px} }
+  @media (max-width:1440px) and (min-width:761px){ .links a[data-page=methodology],.links a[data-home]{display:none} }
+  @media (max-width:1300px) and (min-width:761px){ .links a[data-page=extension]{display:none} }
   @media (max-width:1180px){ .xp-pill{padding:3px} .xp-pill b,.xp-pill .xp-u{display:none} .xp-cta{padding:0;width:36px;height:36px;justify-content:center;border-radius:50%} .xp-cta span{display:none} }
   @media (max-width:760px){
     /* tablets angostas: los links secundarios quedan en el footer y en "More" */
-    .links a[data-page=methodology],.links a[data-page=extension],.links a[data-page=simulator]{display:none}
+    .links a[data-page=methodology],.links a[data-page=extension],.links a[data-page=simulator],.links a[href="/changes"]{display:none}
   }
   @media (max-width:760px){ .xp-grid{grid-template-columns:1fr} }
   @media (max-width:640px){ .xp-pill{padding:3px 9px 3px 3px} .xp-pill b{font-size:12px} }
@@ -903,7 +979,7 @@
 
 <header class="nav" id="top">
   <a class="logo" href="/" id="home-link" aria-label="Pons Pays — home">
-    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M12 45c11 0 15-1 20-9s9-17 19-18" fill="none" stroke="#0a0b08" stroke-width="6" stroke-linecap="round"/><circle cx="51" cy="18" r="6" fill="#0a0b08"/></svg>
     Pons Pays
   </a>
   <form class="search" id="form" autocomplete="off" role="search">
@@ -914,6 +990,7 @@
   <nav class="links">
     <a href="/" data-home>Home</a>
     <a href="/explore" data-page="explore">Explore</a>
+    <a href="/changes" data-chg="">What changed</a>
     <a href="/simulator" data-page="simulator">Simulator</a>
     <a href="/docs" data-page="methodology">Docs</a>
     <a href="/extension" data-page="extension">Extension</a>
@@ -1199,14 +1276,14 @@
         <h1>See what the creator made, right on Pons</h1>
         <p>Open any token on ponsfamily.com and a small card shows what its creator actually made, the peak, and who launched it. Click the icon for top earners and search.</p>
         <div class="how-cta">
-          <a class="btn" href="/downloads/pons-pays-extension.zip" download>Download for Chrome</a>
-          <a class="how-link" href="#ext-install" id="ext-howto">How to install →</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/pons-pays/bhgkmjebojeblkgjoonpabafebpjkpeo" target="_blank" rel="noopener">Add to Chrome</a>
+          <a class="how-link" href="#ext-install" id="ext-howto">How it works →</a>
         </div>
         <div class="ext-note">Chrome, Brave and Edge · Free · No wallet access, no tracking</div>
         <div class="ext-mobile">It's for desktop browsers. Open ponspays.xyz/extension on your computer to install it.</div>
       </header>
       <div class="ext-card" aria-label="Example of the card on a token page">
-        <div class="t"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg><b>Pons Pays</b><span id="ext-sym">· $UBIK</span></div>
+        <div class="t"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M12 45c11 0 15-1 20-9s9-17 19-18" fill="none" stroke="#0a0b08" stroke-width="6" stroke-linecap="round"/><circle cx="51" cy="18" r="6" fill="#0a0b08"/></svg><b>Pons Pays</b><span id="ext-sym">· $UBIK</span></div>
         <div class="l">The creator made</div>
         <div class="n" id="ext-n">$521,998</div>
         <div class="s" id="ext-s">from $30.7M of trading</div>
@@ -1220,15 +1297,14 @@
     </div>
 
     <section class="how-card" id="ext-install">
-      <div class="how-k">Install · about a minute</div>
-      <h2>Four steps</h2>
+      <div class="how-k">Install · a few seconds</div>
+      <h2>Three steps</h2>
       <ol class="ext-steps">
-        <li><b>Download</b> the zip above and double-click it to unzip. You get a <b>pons-pays-extension</b> folder.</li>
-        <li>In Chrome, type <code>chrome://extensions</code> in the address bar. Brave: <code>brave://extensions</code>. Edge: <code>edge://extensions</code>.</li>
-        <li>Turn on <b>Developer mode</b> (top right).</li>
-        <li>Click <b>Load unpacked</b> and pick the folder. Done: open any token on ponsfamily.com.</li>
+        <li>Open <a href="https://chromewebstore.google.com/detail/pons-pays/bhgkmjebojeblkgjoonpabafebpjkpeo" target="_blank" rel="noopener" style="color:var(--accent-text)">Pons Pays on the Chrome Web Store</a>.</li>
+        <li>Click <b>Add to Chrome</b>. Works in Brave and Edge too.</li>
+        <li>Open any token on ponsfamily.com. The card shows up on its own.</li>
       </ol>
-      <p class="how-fine">Keep the folder somewhere it won't get deleted: Chrome loads the extension from it. To update, download it again, replace the folder and hit reload on the extension.</p>
+      <p class="how-fine">Updates install automatically. Pin it from the puzzle icon in the toolbar to keep top earners and search one click away.</p>
     </section>
 
     <section class="how-list">
@@ -1237,8 +1313,8 @@
         <p>It only runs on ponsfamily.com. It reads the token address of the page you're on and asks Pons Pays for that token's numbers. No wallet, no keys, no browsing history, nothing sent anywhere else.</p>
       </div>
       <div class="how-item">
-        <h3>Why "Developer mode"?</h3>
-        <p>Because it's installed from a file instead of the Chrome Web Store. It's a small card and a popup, nothing else.</p>
+        <h3>What's inside</h3>
+        <p>A small card on Pons token pages and a popup with top earners and search. Nothing else.</p>
       </div>
     </section>
     <section class="how-list" id="privacy">
@@ -1295,6 +1371,17 @@
 <!-- ======================= DETAIL (token / creator / matches) ======================= -->
 <div id="detail" hidden></div>
 
+<!-- ======================= WHAT CHANGED ======================= -->
+<div id="chgpage">
+  <div class="wc-page">
+    <section>
+      <form class="wc-paste" id="wc-form"><input id="wc-in" placeholder="Paste a token contract (0x…)" autocomplete="off" spellcheck="false" aria-label="Token contract address" /><button>Check</button></form>
+      <div id="wc-main"></div>
+    </section>
+    <aside class="wc-side" id="wc-side"></aside>
+  </div>
+</div>
+
 <footer>
   <div>© 2026 Pons Pays · Data from Pons's public API · Not affiliated with Pons<span id="foot-follow"></span></div>
   <div><a href="/docs" data-page="methodology" style="color:var(--accent-text)">Docs</a> · <a href="/extension" data-page="extension" style="color:var(--accent-text)">Extension</a> · <a href="/privacy" style="color:var(--accent-text)">Privacy</a> · No wallet · No login</div>
@@ -1310,6 +1397,7 @@
 <div class="ask-dim" id="more-dim" hidden></div>
 <div class="more-sheet" id="more-sheet" hidden>
   <div class="ask-grab" style="display:block"></div>
+  <a href="/changes" data-chg="">What changed</a>
   <a href="/docs" data-page="methodology">Docs</a>
   <a href="/xp" data-page="xp" class="xp-only">Your XP & leaderboard</a>
   <a href="/extension" data-page="extension">Browser extension</a>
@@ -2057,6 +2145,155 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------------- what changed ---------------- */
+  var wcData = null, wcWin = "24h", wcReq = 0;
+  function showChanges(push, addr) {
+    detail.hidden = true; detail.innerHTML = "";
+    ["home", "simpage", "methpage", "extpage", "xppage", "explorepage"].forEach(function (id) { $(id).hidden = true; });
+    document.body.className = "home on-chg";
+    if (push) history.pushState(null, "", "/changes" + (addr ? "/" + addr : ""));
+    window.scrollTo(0, 0);
+    $("wc-in").value = addr || "";
+    $("wc-side").innerHTML = "";
+    if (!addr) {
+      document.title = "What changed · Pons Pays";
+      $("wc-main").innerHTML = '<div class="wc-empty"><div class="wc-label"><span class="wc-live"></span>What changed</div>' +
+        "<h1>Paste a contract. See what changed.</h1>" +
+        "<p>Price, volume, buys vs sells, new wallets, the biggest trades and whether the creator sold. Last hour, last 24h or last 7 days, each against the period before.</p>" +
+        '<div class="wc-chips" id="wc-chips"></div></div>';
+      api({ r: "leaderboard", n: 5 }).then(function (d) {
+        $("wc-chips").innerHTML = ((d && d.rows) || []).map(function (r) {
+          return '<a href="/changes/' + esc(r.address) + '" data-chg="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) + "$" + esc(r.symbol) + "</a>";
+        }).join("");
+      }).catch(function () {});
+      return;
+    }
+    document.title = "What changed · Pons Pays";
+    $("wc-main").innerHTML = '<div class="wc-msg"><b>Reading the last week of trades…</b>Takes a few seconds.</div>';
+    var my = ++wcReq;
+    api({ r: "changes", a: addr }).then(function (d) {
+      if (my !== wcReq) return;
+      wcData = d;
+      document.title = "$" + d.token.symbol + " · What changed · Pons Pays";
+      wcRender();
+    }).catch(function (e) {
+      if (my !== wcReq) return;
+      $("wc-main").innerHTML = '<div class="wc-msg"><b>Couldn\'t load that token</b>' + (/nothing at this address/.test(e.message) ? "We didn't find a Pons token with that address." : "Try again in a moment.") + "</div>";
+    });
+  }
+  function wcPct(a, b) { return b ? ((a - b) / b) * 100 : null; }
+  function wcFmtPct(p) { return p == null ? "—" : (p > 0 ? "+" : p < 0 ? "−" : "") + (Math.abs(p) < 10 ? nf1.format(Math.abs(p)) : nfInt.format(Math.round(Math.abs(p)))) + "%"; }
+  function wcUsd(n) { var a = Math.abs(n); return a >= 1e4 ? usdK(a) : a >= 1 ? "$" + nfInt.format(Math.round(a)) : "$" + nf2.format(a); }
+  function wcPrice(n) { return n == null ? "—" : "$" + (n >= 1 ? nf2.format(n) : Number(n).toPrecision(3)); }
+  function wcPill(p) {
+    if (p == null) return '<span class="wc-pill fl">—</span>';
+    return '<span class="wc-pill ' + (Math.abs(p) < 0.5 ? "fl" : p > 0 ? "up" : "dn") + '">' + wcFmtPct(p) + "</span>";
+  }
+  function wcTag(t, cls) { return '<span class="wc-pill ' + (cls || "fl") + '">' + t + "</span>"; }
+  function wcRow(k, sub, v, vsub, pill, cls) {
+    return '<div class="wc-row' + (cls ? " " + cls : "") + '"><div class="k"><b>' + k + "</b><span>" + sub + '</span></div><div class="v">' + v + (vsub ? "<small>" + vsub + "</small>" : "") + "</div>" + pill + "</div>";
+  }
+  var WC_NAMES = { "1h": ["last hour", "the hour before", "this hour", 1], "24h": ["last 24h", "the 24h before", "today", 24], "7d": ["last 7 days", "", "this week", 168] };
+  function wcHeadline(d, x) {
+    var c = x.cur, p = x.prev, sym = esc(d.token.symbol), nm = WC_NAMES[wcWin];
+    if (!c.n) return sym + " had no trades " + nm[2] + ".";
+    var pp = wcPct(d.priceUsd, x.p0);
+    var dir = pp == null ? "trading" : pp > 0.5 ? '<span class="u">up ' + wcFmtPct(pp).slice(1) + "</span>" : pp < -0.5 ? '<span class="d">down ' + wcFmtPct(pp).slice(1) + "</span>" : "flat";
+    var vol = "";
+    if (p && p.vol) { var vp = wcPct(c.vol, p.vol); vol = vp < -10 ? " on less volume" : vp > 10 ? " on more volume" : " on steady volume"; }
+    var s = sym + " is " + dir + " " + nm[2] + vol + ". ";
+    var net = c.buyv - c.sellv;
+    s += net >= 0 ? "More money came in than went out" : "More money went out than came in";
+    if (d.creator.trades === 0) s += ", and the creator hasn't sold.";
+    else if (d.creator.sold > 0) s += ', and the <span class="d">creator sold ' + wcUsd(d.creator.sold) + "</span>.";
+    else s += ", and the creator bought " + wcUsd(d.creator.bought) + ".";
+    return s;
+  }
+  function wcChart(d) {
+    var h = WC_NAMES[wcWin][3], end = d.at, pts;
+    if (wcWin === "1h") pts = d.recent.length >= 2 ? d.recent : d.candles.slice(-4);
+    else pts = d.candles.filter(function (c) { return c.t >= end - h * 3600; });
+    if (pts.length < 2) pts = d.candles.slice(-3);
+    var svg = $("wc-chart");
+    if (pts.length < 2) { svg.innerHTML = ""; return; }
+    var up = pts[pts.length - 1].p >= pts[0].p, col = up ? "var(--accent-text)" : "var(--red)";
+    $("wc-ranges").style.setProperty("--c", col);
+    lineChart(svg, pts.map(function (q) { return q.p; }), { W: 800, H: 220, color: col, base: pts[0].p });
+  }
+  function wcRender() {
+    var d = wcData, t = d.token, x = d.win[wcWin], c = x.cur, p = x.prev, nm = WC_NAMES[wcWin];
+    var tradeDays = d.coverH == null ? "since launch" : "in " + Math.max(1, Math.round(d.coverH / 24)) + " days";
+    var h = '<div class="wc-tk">' + avHtml(t.symbol, t.artwork) +
+      '<div><b>$' + esc(t.symbol) + "</b><span>" + esc(t.name) + " · " + esc(short(t.address)) + "</span></div>" +
+      '<div class="px"><b>' + wcPrice(d.priceUsd) + "</b><span>" + usd(t.marketCapUsd) + " mcap</span></div></div>" +
+      '<div class="wc-label"><span class="wc-live"></span>What changed · ' + nm[0] + "</div>" +
+      '<h1 class="wc-head">' + wcHeadline(d, x) + "</h1>" +
+      '<p class="wc-sub">' + num(t.trades) + " trades all-time · " + (t.feeRecipient === "holders" ? "fees go to holders" : "creator made " + usd(t.earnedUsd) + " so far") +
+      ' · <a href="/t/' + esc(t.address) + '" data-t="' + esc(t.address) + '">Full breakdown →</a></p>' +
+      '<div class="wc-chart"><svg id="wc-chart" viewBox="0 0 800 220" preserveAspectRatio="none"></svg></div>' +
+      '<div class="wc-ranges" id="wc-ranges">' + ["1h", "24h", "7d"].map(function (k) {
+        return '<button data-w="' + k + '" class="' + (k === wcWin ? "on" : "") + '">' + k.toUpperCase() + "</button>";
+      }).join("") + '<span class="note">Updated ' + ago(d.at) + "</span></div>" +
+      "<h2>What changed</h2>" +
+      '<div class="wc-h2sub">' + (p ? "Last " + nm[0].replace("last ", "") + " vs " + nm[1] : wcWin === "7d" ? "Last 7 days" : "Not enough history to compare yet") +
+      (x.full ? "" : " · busy token, based on the latest " + num(d.tradesScanned) + " trades") + "</div>";
+    var pp = wcPct(d.priceUsd, x.p0), net = c.buyv - c.sellv, share = c.vol ? Math.round((c.buyv / c.vol) * 100) : 0;
+    var noCmp = wcTag(wcWin === "7d" ? "7d" : "—");
+    h += wcRow("Price", x.p0 != null ? "was " + wcPrice(x.p0) : "no earlier price", wcPrice(d.priceUsd), "", wcPill(pp));
+    h += wcRow("Volume", p ? "was " + wcUsd(p.vol) : "traded " + nm[0], wcUsd(c.vol), "", p ? wcPill(wcPct(c.vol, p.vol)) : noCmp);
+    h += wcRow("Trades", p ? "was " + num(p.n) : num(c.wallets) + " wallets", num(c.n), "", p ? wcPill(wcPct(c.n, p.n)) : noCmp);
+    h += wcRow("Buys vs sells", num(c.nb) + " buys · " + num(c.ns) + " sells", wcUsd(c.buyv) + " in", wcUsd(c.sellv) + " out",
+      c.n ? wcTag((net >= 0 ? "+" : "−") + wcUsd(net), net >= 0 ? "up" : "dn") : noCmp);
+    if (c.n) h += '<div class="wc-row sub"><div class="k"><span>Buy share of volume</span><div class="wc-bar"><i style="width:' + share + '%"></i></div></div><div class="v"><small>' + share + "% buys</small></div><span></span></div>";
+    h += wcRow("Wallets trading", p ? "was " + num(p.wallets) : "unique wallets", num(c.wallets), "", p ? wcPill(wcPct(c.wallets, p.wallets)) : noCmp);
+    h += wcRow("New wallets", "first trade in over a week", num(x.newWallets), "", wcTag(x.newWallets ? "+" + num(x.newWallets) : "0", x.newWallets ? "ok" : "fl"));
+    var cr = d.creator;
+    h += wcRow("Creator", "launched by " + esc(short(cr.address)),
+      cr.trades ? (cr.sold ? "Sold " + wcUsd(cr.sold) : "Bought " + wcUsd(cr.bought)) : "No buys or sells", tradeDays,
+      cr.trades ? (cr.sold ? wcTag("sold", "dn") : wcTag("bought", "ok")) : wcTag("holding", "ok"));
+    if (t.feeRecipient !== "holders" && t.protocol !== "v1")
+      h += wcRow("Creator earned", (t.taxPct ? pct(t.taxPct) + " tax + " : "") + "0.70% of volume", wcUsd(x.earned), "", p ? wcPill(wcPct(c.vol, p.vol)) : noCmp);
+    if (d.hi7 && d.lo7 && d.hi7 > d.lo7) {
+      var pos = Math.max(0, Math.min(100, ((d.priceUsd - d.lo7) / (d.hi7 - d.lo7)) * 100));
+      h += wcRow("7-day range", "low " + wcPrice(d.lo7) + " · high " + wcPrice(d.hi7), Math.round(pos) + "% of range", wcFmtPct(wcPct(d.priceUsd, d.hi7)) + " from high", wcTag("7d"));
+    }
+    h += wcRow("Holders", "count and change, coming soon", "—", "", wcTag("soon"), "soon");
+    $("wc-main").innerHTML = h;
+    wcChart(d);
+
+    var big = x.big.length ? x.big.map(function (b) {
+      var k = b.side === "buy" ? "b" : "s";
+      return '<div class="wc-tr"><span class="wc-dot ' + k + '">' + k.toUpperCase() + '</span><div class="w"><b>' + esc(short(b.who)) + "</b><span>" + (k === "b" ? "Bought" : "Sold") + " · " + ago(b.at) + '</span></div><span class="amt ' + k + '">' + wcUsd(b.usd) + "</span></div>";
+    }).join("") : '<div class="wc-tr"><div class="w"><span>No trades</span></div></div>';
+    var mv = x.buyers.map(function (m) { return ["b", "Net buyer", m]; }).concat(x.sellers.map(function (m) { return ["s", "Net seller", m]; }));
+    var movers = mv.length ? mv.map(function (r) {
+      return '<div class="wc-tr"><span class="wc-dot ' + r[0] + '">' + (r[0] === "b" ? "↑" : "↓") + '</span><div class="w"><b>' + esc(short(r[2].who)) + "</b><span>" + r[1] + '</span></div><span class="amt ' + r[0] + '">' + (r[2].usd > 0 ? "+" : "−") + wcUsd(r[2].usd) + "</span></div>";
+    }).join("") : '<div class="wc-tr"><div class="w"><span>Nobody yet</span></div></div>';
+    $("wc-side").innerHTML =
+      '<div class="wc-box"><h3>Biggest trades</h3><div class="bs">' + nm[0].charAt(0).toUpperCase() + nm[0].slice(1) + "</div>" + big + "</div>" +
+      '<div class="wc-box"><h3>Who\'s moving it</h3><div class="bs">Net buyers and sellers, ' + nm[0] + "</div>" + movers + "</div>" +
+      '<div class="wc-alert"><b>Track $' + esc(t.symbol) + "</b><p>Trade it on Pons, or see what the creator made and who launched it.</p>" +
+      '<a href="https://ponsfamily.com/launchpad/' + esc(t.address) + '" target="_blank" rel="noopener">Trade on Pons ↗</a></div>';
+  }
+  $("wc-main").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".wc-ranges button");
+    if (!b || !wcData) return;
+    wcWin = b.getAttribute("data-w");
+    wcRender();
+  });
+  $("wc-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var m = $("wc-in").value.match(/0x[0-9a-fA-F]{40}/);
+    if (!m) { $("wc-in").value = ""; $("wc-in").placeholder = "That's not a contract address (0x…)"; return; }
+    showChanges(true, m[0].toLowerCase());
+  });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-chg]");
+    if (!a) return;
+    ev.preventDefault();
+    showChanges(true, a.getAttribute("data-chg"));
+  });
+
   /* ---------------- routing ---------------- */
   var detail = $("detail");
   var shareAction = null, copyAction = null;
@@ -2188,6 +2425,8 @@
       requestAnimationFrame(function () { $("privacy").scrollIntoView({ block: "start" }); });
       return;
     }
+    var cm = location.pathname.match(/^\/changes(?:\/(0x[0-9a-fA-F]{40}))?\/?$/);
+    if (cm) return showChanges(false, cm[1] ? cm[1].toLowerCase() : "");
     if (location.pathname === "/explore") return showExplore(false, new URLSearchParams(location.search).get("tab") || "trend");
     var pm = location.pathname.match(/^\/([tc])\/(0x[0-9a-fA-F]{40})$/);
     var params = new URLSearchParams(location.search);
@@ -2289,6 +2528,7 @@
             '<div class="ln tot"><span>' + (toHolders ? "Paid to holders" : "Creator made") + "</span><b>" + usdExact(t.earnedUsd) + "</b></div>" +
             '<div class="ln" style="padding-top:2px"><span></span><span style="font-size:12px;color:var(--dim)">' + amt(t.earned) + " " + esc(t.quoteSymbol) + "</span></div>" +
             '<a class="cta" id="d-trade" href="' + esc(tradeUrl) + '" target="_blank" rel="noopener">Trade on Pons ↗</a>' +
+            '<a class="cta2" href="/changes/' + esc(t.address) + '" data-chg="' + esc(t.address) + '">What changed today →</a>' +
             '<button class="cta2 main" id="d-share">Share image</button>' +
             '<div class="ghosts"><button class="cta2" id="d-link">Copy link</button><button class="cta2" id="d-text">Copy text</button><button class="cta2" id="d-addr">Copy address</button></div>' +
           "</div>" +
@@ -2492,7 +2732,8 @@
     x.save(); x.translate(96, 92); x.scale(64 / 64, 64 / 64);
     x.fillStyle = "#c8f542";
     if (x.roundRect) { x.beginPath(); x.roundRect(0, 0, 64, 64, 15); x.fill(); } else x.fillRect(0, 0, 64, 64);
-    x.fillStyle = "#0a0b08"; x.fill(new Path2D("M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z"));
+    x.strokeStyle = "#0a0b08"; x.lineWidth = 6; x.lineCap = "round"; x.stroke(new Path2D("M12 45c11 0 15-1 20-9s9-17 19-18"));
+    x.fillStyle = "#0a0b08"; x.beginPath(); x.arc(51, 18, 6, 0, Math.PI * 2); x.fill();
     x.restore();
     x.fillStyle = "#e9ecdf"; x.font = "600 34px " + SANS; x.fillText("Pons Pays", 180, 136);
     x.fillStyle = "#5d6455"; x.font = "400 26px " + SANS; x.textAlign = "right";
@@ -2856,8 +3097,10 @@
   function xpPaint() {
     var p = xps.profile, on = xps.enabled;
     document.documentElement.classList.toggle("no-xp", !on);
+    var hasWallet = !!(window.__walletAddr && window.__walletAddr());
     $("xp-pill").hidden = !(on && p);
-    $("xp-cta").hidden = !(on && !p);
+    // "Earn XP" solo aparece con la wallet conectada: sin wallet, la barra queda limpia
+    $("xp-cta").hidden = !(on && !p && hasWallet);
     if (p) {
       var span = p.next ? p.next - p.floor : 1, prog = p.next ? Math.max(0, Math.min(1, (p.xp - p.floor) / span)) : 1;
       $("xp-ring").style.setProperty("--p", Math.round(prog * 100) + "%");
@@ -2865,7 +3108,6 @@
       $("xp-total").textContent = nfInt.format(p.xp);
       $("xp-pill").title = "Level " + p.level + " · " + p.name + (p.next ? " · " + nfInt.format(p.next - p.xp) + " XP to level " + (p.level + 1) : "");
     }
-    var hasWallet = !!(window.__walletAddr && window.__walletAddr());
     $("wal-verify").hidden = !(on && hasWallet && !xps.token);
     var f = $("ask-xp");
     if (!on) f.innerHTML = "";

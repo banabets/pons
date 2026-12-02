@@ -118,7 +118,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // espejo del rewrite /simulator -> index.html
-  const page = ['/', '/simulator', '/docs', '/how-it-works', '/methodology', '/explore', '/extension', '/privacy', '/xp'].includes(url.pathname) ? 'index.html' : url.pathname;
+  const page = ['/', '/simulator', '/docs', '/how-it-works', '/methodology', '/explore', '/extension', '/privacy', '/xp', '/changes'].includes(url.pathname) || /^\/changes\/0x[0-9a-fA-F]{40}$/.test(url.pathname) ? 'index.html' : url.pathname;
   const file = path.join(__dirname, page);
   fs.readFile(file, (err, data) => {
     if (err) {
