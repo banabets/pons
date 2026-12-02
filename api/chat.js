@@ -15,6 +15,7 @@
  *                AI_BASE_URL=https://api.groq.com/openai/v1  AI_MODEL=llama-3.3-70b-versatile
  *                Gemini: AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai  AI_MODEL=gemini-2.5-flash
  *                OpenRouter: AI_BASE_URL=https://openrouter.ai/api/v1  AI_MODEL=<modelo>
+ *                DeepSeek: AI_BASE_URL=https://api.deepseek.com  AI_MODEL=deepseek-flash
  *   ANTHROPIC_API_KEY   (opcional) usa Claude si no hay AI_API_KEY.
  */
 
@@ -47,6 +48,8 @@ const OA_FALLBACKS = (process.env.AI_MODEL_FALLBACK ||
   // con Gemini, si no se indica otra cosa: modelos más chicos y con más capacidad
   (/generativelanguage\.googleapis\.com/.test(OA_BASE) ? 'gemini-flash-lite-latest,gemini-3.5-flash-lite,gemini-3.1-flash-lite' : ''))
   .split(',').map((m) => m.trim()).filter((m) => m && m !== OA_MODEL);
+// tiempo máximo por llamada al modelo: DeepSeek tarda más que Groq/Gemini
+const OA_TIMEOUT = Number(process.env.AI_TIMEOUT_MS) || (/deepseek\.com/.test(OA_BASE) ? 30000 : 15000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Una llamada con respaldo: si un modelo está saturado o se cuelga, prueba el siguiente.
@@ -63,7 +66,7 @@ async function oaCall(body, deadline) {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: 'Bearer ' + OA_KEY },
         body: JSON.stringify(Object.assign({}, body, { model: models[i] })),
-        signal: AbortSignal.timeout(Math.min(15000, left - 2000)),
+        signal: AbortSignal.timeout(Math.min(OA_TIMEOUT, left - 2000)),
       });
       const j = await r.json().catch(() => ({}));
       last = { r, j, model: models[i] };

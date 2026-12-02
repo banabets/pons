@@ -3015,7 +3015,7 @@
     askAdd("u", esc(q));
     ask.history.push({ role: "user", content: q });
     var typing = askAdd("a typing", "<i></i><i></i><i></i> Looking it up");
-    fetch("/api/chat", { method: "POST", headers: window.__xpHeaders ? window.__xpHeaders() : { "content-type": "application/json" }, body: JSON.stringify({ messages: ask.history.slice(-10) }) })
+    fetch("/api/chat", { method: "POST", headers: window.__xpHeaders ? window.__xpHeaders() : { "content-type": "application/json" }, body: JSON.stringify({ messages: ask.history.slice(-10) }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(65000) : undefined })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         typing.remove();
@@ -3028,7 +3028,7 @@
         askAdd("a", askRender(x.j.reply));
         if (window.__xpGot) window.__xpGot(x.j.xp);
       })
-      .catch(function () { typing.remove(); ask.history.pop(); askAdd("a err", "Could not reach the assistant."); })
+      .catch(function (e) { typing.remove(); ask.history.pop(); askAdd("a err", e && e.name === "TimeoutError" ? "The assistant took too long. Try again." : "Could not reach the assistant."); })
       .then(function () { ask.busy = false; document.documentElement.classList.remove("ai-thinking"); $("ask-send").disabled = false; $("ask-q").focus(); });
   }
   // A1: la barra de la lámpara abre el chat con la pregunta ya enviada
