@@ -407,6 +407,130 @@ async function openAICompatible(history, res, req) {
   }
 }
 
+/* ---------------- versión en streaming: el texto aparece mientras se escribe ---------------- */
+
+// lo que ve la persona mientras la IA busca datos
+const STATUS = {
+  search_tokens: 'Searching tokens', get_token: 'Reading the token', search_creator: 'Looking up the creator',
+  get_creator: "Reading the creator's history", top_earners: 'Checking top earners', trending: "Checking what's trending",
+  new_launches: 'Checking new launches', platform_stats: 'Checking platform totals', simulate_earnings: 'Running the numbers',
+};
+
+/** Una ronda con stream:true. onText recibe el texto a medida que llega (solo si la ronda no pide herramientas).
+ *  Devuelve { status, content, calls, sent } o { status, j } si el proveedor respondió con error. */
+async function oaStreamCall(body, deadline, onText) {
+  const models = [OA_MODEL].concat(OA_FALLBACKS);
+  let last = null;
+  for (let i = 0; i < models.length; i++) {
+    const left = deadline - Date.now();
+    if (left < 4000) break;
+    if (i > 0) await sleep(300);
+    let r;
+    try {
+      r = await fetch(OA_BASE + '/chat/completions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + OA_KEY },
+        body: JSON.stringify(Object.assign({}, body, { model: models[i], stream: true })),
+        signal: AbortSignal.timeout(Math.min(OA_TIMEOUT * 2, left - 2000)),
+      });
+    } catch (_) {
+      last = { status: 504, j: {}, model: models[i] };
+      continue;
+    }
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      last = { status: r.status, j, model: models[i] };
+      if (r.status === 503 || r.status === 429 || r.status === 500) continue;
+      return last;
+    }
+    let content = '', buf = '', sent = false;
+    const calls = [];
+    const dec = new TextDecoder();
+    try {
+      for await (const chunk of r.body) {
+        buf += dec.decode(chunk, { stream: true });
+        let k;
+        while ((k = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, k).trim();
+          buf = buf.slice(k + 1);
+          if (!line.startsWith('data:')) continue;
+          const data = line.slice(5).trim();
+          if (!data || data === '[DONE]') continue;
+          let j;
+          try { j = JSON.parse(data); } catch (_) { continue; }
+          const delta = (j.choices && j.choices[0] && j.choices[0].delta) || {};
+          (delta.tool_calls || []).forEach((tc) => {
+            const idx = typeof tc.index === 'number' ? tc.index : calls.length;
+            const c = calls[idx] || (calls[idx] = { id: '', type: 'function', function: { name: '', arguments: '' } });
+            if (tc.id) c.id = tc.id;
+            if (tc.function && tc.function.name) c.function.name += tc.function.name;
+            if (tc.function && tc.function.arguments) c.function.arguments += tc.function.arguments;
+          });
+          if (delta.content) {
+            content += delta.content;
+            if (!calls.length) { onText(delta.content); sent = true; }
+          }
+        }
+      }
+    } catch (_) {
+      // se cortó a mitad: si ya mandamos texto, nos quedamos con lo que hay
+      if (!sent && !calls.length) { last = { status: 504, j: {}, model: models[i] }; continue; }
+    }
+    return { status: 200, content, calls: calls.filter((c) => c && c.function.name), sent, model: models[i] };
+  }
+  return last || { status: 504, j: {}, model: OA_MODEL };
+}
+
+/** Responde en NDJSON: {t:'status'} mientras busca, {t:'d'} con cada trozo de texto,
+ *  {t:'reset'} si hay que borrar lo escrito, {t:'done'} al final o {t:'error'}. */
+async function openAIStream(history, res, req) {
+  const msgs = [{ role: 'system', content: SYSTEM }].concat(history);
+  const used = [];
+  const deadline = Date.now() + 55000;
+  res.status(200);
+  res.setHeader('content-type', 'application/x-ndjson; charset=utf-8');
+  res.setHeader('x-accel-buffering', 'no');
+  const send = (o) => res.write(JSON.stringify(o) + '\n');
+  const fail = (error) => { send({ t: 'error', error }); res.end(); };
+  try {
+    send({ t: 'status', text: 'Thinking' });
+    for (let round_ = 0; round_ < MAX_TOOL_ROUNDS; round_++) {
+      const x = await oaStreamCall({ messages: msgs, tools: OA_TOOLS, tool_choice: 'auto', temperature: 0.3, max_tokens: 1200 }, deadline, (d) => send({ t: 'd', d }));
+      if ([429, 503, 504].includes(x.status)) return fail('The assistant is very busy right now. Try again in a minute.');
+      if (x.status === 401 || x.status === 403) return fail('The assistant is misconfigured (API key).');
+      if (x.status !== 200) return fail('The assistant is unavailable right now.');
+
+      if (!x.calls.length) {
+        const reply = String(x.content || '').trim();
+        if (!reply) send({ t: 'd', d: "I couldn't find an answer for that." });
+        send({ t: 'done', tools: used, xp: reply ? await xpFor(req, history) : null });
+        return res.end();
+      }
+      if (x.sent) send({ t: 'reset' });
+      send({ t: 'status', text: STATUS[x.calls[0].function.name] || 'Looking it up' });
+      msgs.push({ role: 'assistant', content: x.content || null, tool_calls: x.calls });
+      const results = await Promise.all(x.calls.map(async (c) => {
+        used.push(c.function.name);
+        let out;
+        try {
+          const args = c.function.arguments ? JSON.parse(c.function.arguments) : {};
+          out = JSON.stringify(await runTool(c.function.name, args));
+        } catch (err) {
+          out = JSON.stringify({ error: String((err && err.message) || err) });
+        }
+        return { role: 'tool', tool_call_id: c.id, content: out.slice(0, 20000) };
+      }));
+      msgs.push(...results);
+      send({ t: 'status', text: 'Writing the answer' });
+    }
+    send({ t: 'd', d: 'That needed too many lookups. Try a more specific question.' });
+    send({ t: 'done', tools: used });
+    res.end();
+  } catch (err) {
+    fail('Something went wrong.');
+  }
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   // GET: la página pregunta si el asistente está encendido (sin revelar nada más)
@@ -424,6 +548,8 @@ module.exports = async function handler(req, res) {
   const blocked = allow(clientIp(req));
   if (blocked) return res.status(429).json({ error: blocked });
 
+  // stream:true lo pide la página; la extensión y otros clientes siguen recibiendo JSON
+  if (OA_KEY && body.stream === true) return openAIStream(messages, res, req);
   if (OA_KEY) return openAICompatible(messages, res, req);
 
   const { Anthropic, client } = await getClient();

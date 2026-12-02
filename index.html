@@ -3019,21 +3019,67 @@
     askAdd("u", esc(q));
     ask.history.push({ role: "user", content: q });
     var typing = askAdd("a typing", "<i></i><i></i><i></i> Looking it up");
-    fetch("/api/chat", { method: "POST", headers: window.__xpHeaders ? window.__xpHeaders() : { "content-type": "application/json" }, body: JSON.stringify({ messages: ask.history.slice(-10) }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(65000) : undefined })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        typing.remove();
-        if (!x.ok || !x.j.reply) {
-          ask.history.pop();
-          askAdd("a err", esc((x.j && x.j.error) || "Something went wrong."));
-          return;
+    var finish = function () { ask.busy = false; document.documentElement.classList.remove("ai-thinking"); $("ask-send").disabled = false; $("ask-q").focus(); };
+    var fail = function (msg) { typing.remove(); if (bubble) bubble.remove(); ask.history.pop(); askAdd("a err", esc(msg)); };
+    var bubble = null, text = "", done = false, raf = 0;
+    var paint = function () {
+      raf = 0;
+      if (!bubble) { typing.remove(); bubble = askAdd("a", ""); }
+      var log = $("ask-log"), atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+      bubble.innerHTML = askRender(text);
+      if (atEnd) log.scrollTop = log.scrollHeight;
+    };
+    var onEvent = function (ev) {
+      if (ev.t === "status") {
+        if (!bubble) typing.innerHTML = "<i></i><i></i><i></i> " + esc(ev.text) + "…";
+      } else if (ev.t === "d") {
+        text += ev.d;
+        if (!raf) raf = requestAnimationFrame(paint);
+      } else if (ev.t === "reset") {
+        text = ""; if (bubble) { bubble.remove(); bubble = null; $("ask-log").appendChild(typing); }
+      } else if (ev.t === "done") {
+        done = true;
+        if (raf) { cancelAnimationFrame(raf); }
+        paint();
+        ask.history.push({ role: "assistant", content: text });
+        if (window.__xpGot) window.__xpGot(ev.xp);
+      } else if (ev.t === "error") {
+        done = true; fail(ev.error || "Something went wrong.");
+      }
+    };
+    var headers = window.__xpHeaders ? window.__xpHeaders() : { "content-type": "application/json" };
+    fetch("/api/chat", { method: "POST", headers: headers, body: JSON.stringify({ messages: ask.history.slice(-10), stream: true }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(65000) : undefined })
+      .then(function (r) {
+        var ct = r.headers.get("content-type") || "";
+        // errores (límites, sin configurar…) llegan como JSON normal
+        if (ct.indexOf("ndjson") < 0 || !r.body || !r.body.getReader) {
+          return r.json().then(function (j) {
+            if (r.ok && j.reply) { onEvent({ t: "d", d: j.reply }); onEvent({ t: "done", xp: j.xp }); }
+            else { done = true; fail((j && j.error) || "Something went wrong."); }
+          });
         }
-        ask.history.push({ role: "assistant", content: x.j.reply });
-        askAdd("a", askRender(x.j.reply));
-        if (window.__xpGot) window.__xpGot(x.j.xp);
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "";
+        var pump = function () {
+          return reader.read().then(function (x) {
+            if (x.value) buf += dec.decode(x.value, { stream: !x.done });
+            var k;
+            while ((k = buf.indexOf("\n")) >= 0) {
+              var line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+              if (line) { try { onEvent(JSON.parse(line)); } catch (_) {} }
+            }
+            if (!x.done) return pump();
+            if (!done) { if (text) onEvent({ t: "done" }); else fail("Something went wrong."); }
+          });
+        };
+        return pump();
       })
-      .catch(function (e) { typing.remove(); ask.history.pop(); askAdd("a err", e && e.name === "TimeoutError" ? "The assistant took too long. Try again." : "Could not reach the assistant."); })
-      .then(function () { ask.busy = false; document.documentElement.classList.remove("ai-thinking"); $("ask-send").disabled = false; $("ask-q").focus(); });
+      .catch(function (e) {
+        if (done) return;
+        done = true;
+        if (text) { onEvent({ t: "done" }); return; }
+        fail(e && e.name === "TimeoutError" ? "The assistant took too long. Try again." : "Could not reach the assistant.");
+      })
+      .then(finish);
   }
   // A1: la barra de la lámpara abre el chat con la pregunta ya enviada
   $("lamp-form").addEventListener("submit", function (ev) {

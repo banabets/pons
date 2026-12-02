@@ -38,6 +38,8 @@ function makeShim(req, res, query) {
       res.end(JSON.stringify(obj));
     },
     send(body) { res.end(body); },
+    write(chunk) { return res.write(chunk); },
+    end(chunk) { res.end(chunk); },
   };
 }
 
