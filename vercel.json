@@ -30,11 +30,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/how-it-works",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/methodology",
+      "source": "/docs",
       "destination": "/index.html"
     },
     {
@@ -58,6 +54,18 @@
     {
       "path": "/api/digest",
       "schedule": "0 15 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/how-it-works",
+      "destination": "/docs",
+      "permanent": true
+    },
+    {
+      "source": "/methodology",
+      "destination": "/docs",
+      "permanent": true
     }
   ]
 }

@@ -50,7 +50,7 @@ module.exports = async function handler(req, res) {
   }
 
   // sitemap: páginas fijas + los tokens que más pagan
-  const urls = ['/', '/explore', '/simulator', '/how-it-works', '/extension', '/privacy'];
+  const urls = ['/', '/explore', '/simulator', '/docs', '/extension', '/privacy'];
   try {
     const lb = await callPons({ r: 'leaderboard', n: '25' });
     (lb.rows || []).forEach((r) => urls.push('/t/' + r.address));

@@ -913,7 +913,7 @@
     <a href="/" data-home>Home</a>
     <a href="/explore" data-page="explore">Explore</a>
     <a href="/simulator" data-page="simulator">Simulator</a>
-    <a href="/how-it-works" data-page="methodology">How it works</a>
+    <a href="/docs" data-page="methodology">Docs</a>
     <a href="/extension" data-page="extension">Extension</a>
   </nav>
   <button class="theme-btn search-tgl" id="search-tgl" type="button" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -1130,7 +1130,7 @@
     <button class="back" data-home><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
 
     <header class="how-head">
-      <div class="label">How it works</div>
+      <div class="label">Docs</div>
       <h1>Where the numbers come from</h1>
       <p>Everything on Pons Pays comes from Pons's own public data. Here's how a creator gets paid, and how we read it.</p>
     </header>
@@ -1294,7 +1294,7 @@
 
 <footer>
   <div>© 2026 Pons Pays · Data from Pons's public API · Not affiliated with Pons<span id="foot-follow"></span></div>
-  <div><a href="/how-it-works" data-page="methodology" style="color:var(--accent-text)">How it works</a> · <a href="/extension" data-page="extension" style="color:var(--accent-text)">Extension</a> · <a href="/privacy" style="color:var(--accent-text)">Privacy</a> · No wallet · No login</div>
+  <div><a href="/docs" data-page="methodology" style="color:var(--accent-text)">Docs</a> · <a href="/extension" data-page="extension" style="color:var(--accent-text)">Extension</a> · <a href="/privacy" style="color:var(--accent-text)">Privacy</a> · No wallet · No login</div>
 </footer>
 
 <nav class="tabbar" aria-label="Sections">
@@ -1307,7 +1307,7 @@
 <div class="ask-dim" id="more-dim" hidden></div>
 <div class="more-sheet" id="more-sheet" hidden>
   <div class="ask-grab" style="display:block"></div>
-  <a href="/how-it-works" data-page="methodology">How it works</a>
+  <a href="/docs" data-page="methodology">Docs</a>
   <a href="/xp" data-page="xp" class="xp-only">Your XP & leaderboard</a>
   <a href="/extension" data-page="extension">Browser extension</a>
   <a href="/privacy">Privacy</a>
@@ -1988,8 +1988,8 @@
     $("xppage").hidden = true;
     $("explorepage").hidden = true;
     document.body.className = "home on-meth";
-    if (push) history.pushState(null, "", "/how-it-works");
-    document.title = "How it works · Pons Pays";
+    if (push) history.pushState(null, "", "/docs");
+    document.title = "Docs · Pons Pays";
     window.scrollTo(0, 0);
   }
 
@@ -2176,7 +2176,7 @@
     var qParam = new URLSearchParams(location.search).get("q");
     if (location.pathname === "/" && qParam) return lookup(qParam);
     if (location.pathname === "/simulator") return showSim(false);
-    if (location.pathname === "/how-it-works" || location.pathname === "/methodology") return showMeth(false);
+    if (location.pathname === "/docs" || location.pathname === "/how-it-works" || location.pathname === "/methodology") return showMeth(false);
     if (location.pathname === "/extension") return showExt(false);
     if (location.pathname === "/xp") return showXp(false);
     if (location.pathname === "/privacy") {
