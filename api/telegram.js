@@ -113,17 +113,39 @@ function topCard(top) {
 }
 
 const HELP = [
-  '<b>Pons Pays</b>: what any Pons creator actually made.',
+  '👋 <b>Welcome to Pons Pays</b>',
   '',
-  '/top · top earners',
-  '/token <i>name or 0x…</i> · what the creator made',
-  '/creator <i>0x…</i> · a creator\'s track record',
+  'Know the creator before you trust the project. I show what any Pons creator <b>actually made</b>, and what else they launched before.',
   '',
-  'Or just ask me anything about Pons tokens and creators.',
-  'In groups, paste a token address and I\'ll show what its creator made.',
+  '<b>Try it:</b>',
+  '/top · the creators who made the most',
+  '/token <i>UBIK</i> · what a token\'s creator made',
+  '/creator <i>0x…</i> · a creator\'s full track record',
   '',
-  '<a href="' + SITE + '">ponspays.xyz</a>',
+  '💬 Or just ask: <i>"Who created ORBIO and what else did they launch?"</i>',
+  '📋 Paste any token address and I\'ll pull up the numbers.',
+  '',
+  '👥 Add me to your group: when someone drops a contract, I reply with what its creator made.',
+  '',
+  'Independent, not affiliated with Pons. Data from Pons\'s own public numbers.',
+  '<a href="' + SITE + '">ponspays.xyz</a> · <a href="https://x.com/ponspayapp_">X</a>',
 ].join('\n');
+
+// chat vacío, antes de pulsar Start (máx. 512)
+const DESCRIPTION = [
+  'Know the creator before you trust the project.',
+  '',
+  'Pons Pays shows what any Pons creator actually made, and what else they launched before.',
+  '',
+  '• /top: the creators who made the most',
+  '• /token: what a token\'s creator made',
+  '• Paste a contract address for instant numbers',
+  '• Ask anything about Pons tokens and creators',
+  '',
+  'Free. Independent, not affiliated with Pons.',
+].join('\n');
+// perfil del bot y al compartirlo (máx. 120)
+const SHORT_DESCRIPTION = 'What any Pons creator actually made. Check a token before you buy it. ponspays.xyz';
 
 /* ---------------- lógica ---------------- */
 
@@ -250,7 +272,8 @@ module.exports = async function handler(req, res) {
         { command: 'help', description: 'How to use the bot' },
       ],
     });
-    await tg('setMyDescription', { description: 'What any Pons creator actually made. Ask about a token, paste an address, or check /top.' });
+    await tg('setMyDescription', { description: DESCRIPTION });
+    await tg('setMyShortDescription', { short_description: SHORT_DESCRIPTION });
     const me = await botUsername();
     return res.status(200).json({ ok: Boolean(hook && hook.ok), webhook: hook && hook.description, bot: me ? '@' + me : null });
   }
