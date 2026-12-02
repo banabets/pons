@@ -100,7 +100,7 @@ const usdExact = (n) => { n = n || 0; return n > 0 && n < 100 ? '$' + nf2.format
 
   const MARK =
     '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/>' +
-    '<path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>';
+    '<path d="M12 45c11 0 15-1 20-9s9-17 19-18" fill="none" stroke="#0a0b08" stroke-width="6" stroke-linecap="round"/><circle cx="51" cy="18" r="6" fill="#0a0b08"/></svg>';
   const mark = () => {
     const t = document.createElement('template');
     t.innerHTML = MARK; // static, ours
