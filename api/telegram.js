@@ -128,7 +128,7 @@ const HELP = [
   '👥 Add me to your group: when someone drops a contract, I reply with what its creator made.',
   '',
   'Independent, not affiliated with Pons. Data from Pons\'s own public numbers.',
-  '<a href="' + SITE + '">ponspays.xyz</a> · <a href="https://x.com/ponspayapp_">X</a>',
+  '<a href="' + SITE + '">ponspays.xyz</a> · <a href="https://x.com/payponseth">X</a>',
 ].join('\n');
 
 // chat vacío, antes de pulsar Start (máx. 512)

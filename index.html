@@ -621,6 +621,30 @@
   .ext-steps b{color:var(--ink);font-weight:600}
   .ext-steps code{font-family:var(--mono);font-size:13px;background:var(--panel2);padding:2px 7px;border-radius:6px;color:var(--accent-text)}
   .how-link{font-size:14px;font-weight:600;color:var(--accent-text)}
+  .doc-toc{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 36px}
+  .doc-toc a{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+  .doc-toc a:hover{border-color:var(--accent-text);color:var(--accent-text)}
+  .doc-sec{margin-bottom:40px;scroll-margin-top:80px}
+  .doc-h{font-size:30px;font-weight:600;letter-spacing:-.025em;margin:0 0 18px}
+  .doc-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:48px}
+  .doc-tool{padding:22px 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+  .doc-th{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .doc-th h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .doc-url{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  .doc-tool p{font-size:15px;color:var(--muted);line-height:1.6}
+  .doc-tool ul{margin:10px 0 14px;padding-left:18px;font-size:14px;color:var(--muted);line-height:1.6}
+  .doc-tool li{margin:3px 0}
+  .doc-tool li b{color:var(--ink)}
+  .doc-tool code,.doc-faq code{font-family:var(--mono);font-size:12.5px;background:var(--panel2);padding:1px 6px;border-radius:6px;color:var(--accent-text)}
+  .doc-tool .how-link{margin-top:auto}
+  #d-paid,#d-numbers,#d-faq,#d-links{scroll-margin-top:80px}
+  .doc-faq{margin-top:40px}
+  .doc-links{margin-top:36px}
+  .doc-lrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .doc-lrow a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel)}
+  .doc-lrow a:hover{border-color:var(--accent-text)}
+  .doc-lrow b{font-size:15px;font-weight:600}
+  .doc-lrow span{font-size:13px;color:var(--muted)}
   @media (max-width:640px){
     .how{padding:24px 20px 30px}
     .how-head h1{font-size:34px}
@@ -1211,12 +1235,80 @@
 
     <header class="how-head">
       <div class="label">Docs</div>
-      <h1>Where the numbers come from</h1>
-      <p>Everything on Pons Pays comes from Pons's own public data. Here's how a creator gets paid, and how we read it.</p>
+      <h1>Everything Pons Pays does</h1>
+      <p>Pons shows you a token's market cap. We show what its creator actually made, and who launched it. Here's every tool on the site, and where the numbers come from.</p>
     </header>
 
-    <section class="how-card">
-      <div class="how-k">1 · How creators get paid</div>
+    <nav class="doc-toc" aria-label="On this page">
+      <a href="#d-tools" data-doc>Tools</a>
+      <a href="#d-paid" data-doc>How creators get paid</a>
+      <a href="#d-numbers" data-doc>Where the numbers come from</a>
+      <a href="#d-faq" data-doc>FAQ</a>
+      <a href="#d-links" data-doc>Links</a>
+    </nav>
+
+    <section class="doc-sec" id="d-tools">
+      <div class="how-k">Tools</div>
+      <h2 class="doc-h">What you can do here</h2>
+      <div class="doc-tools">
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Token page</h3><span class="doc-url">/t/0x…</span></div>
+          <p>Paste any contract or search a name. You get what the creator made, the real volume behind it, the fee split and tax, price chart, links and who launched it.</p>
+          <ul><li>"Launched by" shows the creator's other tokens and how they did</li><li>Share button makes an image card with the numbers, ready for X</li></ul>
+          <a class="how-link" href="/explore?tab=top" data-page="explore" data-tab="top">Open a top token →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Creator page</h3><span class="doc-url">/c/0x…</span></div>
+          <p>A creator's full track record: everything they made across every token they launched, how many graduated, and how each one went.</p>
+          <ul><li>Search a wallet, or <code>@username</code> if they have a Pons profile</li><li>Spot serial launchers before you buy their next one</li></ul>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Explore</h3><span class="doc-url">/explore</span></div>
+          <p>Three lists, filterable by pair (stocks, ETH, stables). Tap any column to sort.</p>
+          <ul><li><b>Trending</b>: the biggest tokens right now and what their creators made</li><li><b>New launches</b>: every new token with its creator's history. Filter by first launch, has graduated or serial launcher</li><li><b>Top earners</b>: creators who made the most in fees</li></ul>
+          <a class="how-link" href="/explore" data-page="explore">Open Explore →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>What changed</h3><span class="doc-url">/changes/0x…</span></div>
+          <p>Paste a contract and get a plain-English summary of the last hour, 24h or 7 days, each against the period before.</p>
+          <ul><li>Price, volume, trades, buys vs sells, money in vs out</li><li>Wallets trading and new wallets</li><li>The biggest trades, and whether the creator sold</li></ul>
+          <a class="how-link" href="/changes" data-chg="">Open What changed →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Simulator</h3><span class="doc-url">/simulator</span></div>
+          <p>Thinking of launching? Pick a creator tax and a volume and see what you'd keep, how you'd rank against real tokens, and the volume you'd need to hit a goal.</p>
+          <ul><li>Same math we use for every token on the site</li><li>Copy link shares your exact numbers</li></ul>
+          <a class="how-link" href="/simulator" data-page="simulator">Open the simulator →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Ask</h3><span class="doc-url">AI chat</span></div>
+          <p>Ask in plain words. It looks up live data before answering, so the numbers are real, not made up.</p>
+          <ul><li><i>"Who created UBIK and what else did they launch?"</i></li><li><i>"Top earners on stock pairs this week"</i></li><li><i>"What would 2% tax on $500K of volume make?"</i></li></ul>
+          <a class="how-link" href="#" data-ask>Ask something →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Browser extension</h3><span class="doc-url">Chrome · Brave · Edge</span></div>
+          <p>Open any token on ponsfamily.com and a small card shows what its creator made, the peak and who launched it. The popup has top earners and search.</p>
+          <ul><li>Only runs on ponsfamily.com, no wallet access, no tracking</li></ul>
+          <a class="how-link" href="/extension" data-page="extension">Get the extension →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Telegram bot</h3><span class="doc-url">@ponspays_bot</span></div>
+          <p>The same lookups, inside Telegram. Paste a contract and it replies with the numbers, or just ask a question.</p>
+          <ul><li><code>/top</code> top earners · <code>/token UBIK</code> a token's creator · <code>/creator 0x…</code> a track record</li><li>Add it to your group: when someone drops a contract, it replies with what the creator made</li></ul>
+          <a class="how-link" href="https://t.me/ponspays_bot" target="_blank" rel="noopener">Open in Telegram →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>XP</h3><span class="doc-url">/xp</span></div>
+          <p>Points for using the site, tied to your wallet. Levels go from Rookie to Neural, with badges and a weekly leaderboard that resets Monday (UTC).</p>
+          <ul><li><b>+10</b> per question the AI answers (up to 20 a day) · <b>+25</b> first visit of the day, double from a 7-day streak · <b>+100</b> once for verifying your wallet</li><li>Verifying is a free signature. No transaction, no funds touched. XP is not a token</li></ul>
+          <a class="how-link xp-only" href="/xp" data-page="xp">See the leaderboard →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-card" id="d-paid">
+      <div class="how-k">How creators get paid</div>
       <h2>Every trade pays the creator. Price doesn't.</h2>
       <p>Each buy or sell on Pons pays a 1% fee. Most of it goes to the creator, and on top of that the creator keeps all of their own tax, if they set one.</p>
       <div class="split" aria-label="Where a trade's fee goes">
@@ -1224,11 +1316,11 @@
         <div class="seg-p" style="flex:30"><b>0.30%</b><span>to Pons</span></div>
         <div class="seg-t" style="flex:100"><b>+ creator tax</b><span>100% to the creator</span></div>
       </div>
-      <p class="how-fine">So what pays a creator is <b>trading volume</b>. A token can drop in price and still make its creator a lot, as long as people keep trading it.</p>
+      <p class="how-fine">So what pays a creator is <b>trading volume</b>. A token can drop in price and still make its creator a lot, as long as people keep trading it. Some tokens send their fees to holders instead; those pages say so.</p>
     </section>
 
     <section class="how-card">
-      <div class="how-k">2 · A real example</div>
+      <div class="how-k">A real example</div>
       <h2>UBIK: $31.1M of trading, 1% tax</h2>
       <div class="calc">
         <div class="calc-row"><span>Real volume</span><b>$31,100,000</b></div>
@@ -1239,7 +1331,7 @@
       <p class="how-fine">Its price fell about 50% over the same period. The creator still made half a million, because people kept trading.</p>
     </section>
 
-    <section class="how-list">
+    <section class="how-list" id="d-numbers">
       <div class="how-item">
         <h3>Where "creator made" comes from</h3>
         <p>Pons keeps track of what every creator has earned in its public API. It just doesn't show it on the token page. We read that number, in ETH, a stock token or USDG (whatever the token is paired with), and turn it into dollars using Pons's own price.</p>
@@ -1249,12 +1341,58 @@
         <p>If we know what a creator made and what their tax is, we can work out the real volume: <code>volume = made ÷ (0.70% + tax)</code>. On tokens that already graduated, the volume Pons shows is often way too low, and the hourly trading data matches our number, not theirs. On tokens still on the bonding curve, Pons's number is usually right.</p>
       </div>
       <div class="how-item">
+        <h3>Older (v1) tokens</h3>
+        <p>The first tokens on Pons don't have an earnings number. Like Pons's own site, we add up their payouts instead. Their total volume can't be worked out, so we show the payout count. If payouts can't be loaded we say "No data", never $0.</p>
+      </div>
+      <div class="how-item">
         <h3>The charts</h3>
         <p>The big chart on the home page adds up the creators' share of each day's fees, scaled to land on Pons's all-time total. Token charts use hourly prices. For tokens older than about six weeks we only have the last 1,000 hours, so the peak is marked "partial".</p>
       </div>
       <div class="how-item">
-        <h3>What this site is not</h3>
-        <p>Not financial advice, and no price predictions. Top earners are ranked by fees, which come from volume, not from the price going up, and only the 80 biggest tokens are checked. Most tokens on Pons never pay their creator anything: the median is <b>$0</b>.</p>
+        <h3>What changed, under the hood</h3>
+        <p>Pons has no stats per hour or per day, so we read the token's trades one by one, going back about 8 days. On very busy tokens we stop after a few seconds and tell you how many trades the numbers are based on.</p>
+      </div>
+      <div class="how-item">
+        <h3>How fresh it is</h3>
+        <p>Everything is live from Pons, cached for about a minute so we don't hammer their API. Top earners is a sample: the 80 biggest tokens by market cap, not every token ever made.</p>
+      </div>
+    </section>
+
+    <section class="how-list doc-faq" id="d-faq">
+      <div class="how-k" style="grid-column:1/-1;margin:0 0 4px">FAQ</div>
+      <div class="how-item">
+        <h3>Do I need a wallet?</h3>
+        <p>No. Everything is read-only and free, no login. A wallet is only used for XP, and connecting it is a signature, never a transaction.</p>
+      </div>
+      <div class="how-item">
+        <h3>Are you part of Pons?</h3>
+        <p>No. Pons Pays is independent and not affiliated with Pons. We only read the numbers Pons already makes public.</p>
+      </div>
+      <div class="how-item">
+        <h3>Why does a token show $0?</h3>
+        <p>Because nobody traded it, or its fees go to holders. That's normal: most tokens on Pons never pay their creator anything, the median is <b>$0</b>.</p>
+      </div>
+      <div class="how-item">
+        <h3>Is this financial advice?</h3>
+        <p>No, and there are no price predictions. Top earners are ranked by fees, which come from volume, not from the price going up. Do your own research.</p>
+      </div>
+      <div class="how-item">
+        <h3>A number looks wrong</h3>
+        <p>Pons's API isn't documented and can change. If something looks off, send us the token on X and we'll check it.</p>
+      </div>
+      <div class="how-item">
+        <h3>Can I share a token?</h3>
+        <p>Yes. Every <code>/t/0x…</code> and <code>/c/0x…</code> link shows a preview card with the real numbers when you post it on X or Telegram.</p>
+      </div>
+    </section>
+
+    <section class="how-card doc-links" id="d-links">
+      <div class="how-k">Links</div>
+      <div class="doc-lrow">
+        <a href="https://x.com/payponseth" target="_blank" rel="noopener"><b>X</b><span>@payponseth</span></a>
+        <a href="https://t.me/ponspays_bot" target="_blank" rel="noopener"><b>Telegram bot</b><span>@ponspays_bot</span></a>
+        <a href="https://chromewebstore.google.com/detail/pons-pays/bhgkmjebojeblkgjoonpabafebpjkpeo" target="_blank" rel="noopener"><b>Extension</b><span>Chrome Web Store</span></a>
+        <a href="/privacy"><b>Privacy</b><span>What we collect: nothing</span></a>
       </div>
     </section>
 
@@ -3382,6 +3520,9 @@
   }
   if ($("hero-form")) $("hero-form").addEventListener("submit", function (ev) { ev.preventDefault(); var q = $("hero-q").value; $("hero-q").value = ""; heroGo(q); });
   if ($("hero-chips")) $("hero-chips").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) heroGo(b.textContent); });
+  document.querySelectorAll("[data-doc]").forEach(function (el) {
+    el.addEventListener("click", function (ev) { ev.preventDefault(); var t = document.querySelector(el.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  });
   document.querySelectorAll("[data-ask]").forEach(function (el) {
     el.addEventListener("click", function (ev) { ev.preventDefault(); askOpen(true); });
   });
