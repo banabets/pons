@@ -644,6 +644,11 @@
   .doc-tk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
   .doc-tk-st{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
   .doc-tk-st.live{background:var(--accent);color:#0a0b08;border-color:var(--accent)}
+  .doc-tk-tax{display:flex;gap:10px;margin:18px 0 18px}
+  .doc-tk-tax>div{flex:1;padding:16px 18px;border-radius:14px;background:var(--panel2)}
+  .doc-tk-tax>div:first-child{background:var(--accent);color:#0a0b08}
+  .doc-tk-tax span{display:block;font-size:13px;font-weight:600;opacity:.7}
+  .doc-tk-tax b{display:block;font-size:38px;font-weight:650;letter-spacing:-.03em;line-height:1.1}
   .doc-tk-sub{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:30px 0 0}
   .doc-tk-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 28px;margin:26px 0 22px;padding-top:22px;border-top:1px solid var(--line)}
   .doc-tk-facts b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
@@ -1347,19 +1352,14 @@
 
     <section class="how-card doc-tk" id="d-token">
       <div class="doc-tk-h"><div class="how-k" style="margin:0">Tokenomics</div><span class="doc-tk-st" id="tk-status">Not launched yet</span></div>
-      <h2>The Pons Pays token: 3% tax, nothing held back</h2>
-      <p>It will launch on Pons like any other token, with the same rules we show for every token on this site. Every trade pays the normal 1% Pons fee plus a 3% creator tax.</p>
-      <div class="split" aria-label="Where each trade's 4% goes">
-        <div class="seg-p" style="flex:1.1"><b>0.30%</b><span>to Pons</span></div>
-        <div class="seg-c" style="flex:1.6"><b>0.70%</b><span>Pons fee, creator's cut</span></div>
-        <div class="seg-t" style="flex:3"><b>+ 3% tax</b><span>100% to Pons Pays</span></div>
+      <h2>The Pons Pays token</h2>
+      <div class="doc-tk-tax">
+        <div><span>Tax</span><b>3%</b></div>
+        <div><span>Buy</span><b>3%</b></div>
+        <div><span>Sell</span><b>3%</b></div>
       </div>
-      <div class="calc">
-        <div class="calc-row"><span>Each buy or sell pays</span><b>4.00%</b></div>
-        <div class="calc-row"><span>To Pons Pays (0.70% + 3%)</span><b>3.70%</b></div>
-        <div class="calc-row"><span>To Pons</span><b>0.30%</b></div>
-        <div class="calc-row tot"><span>On $100K of trading, Pons Pays makes</span><b>$3,700</b></div>
-      </div>
+      <p>Every buy and sell pays a <b>3% tax</b> that goes to Pons Pays. It launches on Pons like any other token, with the same rules we show for every token on this site.</p>
+      <p class="how-fine">On top of the tax, Pons charges its standard 1% fee on every token it hosts (0.70% of it also goes to the creator, 0.30% to Pons). That's not ours to change.</p>
 
       <h3 class="doc-tk-sub">Supply: 1,000,000,000</h3>
       <div class="split" aria-label="Where the supply goes">
