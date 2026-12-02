@@ -640,6 +640,19 @@
   #d-paid,#d-numbers,#d-faq,#d-links{scroll-margin-top:80px}
   .doc-faq{margin-top:40px}
   .doc-links{margin-top:36px}
+  .doc-tk{scroll-margin-top:80px;border-color:rgba(200,245,66,.35)}
+  .doc-tk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .doc-tk-st{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+  .doc-tk-st.live{background:var(--accent);color:#0a0b08;border-color:var(--accent)}
+  .doc-tk-sub{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:30px 0 0}
+  .doc-tk-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 28px;margin:26px 0 22px;padding-top:22px;border-top:1px solid var(--line)}
+  .doc-tk-facts b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+  .doc-tk-facts span{font-size:14px;color:var(--muted);line-height:1.55}
+  .doc-tk-ca{display:flex;gap:14px;align-items:baseline;padding:14px 16px;border-radius:14px;background:var(--panel2);font-size:14px}
+  .doc-tk-ca>span{color:var(--muted);flex:none}
+  .doc-tk-ca b{font-weight:600;word-break:break-all}
+  .doc-tk-ca a{color:var(--accent-text)}
+  @media (max-width:640px){.doc-tk .split span{white-space:normal}.doc-tk-ca{flex-direction:column;gap:4px}}
   .doc-lrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
   .doc-lrow a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel)}
   .doc-lrow a:hover{border-color:var(--accent-text)}
@@ -1242,6 +1255,7 @@
     <nav class="doc-toc" aria-label="On this page">
       <a href="#d-tools" data-doc>Tools</a>
       <a href="#d-paid" data-doc>How creators get paid</a>
+      <a href="#d-token" data-doc>Tokenomics</a>
       <a href="#d-numbers" data-doc>Where the numbers come from</a>
       <a href="#d-faq" data-doc>FAQ</a>
       <a href="#d-links" data-doc>Links</a>
@@ -1329,6 +1343,43 @@
         <div class="calc-row tot"><span>The creator made</span><b>≈ $529,000</b></div>
       </div>
       <p class="how-fine">Its price fell about 50% over the same period. The creator still made half a million, because people kept trading.</p>
+    </section>
+
+    <section class="how-card doc-tk" id="d-token">
+      <div class="doc-tk-h"><div class="how-k" style="margin:0">Tokenomics</div><span class="doc-tk-st" id="tk-status">Not launched yet</span></div>
+      <h2>The Pons Pays token: 3% tax, nothing held back</h2>
+      <p>It will launch on Pons like any other token, with the same rules we show for every token on this site. Every trade pays the normal 1% Pons fee plus a 3% creator tax.</p>
+      <div class="split" aria-label="Where each trade's 4% goes">
+        <div class="seg-p" style="flex:1.1"><b>0.30%</b><span>to Pons</span></div>
+        <div class="seg-c" style="flex:1.6"><b>0.70%</b><span>Pons fee, creator's cut</span></div>
+        <div class="seg-t" style="flex:3"><b>+ 3% tax</b><span>100% to Pons Pays</span></div>
+      </div>
+      <div class="calc">
+        <div class="calc-row"><span>Each buy or sell pays</span><b>4.00%</b></div>
+        <div class="calc-row"><span>To Pons Pays (0.70% + 3%)</span><b>3.70%</b></div>
+        <div class="calc-row"><span>To Pons</span><b>0.30%</b></div>
+        <div class="calc-row tot"><span>On $100K of trading, Pons Pays makes</span><b>$3,700</b></div>
+      </div>
+
+      <h3 class="doc-tk-sub">Supply: 1,000,000,000</h3>
+      <div class="split" aria-label="Where the supply goes">
+        <div class="seg-c" style="flex:71.4"><b>71.4%</b><span>sold on the bonding curve</span></div>
+        <div class="seg-t" style="flex:20.4"><b>20.4%</b><span>pool at graduation</span></div>
+        <div class="seg-p" style="flex:8.2"><b>8.2%</b><span>locked</span></div>
+      </div>
+      <p class="how-fine">All of it goes to the bonding curve at launch. There's no team or creator allocation and no presale. At graduation, 20.4% seeds the Uniswap pool and 8.2% is locked forever.</p>
+
+      <div class="doc-tk-facts">
+        <div><b>Tax is fixed</b><span>Set at launch. Pons doesn't let anyone raise it or add a new one later.</span></div>
+        <div><b>Liquidity locked</b><span>The pool is locked for good at graduation. Neither we nor Pons can pull it.</span></div>
+        <div><b>Earnings are public</b><span>What the token makes us shows on its Pons Pays page, like every other token.</span></div>
+        <div><b>Chain</b><span>Robinhood Chain, launched on ponsfamily.com.</span></div>
+      </div>
+      <div class="doc-tk-ca" id="tk-ca">
+        <span>Contract</span>
+        <b id="tk-addr">Not launched yet. The only real address will be posted here and on <a href="https://x.com/payponseth" target="_blank" rel="noopener">@payponseth</a>. Anything else is fake.</b>
+      </div>
+      <p class="how-fine">Numbers from Pons's docs (docs.ponsfamily.com). Not financial advice.</p>
     </section>
 
     <section class="how-list" id="d-numbers">
@@ -3554,6 +3605,10 @@
   function applyConfig(cfg) {
     cfg = cfg || {};
     var x = xUrl(cfg.x), tg = tgUrl(cfg.telegram), foot = [];
+    if (/^0x[0-9a-fA-F]{40}$/.test(cfg.token || "")) {
+      $("tk-addr").innerHTML = '<a href="/t/' + esc(cfg.token) + '" data-t="' + esc(cfg.token) + '">' + esc(cfg.token) + "</a>";
+      $("tk-status").textContent = "Live"; $("tk-status").className = "doc-tk-st live";
+    }
     if (x) {
       var nf = $("nav-follow");
       nf.href = x.href; nf.hidden = false; nf.title = "Follow " + x.handle + " on X";
