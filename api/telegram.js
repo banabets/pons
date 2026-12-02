@@ -13,6 +13,7 @@
  *   /top              top earners
  *   /token <nombre|0x> lo que ganó el creador de un token
  *   /creator <0x>     historial de un creador
+ *   /ponspays (/ca, /tokenomics)  nuestro token: contrato, tax, tokenomics
  *   texto libre       en privado: responde la IA de la web (mismos datos)
  *   0x… en un grupo   si alguien pega la dirección de un token o creador, responde con la ficha (sin IA)
  */
@@ -25,6 +26,10 @@ const SITE = (process.env.SITE_URL || 'https://www.ponspays.xyz').trim().replace
 // secreto del webhook derivado del token: Telegram lo manda en cada llamada y así nadie más puede llamar al bot
 const SECRET = TOKEN ? crypto.createHash('sha256').update('pons-tg:' + TOKEN).digest('hex').slice(0, 48) : '';
 const ADDR = /0x[a-fA-F0-9]{40}/;
+// nuestro token: la dirección vive en config.json (la misma que usa la web)
+let OUR = '';
+try { OUR = String(require('../config.json').token || '').toLowerCase(); } catch (_) { /* sin config */ }
+if (!/^0x[0-9a-f]{40}$/.test(OUR)) OUR = '';
 
 /* ---------------- Telegram ---------------- */
 
@@ -92,6 +97,34 @@ function tokenCard(t) {
   return lines.join('\n');
 }
 
+/** /ponspays: nuestro token, con números en vivo */
+async function ourTokenCard() {
+  if (!OUR) return 'The Pons Pays token isn\'t live yet. Follow <a href="https://x.com/payponseth">@payponseth</a> for the launch.';
+  let t = null;
+  try { t = await chat._runTool('get_token', { address: OUR }); } catch (_) { /* sin datos en vivo */ }
+  const lines = [
+    '<b>$' + esc((t && t.symbol) || 'PONSPAYS') + '</b> · the Pons Pays token',
+    '',
+    '<code>' + OUR + '</code>',
+    '<i>Tap the address to copy. This is the only real one.</i>',
+    '',
+    '🧾 <b>Tax: 3% buy · 3% sell</b>, goes to Pons Pays',
+    '   (plus Pons\'s standard 1% fee, same on every Pons token)',
+    '🪙 Supply 1,000,000,000 · no team allocation · no presale',
+    '🔒 Liquidity locked by Pons · tax fixed forever',
+    '👤 Creator wallet made one opening buy: 2.43%',
+  ];
+  if (t && t.symbol) {
+    lines.push('', '📊 Mcap <b>' + usd(t.marketCapUsd) + '</b> · ' + num(t.trades) + ' trades · we\'ve made ' + usd(t.earnedUsd));
+  }
+  lines.push('',
+    '<a href="https://ponsfamily.com/launchpad/' + OUR + '">Buy on Pons</a> · ' +
+    '<a href="' + esc(link('/t/' + OUR)) + '">Chart</a> · ' +
+    '<a href="' + esc(link('/docs#d-token')) + '">Tokenomics</a>',
+    '', '<i>Not financial advice.</i>');
+  return lines.join('\n');
+}
+
 function creatorCard(c) {
   const name = c.username ? '@' + esc(c.username) : '<code>' + short(c.wallet) + '</code>';
   const lines = [
@@ -121,6 +154,7 @@ const HELP = [
   '/top · the creators who made the most',
   '/token <i>UBIK</i> · what a token\'s creator made',
   '/creator <i>0x…</i> · a creator\'s full track record',
+  '/ponspays · our token: contract, 3% tax, tokenomics',
   '',
   '💬 Or just ask: <i>"Who created ORBIO and what else did they launch?"</i>',
   '📋 Paste any token address and I\'ll pull up the numbers.',
@@ -139,6 +173,7 @@ const DESCRIPTION = [
   '',
   '• /top: the creators who made the most',
   '• /token: what a token\'s creator made',
+  '• /ponspays: our token, $PONSPAYS',
   '• Paste a contract address for instant numbers',
   '• Ask anything about Pons tokens and creators',
   '',
@@ -211,6 +246,7 @@ async function handle(update) {
   const typing = () => tg('sendChatAction', { chat_id: msg.chat.id, action: 'typing' }).catch(() => {});
 
   if (cmd === 'start' || cmd === 'help') return reply(msg, HELP);
+  if (cmd === 'ponspays' || cmd === 'ca' || cmd === 'tokenomics') { typing(); return reply(msg, await ourTokenCard()); }
   if (cmd === 'top') { typing(); return reply(msg, topCard(await chat._runTool('top_earners', { limit: 10 }))); }
   if (cmd === 'token') {
     if (!arg) return reply(msg, 'Send a name or address, e.g. <code>/token UBIK</code>');
@@ -269,6 +305,7 @@ module.exports = async function handler(req, res) {
         { command: 'top', description: 'Top earners on Pons' },
         { command: 'token', description: 'What a token\'s creator made' },
         { command: 'creator', description: 'A creator\'s track record' },
+        { command: 'ponspays', description: 'Our token: contract, 3% tax, tokenomics' },
         { command: 'help', description: 'How to use the bot' },
       ],
     });
@@ -298,3 +335,4 @@ module.exports._mdToHtml = mdToHtml;
 module.exports._lookupToken = lookupToken;
 module.exports._lookupAddress = lookupAddress;
 module.exports._topCard = topCard;
+module.exports._ourTokenCard = ourTokenCard;
