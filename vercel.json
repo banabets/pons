@@ -6,6 +6,9 @@
     "api/og.js": {
       "maxDuration": 30,
       "includeFiles": "{og.png,node_modules/@fontsource/inter/files/inter-latin-500-normal.woff,node_modules/@fontsource/inter/files/inter-latin-600-normal.woff,node_modules/@fontsource/inter/files/inter-latin-700-normal.woff}"
+    },
+    "api/telegram.js": {
+      "maxDuration": 60
     }
   },
   "rewrites": [
