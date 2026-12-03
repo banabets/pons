@@ -650,6 +650,13 @@
   .doc-tk-tax span{display:block;font-size:13px;font-weight:600;opacity:.7}
   .doc-tk-tax b{display:block;font-size:38px;font-weight:650;letter-spacing:-.03em;line-height:1.1}
   .doc-tk-sub{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:30px 0 0}
+  .doc-tk-use{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
+  .doc-tk-use>div{padding:16px 18px;border-radius:14px;border:1px solid var(--line2)}
+  .doc-tk-use span{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-text)}
+  .doc-tk-use b{display:block;font-size:20px;font-weight:650;margin:4px 0 4px}
+  .doc-tk-use p{font-size:14px;color:var(--muted);line-height:1.55;margin:0}
+  .doc-tk-use a{color:var(--accent-text);font-weight:600}
+  @media (max-width:640px){.doc-tk-use{grid-template-columns:1fr}}
   .doc-tk-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 28px;margin:26px 0 22px;padding-top:22px;border-top:1px solid var(--line)}
   .doc-tk-facts b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
   .doc-tk-facts span{font-size:14px;color:var(--muted);line-height:1.55}
@@ -921,6 +928,12 @@
   .xp-err{color:var(--red);font-size:12.5px;margin-top:6px}
   .xp-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
   .xp-muted{color:var(--muted);margin:6px 0 14px}
+  .xp-hl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--panel2);margin:0 0 14px;font-size:14px}
+  .xp-hl b{font-weight:650}
+  .xp-hl span{color:var(--muted)}
+  .xp-hl a,.xp-hold a{color:var(--accent-text);font-weight:600}
+  .xp-hl.on{background:var(--accent);color:#0a0b08}
+  .xp-hl.on span{color:rgba(10,11,8,.7)}
   .xp-lvl{display:flex;align-items:center;gap:16px}
   .xp-bigring{--p:0%;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 0 var(--p),var(--line2) 0);display:grid;place-items:center;flex:none}
   .xp-bigring i{width:66px;height:66px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:800}
@@ -1320,7 +1333,7 @@
         <div class="doc-tool">
           <div class="doc-th"><h3>XP</h3><span class="doc-url">/xp</span></div>
           <p>Points for using the site, tied to your wallet. Levels go from Rookie to Neural, with badges and a weekly leaderboard that resets Monday (UTC).</p>
-          <ul><li><b>+10</b> per question the AI answers (up to 20 a day) · <b>+25</b> first visit of the day, double from a 7-day streak · <b>+100</b> once for verifying your wallet</li><li>Verifying is a free signature. No transaction, no funds touched. XP is not a token</li></ul>
+          <ul><li><b>+10</b> per question the AI answers (up to 20 a day) · <b>+25</b> first visit of the day, double from a 7-day streak · <b>+100</b> once for verifying your wallet</li><li><b>2x XP</b> on everything while your wallet holds 1M+ $PONSPAYS</li><li>Verifying is a free signature. No transaction, no funds touched. XP is not a token</li></ul>
           <a class="how-link xp-only" href="/xp" data-page="xp">See the leaderboard →</a>
         </div>
       </div>
@@ -1367,6 +1380,11 @@
         <div class="seg-p" style="flex:12"><b>2.43%</b><span>opening buy</span></div>
       </div>
       <p class="how-fine">No bonding curve: all 1B went straight into a Uniswap pool at launch, paired with ETH. No team allocation and no presale. The creator wallet made one opening buy, 24.3M tokens for 0.0421 ETH, at the same price as anyone in that first block. You can check it on <a href="https://robin.etherscan.io/address/0xba18c9ae33693d2e9f0e361984c550163f29fe02" target="_blank" rel="noopener" style="color:var(--accent-text)">the explorer</a> or on our <a href="/c/0xba18c9ae33693d2e9f0e361984c550163f29fe02" data-w="0xba18c9ae33693d2e9f0e361984c550163f29fe02" style="color:var(--accent-text)">creator page</a>.</p>
+
+      <div class="doc-tk-use">
+        <div><span>What the 3.70% pays for</span><b>Servers and data</b><p>Hosting, the XP database and pulling Pons's data for every page, the bot and the extension.</p></div>
+        <div><span>What holders get</span><b>2x XP</b><p>Hold 1M+ $PONSPAYS and every question and daily visit counts double. <a href="/xp" data-page="xp">See XP →</a></p></div>
+      </div>
 
       <div class="doc-tk-facts">
         <div><b>Tax is fixed</b><span>Set at launch. Pons doesn't let anyone raise it or add a new one later.</span></div>
@@ -1538,7 +1556,7 @@
     <header class="how-head">
       <div class="label">XP</div>
       <h1>Earn XP for using Pons Pays</h1>
-      <p>Ask the AI and come back every day. XP is tied to your wallet, levels unlock badges, and there's a weekly leaderboard. XP is points on this site, not a token.</p>
+      <p>Ask the AI and come back every day. XP is tied to your wallet, levels unlock badges, and there's a weekly leaderboard. Hold 1M+ $PONSPAYS and all your XP counts double. XP is points on this site, not a token.</p>
     </header>
     <div class="xp-grid">
       <section class="how-card xp-card" id="xp-card"></section>
@@ -1547,6 +1565,7 @@
         <div class="xp-e"><b>+10 XP</b><span>each question the AI answers, up to 20 a day</span></div>
         <div class="xp-e"><b>+25 XP</b><span>first visit of the day; double from a 7-day streak</span></div>
         <div class="xp-e"><b>+100 XP</b><span>once, when you verify your wallet</span></div>
+        <div class="xp-e xp-hold"><b>2x XP</b><span>on everything above while your wallet holds 1M+ <a href="/t/0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297" data-t="0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297">$PONSPAYS</a>. Checked on-chain every few minutes.</span></div>
       </section>
     </div>
     <section class="how-card" style="padding:0;overflow:hidden">
@@ -3361,6 +3380,10 @@
         '<div class="xp-bar"><i style="width:' + Math.round(prog * 100) + '%"></i></div>' +
         '<div class="xp-kpis"><div><span>Questions</span><b>' + nfInt.format(p.questions) + "</b></div><div><span>Day streak</span><b>" + (p.streak ? "🔥 " + p.streak : "0") +
         "</b></div><div><span>Rank this week</span><b>" + (p.week.rank ? "#" + p.week.rank : "—") + "</b></div></div>" +
+        (p.holder && p.holder.token ? '<div class="xp-hl' + (p.holder.on ? " on" : "") + '">' + (p.holder.on
+          ? "<b>2x XP active</b><span>You hold " + nfInt.format(Math.floor(p.holder.balance)) + " $PONSPAYS</span>"
+          : "<b>Get 2x XP</b><span>Hold " + nfInt.format(p.holder.min) + "+ $PONSPAYS" + (p.holder.balance ? " · you have " + nfInt.format(Math.floor(p.holder.balance)) : "") +
+            ' · <a href="https://ponsfamily.com/launchpad/' + esc(p.holder.token) + '" target="_blank" rel="noopener">Buy on Pons</a></span>') + "</div>" : "") +
         '<div class="xp-badges">' + p.badges.map(function (b) { return '<span class="xp-badge' + (b.on ? "" : " off") + '">' + esc(b.label) + "</span>"; }).join("") + "</div>";
     }
     fetch("/api/xp?board=1&n=20").then(function (r) { return r.json(); }).then(function (j) {

@@ -113,6 +113,9 @@ async function ourTokenCard() {
     '🪙 Supply 1,000,000,000 · no team allocation · no presale',
     '🔒 Liquidity locked by Pons · tax fixed forever',
     '👤 Creator wallet made one opening buy: 2.43%',
+    '',
+    '⚙️ The 3.70% pays for servers and data: hosting, the XP database and the Pons data behind the site, this bot and the extension.',
+    '⚡ <b>Holders get 2x XP</b> on ponspays.xyz: hold 1M+ $PONSPAYS and every question and daily visit counts double.',
   ];
   if (t && t.symbol) {
     lines.push('', '📊 Mcap <b>' + usd(t.marketCapUsd) + '</b> · ' + num(t.trades) + ' trades · we\'ve made ' + usd(t.earnedUsd));
