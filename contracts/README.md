@@ -1,5 +1,7 @@
 # Bonded
 
+**Live on Robinhood Chain:** [`0xc6f32159b4827210dc337377a5855b248169816a`](https://robin.etherscan.io/address/0xc6f32159b4827210dc337377a5855b248169816a), deployed 2026-12-03 in tx [`0x46d8…3731`](https://robin.etherscan.io/tx/0x46d8c1d7a7f001f86b453cd736c6483f0c330ea6a4cd7a8e44fc7e0e620f3731). The bytecode matches this folder's build at commit 47cb521.
+
 A Pons creator locks $PONSPAYS on their own launch. If their bag of that token drops past the
 limit before the bond comes back, anyone can slash it: 90% is burned, 10% goes to whoever
 slashed it. Keep the bag until the lock ends and the full bond goes back to the creator.

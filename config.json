@@ -1,5 +1,6 @@
 {
   "x": "payponseth",
   "telegram": "ponspays_bot",
-  "token": "0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297"
+  "token": "0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297",
+  "bonded": "0xc6f32159b4827210dc337377a5855b248169816a"
 }
