@@ -56,6 +56,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/bonded",
+      "destination": "/index.html"
+    },
+    {
       "source": "/changes",
       "destination": "/index.html"
     },
