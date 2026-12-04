@@ -26,6 +26,8 @@ const RULES = {
   streakBonusAt: 7, // desde 7 días seguidos, el check-in vale doble
   verify: 100, // una vez, al verificar la wallet
   minQuestionChars: 8,
+  holderMin: 1000000, // $PONSPAYS que hay que tener para el bonus
+  holderMult: 2, // todo el XP vale el doble para holders
 };
 const LEVELS = [
   [0, 'Rookie'], [150, 'Scout'], [500, 'Watcher'], [1000, 'Analyst'], [1500, 'Tracker'],
@@ -179,7 +181,7 @@ async function verifySignature(nonce, signature) {
   const first = await cmd(['SET', 'xp:verified:' + a, '1', 'NX']);
   await pipe([['SET', 'xp:sess:' + token, a, 'EX', 60 * 60 * 24 * 30]]);
   let gained = 0;
-  if (first === 'OK') gained = await addXp(a, RULES.verify, 'verify');
+  if (first === 'OK') gained = await addXp(a, RULES.verify * (await multOf(a)), 'verify');
   return { token, address: a, gained };
 }
 
@@ -188,6 +190,40 @@ async function sessionAddress(token) {
   const a = await cmd(['GET', 'xp:sess:' + token]);
   return a && ADDR.test(a) ? a : null;
 }
+
+/* ---------------- holders de $PONSPAYS ---------------- */
+// La dirección del token vive en config.json (la misma que usa la web). Saldo leído en Robinhood Chain.
+let OUR = '';
+try { OUR = String(require('../config.json').token || '').toLowerCase(); } catch (_) { /* sin config */ }
+if (!/^0x[0-9a-f]{40}$/.test(OUR)) OUR = '';
+const RPC = (process.env.ROBINHOOD_RPC_URL || 'https://rpc.mainnet.chain.robinhood.com').trim();
+
+/** Saldo de $PONSPAYS (en tokens), con cache de 10 min. null si no se pudo leer. */
+async function holderBalance(a) {
+  if (!OUR) return null;
+  const key = 'xp:bal:' + a;
+  try { const c = await cmd(['GET', key]); if (c != null) return Number(c); } catch (_) { /* sin cache */ }
+  try {
+    const r = await fetch(RPC, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: OUR, data: '0x70a08231' + a.slice(2).padStart(64, '0') }, 'latest'] }),
+      signal: AbortSignal.timeout(5000),
+    });
+    const j = await r.json();
+    if (!j || typeof j.result !== 'string') return null;
+    const bal = Number(BigInt(j.result === '0x' ? '0x0' : j.result) / 10n ** 14n) / 1e4; // 18 decimales
+    await cmd(['SET', key, String(bal), 'EX', 600]).catch(() => {});
+    return bal;
+  } catch (_) { return null; }
+}
+
+async function holderInfo(a) {
+  const balance = await holderBalance(a);
+  const on = balance != null && balance >= RULES.holderMin;
+  return { token: OUR || null, balance, min: RULES.holderMin, mult: RULES.holderMult, on };
+}
+const multOf = async (a) => ((await holderInfo(a)).on ? RULES.holderMult : 1);
 
 /* ---------------- XP ---------------- */
 async function addXp(a, n, why) {
@@ -216,8 +252,9 @@ async function awardQuestion(a, question) {
   if (!fresh) return { gained: 0, left: Math.max(0, RULES.questionsPerDay - used), reason: 'repeat' };
   const n = await cmd(['INCRBY', capKey, 1]);
   await cmd(['EXPIRE', capKey, secsToMidnight()]);
-  await addXp(a, RULES.question, 'question');
-  return { gained: RULES.question, left: Math.max(0, RULES.questionsPerDay - n) };
+  const g = RULES.question * (await multOf(a));
+  await addXp(a, g, 'question');
+  return { gained: g, left: Math.max(0, RULES.questionsPerDay - n) };
 }
 
 /** +25 la primera visita del día; desde 7 días seguidos, el doble. */
@@ -229,7 +266,7 @@ async function checkin(a) {
   const streak = u.last === yesterday ? (Number(u.streak) || 0) + 1 : 1;
   const best = Math.max(streak, Number(u.best) || 0);
   await cmd(['HSET', 'xp:u:' + a, 'last', today, 'streak', streak, 'best', best]);
-  const n = RULES.checkin * (streak >= RULES.streakBonusAt ? 2 : 1);
+  const n = RULES.checkin * (streak >= RULES.streakBonusAt ? 2 : 1) * (await multOf(a));
   await addXp(a, n, 'checkin');
   return { gained: n, streak };
 }
@@ -243,6 +280,7 @@ function toObj(arr) {
 
 async function profile(a) {
   const wk = isoWeek();
+  const holder = await holderInfo(a);
   const [u, rank, weekXp, used] = await pipe([
     ['HGETALL', 'xp:u:' + a],
     ['ZREVRANK', 'xp:week:' + wk, a],
@@ -260,7 +298,9 @@ async function profile(a) {
     address: a, xp, ...lvl, questions, streak, bestStreak: best,
     week: { xp: Number(weekXp) || 0, rank: weekRank, id: wk },
     questionsLeftToday: Math.max(0, RULES.questionsPerDay - (Number(used) || 0)),
+    holder,
     badges: [
+      { id: 'holder', label: '$PONSPAYS holder · 2x XP', on: holder.on },
       { id: 'first', label: 'First question', on: questions >= 1 },
       { id: 'streak7', label: '7-day streak', on: best >= 7 },
       { id: 'q100', label: '100 questions', on: questions >= 100 },
@@ -277,4 +317,4 @@ async function board(limit) {
   return { week: wk, rows };
 }
 
-module.exports = { RULES, LEVELS, levelOf, enabled, makeNonce, verifySignature, sessionAddress, awardQuestion, checkin, profile, board, recoverAddress, addressFromPublicKey, libs, ADDR };
+module.exports = { holderInfo, RULES, LEVELS, levelOf, enabled, makeNonce, verifySignature, sessionAddress, awardQuestion, checkin, profile, board, recoverAddress, addressFromPublicKey, libs, ADDR };

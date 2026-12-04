@@ -100,7 +100,7 @@ function h(type, props, ...children) {
 }
 
 function logoMark(size) {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="' + size + '" height="' + size + '"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="' + size + '" height="' + size + '"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M12 45c11 0 15-1 20-9s9-17 19-18" fill="none" stroke="#0a0b08" stroke-width="6" stroke-linecap="round"/><circle cx="51" cy="18" r="6" fill="#0a0b08"/></svg>';
   return h('img', { src: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'), width: size, height: size });
 }
 

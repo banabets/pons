@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23c8f542%22%2F%3E%20%3Cpath%20d%3D%22M18%2013h16.5a13%2013%200%200%201%200%2026H25v12h-7z%22%20fill%3D%22%230a0b08%22%2F%3E%20%3C%2Fsvg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23c8f542%22%2F%3E%20%3Cpath%20d%3D%22M12%2045c11%200%2015-1%2020-9s9-17%2019-18%22%20fill%3D%22none%22%20stroke%3D%22%230a0b08%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2218%22%20r%3D%226%22%20fill%3D%22%230a0b08%22%2F%3E%20%3C%2Fsvg%3E" />
 
 <style>
   :root{
@@ -75,8 +75,177 @@
   :root[data-theme="light"] .theme-btn .i-moon{display:block}
   /* la tarjeta de ejemplo de la extensión es oscura en los dos temas */
   .ext-card{--ink:#e9ecdf;--muted:#8e9583;--line:#1c2016;--line2:#2c3222;--accent-text:#c8f542;color:var(--ink)}
+  /* ---------- what changed ---------- */
+  /* ---------- Bonded ---------- */
+  body:not(.on-bond) #bondpage{display:none}
+  .bd-up{color:var(--accent-text)} .bd-dn{color:var(--red)}
+  .bd-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:4px 10px;border-radius:999px;white-space:nowrap;text-transform:uppercase}
+  .bd-badge svg{width:13px;height:13px;flex:none}
+  .bd-badge.gold{background:color-mix(in srgb,#d6a128 16%,transparent);color:#b98a12}
+  .bd-badge.silver{background:color-mix(in srgb,#8b97a3 16%,transparent);color:#7d8994}
+  .bd-badge.bronze{background:color-mix(in srgb,#c7743a 16%,transparent);color:#b4652d}
+  .bd-badge.broken{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+  .bd-badge.kept{background:color-mix(in srgb,var(--accent-text) 13%,transparent);color:var(--accent-text)}
+  :root:not([data-theme="light"]) .bd-badge.gold{color:#f2c14e} :root:not([data-theme="light"]) .bd-badge.silver{color:#c4ccd2} :root:not([data-theme="light"]) .bd-badge.bronze{color:#e3a06d}
+  .bd-new{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:800;letter-spacing:.04em;background:var(--accent);color:#0a0b08;padding:2px 5px;border-radius:5px;vertical-align:2px}
+  body.on-bond .links a[data-page=bonded]{color:var(--ink)}
+
+  .bd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 28px}
+  .bd-stats div{border:1px solid var(--line2);border-radius:14px;padding:16px 18px;background:var(--panel)}
+  .bd-stats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .bd-stats div>span{font-size:12.5px;color:var(--muted)}
+  .bd-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+  .bd-grid h2{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+  .bd-grid .bd-h2sub{font-size:14px;color:var(--muted);margin-bottom:10px}
+  .bd-row{display:grid;grid-template-columns:auto minmax(0,1fr) 150px auto;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+  .bd-row:hover{background:var(--panel)}
+  .bd-row .av{width:40px;height:40px}
+  .bd-row .w b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+  .bd-row .w span{display:block;font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bd-row .act{display:flex;gap:6px;justify-content:flex-end;min-width:80px}
+  .bd-mini{font-size:12px;color:var(--muted);text-align:right}
+  .bd-mini .tr{height:6px;border-radius:3px;background:var(--panel2);position:relative;margin-top:6px;overflow:visible}
+  .bd-mini .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent-text)}
+  .bd-mini .tr i.dn{background:var(--red)}
+  .bd-mini .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}
+  .bd-btn{font:inherit;font-size:12.5px;font-weight:700;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;background:var(--panel2);color:var(--ink);white-space:nowrap}
+  .bd-btn.burn{background:var(--red);color:#fff}
+  .bd-btn.go{background:var(--accent);color:#0a0b08}
+  .bd-btn:disabled{opacity:.5;cursor:default}
+  .bd-empty{padding:22px 4px;color:var(--muted);font-size:14px}
+  .bd-sec{margin-bottom:34px}
+
+  .bd-lock h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+  .bd-lock p{font-size:14px;color:var(--muted);line-height:1.5}
+  .bd-lock .bd-step{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin:18px 0 8px}
+  .bd-pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+  .bd-pick .av{width:32px;height:32px}
+  .bd-pick b{display:block;font-size:14px}
+  .bd-pick span{font-size:12px;color:var(--muted)}
+  .bd-pick.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .bd-pick:disabled{opacity:.45;cursor:default}
+  .bd-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bd-tier{font:inherit;color:inherit;text-align:left;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px 10px;cursor:pointer}
+  .bd-tier.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .bd-tier b{display:block;font-size:19px;font-weight:600;margin:8px 0 2px;letter-spacing:-.02em}
+  .bd-tier small{display:block;font-size:12px;color:var(--muted);line-height:1.45}
+  .bd-rules{font-size:13px;color:var(--muted);line-height:1.5;margin:14px 0 0;padding:0;list-style:none}
+  .bd-rules li{padding:7px 0;border-top:1px solid var(--line)}
+  .bd-rules b{color:var(--ink)}
+  .bd-go{display:block;width:100%;margin-top:16px;font:inherit;font-size:15px;font-weight:700;border:0;border-radius:999px;padding:14px;background:var(--accent);color:#0a0b08;cursor:pointer}
+  .bd-go:disabled{opacity:.5;cursor:default}
+  .bd-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+  .bd-msg{font-size:13px;margin-top:10px;line-height:1.45}
+  .bd-msg.err{color:var(--red)} .bd-msg.ok{color:var(--accent-text)}
+  .bd-howl{list-style:none;padding:0;margin:0}
+  .bd-howl li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.45}
+  .bd-howl li:first-child{border-top:0}
+  .bd-howl li b{display:block;color:var(--ink);font-size:14px}
+  .bd-howl .n{width:24px;height:24px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink);flex:none}
+  .bd-soon{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;background:var(--accent);color:#0a0b08;padding:4px 9px;border-radius:999px;margin-bottom:10px}
+
+  /* panel en la ficha del token */
+  .bd-tok{border:1px solid var(--line2);border-radius:16px;padding:18px 18px 16px;margin:18px 0 26px;background:var(--panel)}
+  .bd-tok.broken{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+  .bd-tok .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bd-tok .hd .t{font-size:15px;font-weight:600}
+  .bd-tok .hd .more{margin-left:auto;font-size:13px;color:var(--accent-text)}
+  .bd-tok .line{font-size:14.5px;line-height:1.5;margin-top:10px}
+  .bd-tok .meter{height:10px;border-radius:5px;background:var(--panel2);position:relative;margin:14px 0 6px}
+  .bd-tok .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent-text)}
+  .bd-tok .meter i.dn{background:var(--red)}
+  .bd-tok .meter em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--red)}
+  .bd-tok .scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)}
+  .bd-tok .scale .r{color:var(--red);font-weight:600}
+  .bd-tok .rows{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .bd-tok .rows div{font-size:12px;color:var(--muted)}
+  .bd-tok .rows b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-top:2px}
+  .bd-tok .act{display:flex;gap:8px;margin-top:14px}
+  .bd-cta{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);border-radius:14px;padding:14px 16px;margin:18px 0 26px;font-size:14px;color:var(--muted)}
+  .bd-cta a{margin-left:auto;font-weight:700;color:var(--accent-text);white-space:nowrap}
+
+  @media (max-width:900px){
+    .bd-grid{grid-template-columns:1fr}
+    .bd-stats{grid-template-columns:repeat(2,1fr)}
+    .bd-row{grid-template-columns:auto minmax(0,1fr) auto}
+    .bd-row .bd-mini{display:none}
+    .bd-tok .rows{grid-template-columns:repeat(2,1fr)}
+  }
+  body:not(.on-chg) #chgpage{display:none}
+  #chgpage{--up:var(--accent-text);--upbg:color-mix(in srgb,var(--accent-text) 13%,transparent);--redbg:color-mix(in srgb,var(--red) 11%,transparent)}
+  .wc-page{max-width:1180px;margin:0 auto;padding:34px 40px 70px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:64px}
+  .wc-page>*{min-width:0}
+  .wc-paste{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:999px;padding:6px 6px 6px 20px;margin-bottom:30px}
+  .wc-paste input{flex:1;min-width:0;border:0;background:none;color:var(--ink);outline:none;font-family:var(--mono);font-size:13.5px}
+  .wc-paste input::placeholder{color:var(--dim);font-family:var(--sans);font-size:15px}
+  .wc-paste button{background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px}
+  .wc-empty h1{font-size:44px;font-weight:500;letter-spacing:-.035em;line-height:1.08;margin:6px 0 12px;max-width:16ch}
+  .wc-empty p{font-size:16px;color:var(--muted);max-width:52ch;line-height:1.55}
+  .wc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .wc-chips a{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:5px 14px 5px 5px;font-size:14px;font-weight:600}
+  .wc-chips a:hover{border-color:var(--ink)}
+  .wc-chips .av{width:26px;height:26px;font-size:12px}
+  .wc-tk{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .wc-tk .av{width:44px;height:44px;font-size:17px}
+  .wc-tk b{font-size:15px;font-weight:600;display:block}
+  .wc-tk span{font-size:13px;color:var(--muted)}
+  .wc-tk .px{margin-left:auto;text-align:right}
+  .wc-label{font-size:15px;color:var(--muted);font-weight:500;display:flex;gap:8px;align-items:center}
+  .wc-live{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 4px var(--upbg)}
+  .wc-head{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:10px 0 10px;max-width:20ch}
+  .wc-head .u{color:var(--up)} .wc-head .d{color:var(--red)}
+  .wc-sub{font-size:15px;color:var(--muted)}
+  .wc-sub a{color:var(--accent-text);font-weight:600}
+  .wc-chart{margin:24px 0 0}
+  .wc-chart svg{width:100%;height:220px;display:block;overflow:visible}
+  .wc-ranges{display:flex;gap:4px;padding:14px 0 6px;border-bottom:1px solid var(--line)}
+  .wc-ranges button{font-size:13px;font-weight:600;color:var(--c,var(--up));padding:7px 12px;border-radius:999px}
+  .wc-ranges button.on{background:var(--c,var(--up));color:var(--bg)}
+  .wc-ranges .note{margin-left:auto;color:var(--dim);font-size:12px;padding:7px 0}
+  #chgpage h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:32px 0 6px}
+  .wc-h2sub{font-size:14px;color:var(--muted);margin-bottom:10px}
+  .wc-row{display:grid;grid-template-columns:1fr auto 92px;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .wc-row .k b{font-size:15px;font-weight:600;display:block}
+  .wc-row .k span{font-size:13px;color:var(--muted)}
+  .wc-row .v{font-size:15px;font-weight:500;text-align:right}
+  .wc-row .v small{display:block;font-size:12px;color:var(--dim);font-weight:400}
+  .wc-row.sub{border-top:0;padding-top:0;margin-top:-6px}
+  .wc-row.soon{opacity:.55}
+  .wc-pill{justify-self:end;font-size:13px;font-weight:600;padding:6px 0;width:84px;text-align:center;border-radius:8px}
+  .wc-pill.up{background:var(--up);color:var(--bg)} .wc-pill.dn{background:var(--red);color:#fff}
+  .wc-pill.fl{background:var(--panel2);color:var(--muted)} .wc-pill.ok{background:var(--upbg);color:var(--up)}
+  .wc-bar{height:6px;border-radius:3px;background:var(--red);overflow:hidden;margin-top:7px;width:180px}
+  .wc-bar i{display:block;height:100%;background:var(--up)}
+  .wc-side{position:sticky;top:84px;align-self:start}
+  .wc-box{border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;margin-bottom:18px}
+  .wc-box h3{font-size:16px;font-weight:600;margin-bottom:4px}
+  .wc-box .bs{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .wc-tr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .wc-tr:first-child{border-top:0}
+  .wc-dot{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .wc-dot.b{background:var(--upbg);color:var(--up)} .wc-dot.s{background:var(--redbg);color:var(--red)}
+  .wc-tr .w{flex:1;min-width:0}
+  .wc-tr .w b{font-size:14px;font-weight:500;font-family:var(--mono)}
+  .wc-tr .w span{display:block;font-size:12px;color:var(--muted)}
+  .wc-tr .amt{font-size:14px;font-weight:600}
+  .wc-tr .amt.b{color:var(--up)} .wc-tr .amt.s{color:var(--red)}
+  .wc-alert{background:var(--panel);border-radius:14px;padding:18px 20px}
+  .wc-alert b{font-size:15px;display:block;margin-bottom:4px}
+  .wc-alert p{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .wc-alert a{display:inline-block;background:var(--accent);color:#0a0b08;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+  .wc-msg{padding:40px 0;color:var(--muted);font-size:15px}
+  .wc-msg b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+  @media (max-width:900px){
+    .wc-page{grid-template-columns:1fr;padding:20px 18px 50px;gap:28px}
+    .wc-head{font-size:30px} .wc-empty h1{font-size:34px}
+    .wc-side{position:static}
+    .wc-row{grid-template-columns:1fr auto 78px;gap:10px} .wc-pill{width:74px}
+    .wc-bar{width:120px}
+  }
+
   /* el link de la sección actual se marca (body lleva on-explore, on-sim…) */
-  body.home:not(.on-explore):not(.on-sim):not(.on-meth):not(.on-ext) .links a[data-home],
+  body.home:not(.on-explore):not(.on-sim):not(.on-meth):not(.on-ext):not(.on-chg) .links a[data-home],
+  body.on-chg .links a[href="/changes"],
   body.on-explore .links a[data-page=explore],body.on-sim .links a[data-page=simulator],
   body.on-meth .links a[data-page=methodology],body.on-ext .links a[data-page=extension]{color:var(--ink)}
 
@@ -547,6 +716,55 @@
   .ext-steps b{color:var(--ink);font-weight:600}
   .ext-steps code{font-family:var(--mono);font-size:13px;background:var(--panel2);padding:2px 7px;border-radius:6px;color:var(--accent-text)}
   .how-link{font-size:14px;font-weight:600;color:var(--accent-text)}
+  .doc-toc{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 36px}
+  .doc-toc a{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+  .doc-toc a:hover{border-color:var(--accent-text);color:var(--accent-text)}
+  .doc-sec{margin-bottom:40px;scroll-margin-top:80px}
+  .doc-h{font-size:30px;font-weight:600;letter-spacing:-.025em;margin:0 0 18px}
+  .doc-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:48px}
+  .doc-tool{padding:22px 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+  .doc-th{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .doc-th h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .doc-url{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  .doc-tool p{font-size:15px;color:var(--muted);line-height:1.6}
+  .doc-tool ul{margin:10px 0 14px;padding-left:18px;font-size:14px;color:var(--muted);line-height:1.6}
+  .doc-tool li{margin:3px 0}
+  .doc-tool li b{color:var(--ink)}
+  .doc-tool code,.doc-faq code{font-family:var(--mono);font-size:12.5px;background:var(--panel2);padding:1px 6px;border-radius:6px;color:var(--accent-text)}
+  .doc-tool .how-link{margin-top:auto}
+  #d-paid,#d-numbers,#d-faq,#d-links{scroll-margin-top:80px}
+  .doc-faq{margin-top:40px}
+  .doc-links{margin-top:36px}
+  .doc-tk{scroll-margin-top:80px;border-color:rgba(200,245,66,.35)}
+  .doc-tk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .doc-tk-st{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+  .doc-tk-st.live{background:var(--accent);color:#0a0b08;border-color:var(--accent)}
+  .doc-tk-tax{display:flex;gap:10px;margin:18px 0 18px}
+  .doc-tk-tax>div{flex:1;padding:16px 18px;border-radius:14px;background:var(--panel2)}
+  .doc-tk-tax>div:first-child{background:var(--accent);color:#0a0b08}
+  .doc-tk-tax span{display:block;font-size:13px;font-weight:600;opacity:.7}
+  .doc-tk-tax b{display:block;font-size:38px;font-weight:650;letter-spacing:-.03em;line-height:1.1}
+  .doc-tk-sub{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:30px 0 0}
+  .doc-tk-use{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
+  .doc-tk-use>div{padding:16px 18px;border-radius:14px;border:1px solid var(--line2)}
+  .doc-tk-use span{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-text)}
+  .doc-tk-use b{display:block;font-size:20px;font-weight:650;margin:4px 0 4px}
+  .doc-tk-use p{font-size:14px;color:var(--muted);line-height:1.55;margin:0}
+  .doc-tk-use a{color:var(--accent-text);font-weight:600}
+  @media (max-width:640px){.doc-tk-use{grid-template-columns:1fr}}
+  .doc-tk-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 28px;margin:26px 0 22px;padding-top:22px;border-top:1px solid var(--line)}
+  .doc-tk-facts b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+  .doc-tk-facts span{font-size:14px;color:var(--muted);line-height:1.55}
+  .doc-tk-ca{display:flex;gap:14px;align-items:baseline;padding:14px 16px;border-radius:14px;background:var(--panel2);font-size:14px}
+  .doc-tk-ca>span{color:var(--muted);flex:none}
+  .doc-tk-ca b{font-weight:600;word-break:break-all}
+  .doc-tk-ca a{color:var(--accent-text)}
+  @media (max-width:640px){.doc-tk .split span{white-space:normal}.doc-tk-ca{flex-direction:column;gap:4px}}
+  .doc-lrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .doc-lrow a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel)}
+  .doc-lrow a:hover{border-color:var(--accent-text)}
+  .doc-lrow b{font-size:15px;font-weight:600}
+  .doc-lrow span{font-size:13px;color:var(--muted)}
   @media (max-width:640px){
     .how{padding:24px 20px 30px}
     .how-head h1{font-size:34px}
@@ -805,6 +1023,12 @@
   .xp-err{color:var(--red);font-size:12.5px;margin-top:6px}
   .xp-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
   .xp-muted{color:var(--muted);margin:6px 0 14px}
+  .xp-hl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--panel2);margin:0 0 14px;font-size:14px}
+  .xp-hl b{font-weight:650}
+  .xp-hl span{color:var(--muted)}
+  .xp-hl a,.xp-hold a{color:var(--accent-text);font-weight:600}
+  .xp-hl.on{background:var(--accent);color:#0a0b08}
+  .xp-hl.on span{color:rgba(10,11,8,.7)}
   .xp-lvl{display:flex;align-items:center;gap:16px}
   .xp-bigring{--p:0%;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 0 var(--p),var(--line2) 0);display:grid;place-items:center;flex:none}
   .xp-bigring i{width:66px;height:66px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:800}
@@ -827,10 +1051,12 @@
   .xp-bh span{color:var(--muted);font-size:13px}
   #xp-board tr.me td{background:rgba(200,245,66,.14)}
   @media (max-width:1280px) and (min-width:641px){ .nav{--nav-gap:18px} .links{gap:18px} }
+  @media (max-width:1440px) and (min-width:761px){ .links a[data-page=methodology],.links a[data-home]{display:none} }
+  @media (max-width:1300px) and (min-width:761px){ .links a[data-page=extension]{display:none} }
   @media (max-width:1180px){ .xp-pill{padding:3px} .xp-pill b,.xp-pill .xp-u{display:none} .xp-cta{padding:0;width:36px;height:36px;justify-content:center;border-radius:50%} .xp-cta span{display:none} }
   @media (max-width:760px){
     /* tablets angostas: los links secundarios quedan en el footer y en "More" */
-    .links a[data-page=methodology],.links a[data-page=extension],.links a[data-page=simulator]{display:none}
+    .links a[data-page=methodology],.links a[data-page=extension],.links a[data-page=simulator],.links a[href="/changes"]{display:none}
   }
   @media (max-width:760px){ .xp-grid{grid-template-columns:1fr} }
   @media (max-width:640px){ .xp-pill{padding:3px 9px 3px 3px} .xp-pill b{font-size:12px} }
@@ -903,7 +1129,7 @@
 
 <header class="nav" id="top">
   <a class="logo" href="/" id="home-link" aria-label="Pons Pays — home">
-    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg>
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M12 45c11 0 15-1 20-9s9-17 19-18" fill="none" stroke="#0a0b08" stroke-width="6" stroke-linecap="round"/><circle cx="51" cy="18" r="6" fill="#0a0b08"/></svg>
     Pons Pays
   </a>
   <form class="search" id="form" autocomplete="off" role="search">
@@ -914,6 +1140,8 @@
   <nav class="links">
     <a href="/" data-home>Home</a>
     <a href="/explore" data-page="explore">Explore</a>
+    <a href="/changes" data-chg="">What changed</a>
+    <a href="/bonded" data-page="bonded">Bonded<span class="bd-new">NEW</span></a>
     <a href="/simulator" data-page="simulator">Simulator</a>
     <a href="/docs" data-page="methodology">Docs</a>
     <a href="/extension" data-page="extension">Extension</a>
@@ -1134,12 +1362,81 @@
 
     <header class="how-head">
       <div class="label">Docs</div>
-      <h1>Where the numbers come from</h1>
-      <p>Everything on Pons Pays comes from Pons's own public data. Here's how a creator gets paid, and how we read it.</p>
+      <h1>Everything Pons Pays does</h1>
+      <p>Pons shows you a token's market cap. We show what its creator actually made, and who launched it. Here's every tool on the site, and where the numbers come from.</p>
     </header>
 
-    <section class="how-card">
-      <div class="how-k">1 · How creators get paid</div>
+    <nav class="doc-toc" aria-label="On this page">
+      <a href="#d-tools" data-doc>Tools</a>
+      <a href="#d-paid" data-doc>How creators get paid</a>
+      <a href="#d-token" data-doc>Tokenomics</a>
+      <a href="#d-numbers" data-doc>Where the numbers come from</a>
+      <a href="#d-faq" data-doc>FAQ</a>
+      <a href="#d-links" data-doc>Links</a>
+    </nav>
+
+    <section class="doc-sec" id="d-tools">
+      <div class="how-k">Tools</div>
+      <h2 class="doc-h">What you can do here</h2>
+      <div class="doc-tools">
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Token page</h3><span class="doc-url">/t/0x…</span></div>
+          <p>Paste any contract or search a name. You get what the creator made, the real volume behind it, the fee split and tax, price chart, links and who launched it.</p>
+          <ul><li>"Launched by" shows the creator's other tokens and how they did</li><li>Share button makes an image card with the numbers, ready for X</li></ul>
+          <a class="how-link" href="/explore?tab=top" data-page="explore" data-tab="top">Open a top token →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Creator page</h3><span class="doc-url">/c/0x…</span></div>
+          <p>A creator's full track record: everything they made across every token they launched, how many graduated, and how each one went.</p>
+          <ul><li>Search a wallet, or <code>@username</code> if they have a Pons profile</li><li>Spot serial launchers before you buy their next one</li></ul>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Explore</h3><span class="doc-url">/explore</span></div>
+          <p>Three lists, filterable by pair (stocks, ETH, stables). Tap any column to sort.</p>
+          <ul><li><b>Trending</b>: the biggest tokens right now and what their creators made</li><li><b>New launches</b>: every new token with its creator's history. Filter by first launch, has graduated or serial launcher</li><li><b>Top earners</b>: creators who made the most in fees</li></ul>
+          <a class="how-link" href="/explore" data-page="explore">Open Explore →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>What changed</h3><span class="doc-url">/changes/0x…</span></div>
+          <p>Paste a contract and get a plain-English summary of the last hour, 24h or 7 days, each against the period before.</p>
+          <ul><li>Price, volume, trades, buys vs sells, money in vs out</li><li>Wallets trading and new wallets</li><li>The biggest trades, and whether the creator sold</li></ul>
+          <a class="how-link" href="/changes" data-chg="">Open What changed →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Simulator</h3><span class="doc-url">/simulator</span></div>
+          <p>Thinking of launching? Pick a creator tax and a volume and see what you'd keep, how you'd rank against real tokens, and the volume you'd need to hit a goal.</p>
+          <ul><li>Same math we use for every token on the site</li><li>Copy link shares your exact numbers</li></ul>
+          <a class="how-link" href="/simulator" data-page="simulator">Open the simulator →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Ask</h3><span class="doc-url">AI chat</span></div>
+          <p>Ask in plain words. It looks up live data before answering, so the numbers are real, not made up.</p>
+          <ul><li><i>"Who created UBIK and what else did they launch?"</i></li><li><i>"Top earners on stock pairs this week"</i></li><li><i>"What would 2% tax on $500K of volume make?"</i></li></ul>
+          <a class="how-link" href="#" data-ask>Ask something →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Browser extension</h3><span class="doc-url">Chrome · Brave · Edge</span></div>
+          <p>Open any token on ponsfamily.com and a small card shows what its creator made, the peak and who launched it. The popup has top earners and search.</p>
+          <ul><li>Only runs on ponsfamily.com, no wallet access, no tracking</li></ul>
+          <a class="how-link" href="/extension" data-page="extension">Get the extension →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>Telegram bot</h3><span class="doc-url">@ponspays_bot</span></div>
+          <p>The same lookups, inside Telegram. Paste a contract and it replies with the numbers, or just ask a question.</p>
+          <ul><li><code>/top</code> top earners · <code>/token UBIK</code> a token's creator · <code>/creator 0x…</code> a track record</li><li>Add it to your group: when someone drops a contract, it replies with what the creator made</li></ul>
+          <a class="how-link" href="https://t.me/ponspays_bot" target="_blank" rel="noopener">Open in Telegram →</a>
+        </div>
+        <div class="doc-tool">
+          <div class="doc-th"><h3>XP</h3><span class="doc-url">/xp</span></div>
+          <p>Points for using the site, tied to your wallet. Levels go from Rookie to Neural, with badges and a weekly leaderboard that resets Monday (UTC).</p>
+          <ul><li><b>+10</b> per question the AI answers (up to 20 a day) · <b>+25</b> first visit of the day, double from a 7-day streak · <b>+100</b> once for verifying your wallet</li><li><b>2x XP</b> on everything while your wallet holds 1M+ $PONSPAYS</li><li>Verifying is a free signature. No transaction, no funds touched. XP is not a token</li></ul>
+          <a class="how-link xp-only" href="/xp" data-page="xp">See the leaderboard →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-card" id="d-paid">
+      <div class="how-k">How creators get paid</div>
       <h2>Every trade pays the creator. Price doesn't.</h2>
       <p>Each buy or sell on Pons pays a 1% fee. Most of it goes to the creator, and on top of that the creator keeps all of their own tax, if they set one.</p>
       <div class="split" aria-label="Where a trade's fee goes">
@@ -1147,11 +1444,11 @@
         <div class="seg-p" style="flex:30"><b>0.30%</b><span>to Pons</span></div>
         <div class="seg-t" style="flex:100"><b>+ creator tax</b><span>100% to the creator</span></div>
       </div>
-      <p class="how-fine">So what pays a creator is <b>trading volume</b>. A token can drop in price and still make its creator a lot, as long as people keep trading it.</p>
+      <p class="how-fine">So what pays a creator is <b>trading volume</b>. A token can drop in price and still make its creator a lot, as long as people keep trading it. Some tokens send their fees to holders instead; those pages say so.</p>
     </section>
 
     <section class="how-card">
-      <div class="how-k">2 · A real example</div>
+      <div class="how-k">A real example</div>
       <h2>UBIK: $31.1M of trading, 1% tax</h2>
       <div class="calc">
         <div class="calc-row"><span>Real volume</span><b>$31,100,000</b></div>
@@ -1162,7 +1459,43 @@
       <p class="how-fine">Its price fell about 50% over the same period. The creator still made half a million, because people kept trading.</p>
     </section>
 
-    <section class="how-list">
+    <section class="how-card doc-tk" id="d-token">
+      <div class="doc-tk-h"><div class="how-k" style="margin:0">Tokenomics</div><span class="doc-tk-st live" id="tk-status">Live</span></div>
+      <h2>$PONSPAYS</h2>
+      <div class="doc-tk-tax">
+        <div><span>Tax</span><b>3%</b></div>
+        <div><span>Buy</span><b>3%</b></div>
+        <div><span>Sell</span><b>3%</b></div>
+      </div>
+      <p>Every buy and sell pays a <b>3% tax</b> that goes to Pons Pays. It launched on Pons like any other token, with the same rules we show for every token on this site.</p>
+      <p class="how-fine">On top of the tax, Pons charges its standard 1% fee on every token it hosts (0.70% of it also goes to the creator, 0.30% to Pons). That's not ours to change.</p>
+
+      <h3 class="doc-tk-sub">Supply: 1,000,000,000 $PONSPAYS</h3>
+      <div class="split" aria-label="Where the supply went at launch">
+        <div class="seg-c" style="flex:97.57"><b>97.57%</b><span>in the Uniswap pool, open to everyone</span></div>
+        <div class="seg-p" style="flex:12"><b>2.43%</b><span>opening buy</span></div>
+      </div>
+      <p class="how-fine">No bonding curve: all 1B went straight into a Uniswap pool at launch, paired with ETH. No team allocation and no presale. The creator wallet made one opening buy, 24.3M tokens for 0.0421 ETH, at the same price as anyone in that first block. You can check it on <a href="https://robin.etherscan.io/address/0xba18c9ae33693d2e9f0e361984c550163f29fe02" target="_blank" rel="noopener" style="color:var(--accent-text)">the explorer</a> or on our <a href="/c/0xba18c9ae33693d2e9f0e361984c550163f29fe02" data-w="0xba18c9ae33693d2e9f0e361984c550163f29fe02" style="color:var(--accent-text)">creator page</a>.</p>
+
+      <div class="doc-tk-use">
+        <div><span>What the 3.70% pays for</span><b>Servers and data</b><p>Hosting, the XP database and pulling Pons's data for every page, the bot and the extension.</p></div>
+        <div><span>What holders get</span><b>2x XP</b><p>Hold 1M+ $PONSPAYS and every question and daily visit counts double. <a href="/xp" data-page="xp">See XP →</a></p></div>
+      </div>
+
+      <div class="doc-tk-facts">
+        <div><b>Tax is fixed</b><span>Set at launch. Pons doesn't let anyone raise it or add a new one later.</span></div>
+        <div><b>Liquidity locked</b><span>Pons locks the pool position for good at launch. Neither we nor Pons can pull it.</span></div>
+        <div><b>Earnings are public</b><span>What the token makes us shows on its Pons Pays page, like every other token.</span></div>
+        <div><b>Chain</b><span>Robinhood Chain, paired with ETH, launched on ponsfamily.com.</span></div>
+      </div>
+      <div class="doc-tk-ca" id="tk-ca">
+        <span>Contract</span>
+        <b id="tk-addr">0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297</b>
+      </div>
+      <p class="how-fine">Numbers from Pons's docs (docs.ponsfamily.com). Not financial advice.</p>
+    </section>
+
+    <section class="how-list" id="d-numbers">
       <div class="how-item">
         <h3>Where "creator made" comes from</h3>
         <p>Pons keeps track of what every creator has earned in its public API. It just doesn't show it on the token page. We read that number, in ETH, a stock token or USDG (whatever the token is paired with), and turn it into dollars using Pons's own price.</p>
@@ -1172,12 +1505,58 @@
         <p>If we know what a creator made and what their tax is, we can work out the real volume: <code>volume = made ÷ (0.70% + tax)</code>. On tokens that already graduated, the volume Pons shows is often way too low, and the hourly trading data matches our number, not theirs. On tokens still on the bonding curve, Pons's number is usually right.</p>
       </div>
       <div class="how-item">
+        <h3>Older (v1) tokens</h3>
+        <p>The first tokens on Pons don't have an earnings number. Like Pons's own site, we add up their payouts instead. Their total volume can't be worked out, so we show the payout count. If payouts can't be loaded we say "No data", never $0.</p>
+      </div>
+      <div class="how-item">
         <h3>The charts</h3>
         <p>The big chart on the home page adds up the creators' share of each day's fees, scaled to land on Pons's all-time total. Token charts use hourly prices. For tokens older than about six weeks we only have the last 1,000 hours, so the peak is marked "partial".</p>
       </div>
       <div class="how-item">
-        <h3>What this site is not</h3>
-        <p>Not financial advice, and no price predictions. Top earners are ranked by fees, which come from volume, not from the price going up, and only the 80 biggest tokens are checked. Most tokens on Pons never pay their creator anything: the median is <b>$0</b>.</p>
+        <h3>What changed, under the hood</h3>
+        <p>Pons has no stats per hour or per day, so we read the token's trades one by one, going back about 8 days. On very busy tokens we stop after a few seconds and tell you how many trades the numbers are based on.</p>
+      </div>
+      <div class="how-item">
+        <h3>How fresh it is</h3>
+        <p>Everything is live from Pons, cached for about a minute so we don't hammer their API. Top earners is a sample: the 80 biggest tokens by market cap, not every token ever made.</p>
+      </div>
+    </section>
+
+    <section class="how-list doc-faq" id="d-faq">
+      <div class="how-k" style="grid-column:1/-1;margin:0 0 4px">FAQ</div>
+      <div class="how-item">
+        <h3>Do I need a wallet?</h3>
+        <p>No. Everything is read-only and free, no login. A wallet is only used for XP and Bonded. XP is a signature, never a transaction. Bonded is the only place that asks for a transaction, and only when you click Lock, Return bond or Slash: your wallet shows it before you sign.</p>
+      </div>
+      <div class="how-item">
+        <h3>Are you part of Pons?</h3>
+        <p>No. Pons Pays is independent and not affiliated with Pons. We only read the numbers Pons already makes public.</p>
+      </div>
+      <div class="how-item">
+        <h3>Why does a token show $0?</h3>
+        <p>Because nobody traded it, or its fees go to holders. That's normal: most tokens on Pons never pay their creator anything, the median is <b>$0</b>.</p>
+      </div>
+      <div class="how-item">
+        <h3>Is this financial advice?</h3>
+        <p>No, and there are no price predictions. Top earners are ranked by fees, which come from volume, not from the price going up. Do your own research.</p>
+      </div>
+      <div class="how-item">
+        <h3>A number looks wrong</h3>
+        <p>Pons's API isn't documented and can change. If something looks off, send us the token on X and we'll check it.</p>
+      </div>
+      <div class="how-item">
+        <h3>Can I share a token?</h3>
+        <p>Yes. Every <code>/t/0x…</code> and <code>/c/0x…</code> link shows a preview card with the real numbers when you post it on X or Telegram.</p>
+      </div>
+    </section>
+
+    <section class="how-card doc-links" id="d-links">
+      <div class="how-k">Links</div>
+      <div class="doc-lrow">
+        <a href="https://x.com/payponseth" target="_blank" rel="noopener"><b>X</b><span>@payponseth</span></a>
+        <a href="https://t.me/ponspays_bot" target="_blank" rel="noopener"><b>Telegram bot</b><span>@ponspays_bot</span></a>
+        <a href="https://chromewebstore.google.com/detail/pons-pays/bhgkmjebojeblkgjoonpabafebpjkpeo" target="_blank" rel="noopener"><b>Extension</b><span>Chrome Web Store</span></a>
+        <a href="/privacy"><b>Privacy</b><span>What we collect: nothing</span></a>
       </div>
     </section>
 
@@ -1199,14 +1578,14 @@
         <h1>See what the creator made, right on Pons</h1>
         <p>Open any token on ponsfamily.com and a small card shows what its creator actually made, the peak, and who launched it. Click the icon for top earners and search.</p>
         <div class="how-cta">
-          <a class="btn" href="/downloads/pons-pays-extension.zip" download>Download for Chrome</a>
-          <a class="how-link" href="#ext-install" id="ext-howto">How to install →</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/pons-pays/bhgkmjebojeblkgjoonpabafebpjkpeo" target="_blank" rel="noopener">Add to Chrome</a>
+          <a class="how-link" href="#ext-install" id="ext-howto">How it works →</a>
         </div>
         <div class="ext-note">Chrome, Brave and Edge · Free · No wallet access, no tracking</div>
         <div class="ext-mobile">It's for desktop browsers. Open ponspays.xyz/extension on your computer to install it.</div>
       </header>
       <div class="ext-card" aria-label="Example of the card on a token page">
-        <div class="t"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z" fill="#0a0b08"/></svg><b>Pons Pays</b><span id="ext-sym">· $UBIK</span></div>
+        <div class="t"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8f542"/><path d="M12 45c11 0 15-1 20-9s9-17 19-18" fill="none" stroke="#0a0b08" stroke-width="6" stroke-linecap="round"/><circle cx="51" cy="18" r="6" fill="#0a0b08"/></svg><b>Pons Pays</b><span id="ext-sym">· $UBIK</span></div>
         <div class="l">The creator made</div>
         <div class="n" id="ext-n">$521,998</div>
         <div class="s" id="ext-s">from $30.7M of trading</div>
@@ -1220,15 +1599,14 @@
     </div>
 
     <section class="how-card" id="ext-install">
-      <div class="how-k">Install · about a minute</div>
-      <h2>Four steps</h2>
+      <div class="how-k">Install · a few seconds</div>
+      <h2>Three steps</h2>
       <ol class="ext-steps">
-        <li><b>Download</b> the zip above and double-click it to unzip. You get a <b>pons-pays-extension</b> folder.</li>
-        <li>In Chrome, type <code>chrome://extensions</code> in the address bar. Brave: <code>brave://extensions</code>. Edge: <code>edge://extensions</code>.</li>
-        <li>Turn on <b>Developer mode</b> (top right).</li>
-        <li>Click <b>Load unpacked</b> and pick the folder. Done: open any token on ponsfamily.com.</li>
+        <li>Open <a href="https://chromewebstore.google.com/detail/pons-pays/bhgkmjebojeblkgjoonpabafebpjkpeo" target="_blank" rel="noopener" style="color:var(--accent-text)">Pons Pays on the Chrome Web Store</a>.</li>
+        <li>Click <b>Add to Chrome</b>. Works in Brave and Edge too.</li>
+        <li>Open any token on ponsfamily.com. The card shows up on its own.</li>
       </ol>
-      <p class="how-fine">Keep the folder somewhere it won't get deleted: Chrome loads the extension from it. To update, download it again, replace the folder and hit reload on the extension.</p>
+      <p class="how-fine">Updates install automatically. Pin it from the puzzle icon in the toolbar to keep top earners and search one click away.</p>
     </section>
 
     <section class="how-list">
@@ -1237,8 +1615,8 @@
         <p>It only runs on ponsfamily.com. It reads the token address of the page you're on and asks Pons Pays for that token's numbers. No wallet, no keys, no browsing history, nothing sent anywhere else.</p>
       </div>
       <div class="how-item">
-        <h3>Why "Developer mode"?</h3>
-        <p>Because it's installed from a file instead of the Chrome Web Store. It's a small card and a popup, nothing else.</p>
+        <h3>What's inside</h3>
+        <p>A small card on Pons token pages and a popup with top earners and search. Nothing else.</p>
       </div>
     </section>
     <section class="how-list" id="privacy">
@@ -1274,7 +1652,7 @@
     <header class="how-head">
       <div class="label">XP</div>
       <h1>Earn XP for using Pons Pays</h1>
-      <p>Ask the AI and come back every day. XP is tied to your wallet, levels unlock badges, and there's a weekly leaderboard. XP is points on this site, not a token.</p>
+      <p>Ask the AI and come back every day. XP is tied to your wallet, levels unlock badges, and there's a weekly leaderboard. Hold 1M+ $PONSPAYS and all your XP counts double. XP is points on this site, not a token.</p>
     </header>
     <div class="xp-grid">
       <section class="how-card xp-card" id="xp-card"></section>
@@ -1283,6 +1661,7 @@
         <div class="xp-e"><b>+10 XP</b><span>each question the AI answers, up to 20 a day</span></div>
         <div class="xp-e"><b>+25 XP</b><span>first visit of the day; double from a 7-day streak</span></div>
         <div class="xp-e"><b>+100 XP</b><span>once, when you verify your wallet</span></div>
+        <div class="xp-e xp-hold"><b>2x XP</b><span>on everything above while your wallet holds 1M+ <a href="/t/0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297" data-t="0x883c190ea6340e468cc3c38a92dfcb5bcbaf4297">$PONSPAYS</a>. Checked on-chain every few minutes.</span></div>
       </section>
     </div>
     <section class="how-card" style="padding:0;overflow:hidden">
@@ -1292,8 +1671,59 @@
   </div>
 </div>
 
+<!-- ======================= BONDED ======================= -->
+<div id="bondpage">
+  <div class="how">
+    <button class="back" data-home><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
+    <header class="how-head">
+      <div class="label">Bonded</div>
+      <h1>Creators with money on the line</h1>
+      <p>A creator locks $PONSPAYS on their own launch. If they dump their bag, it burns. If they hold until the lock ends, they get it all back. The contract checks it, not us.</p>
+    </header>
+    <div class="bd-stats" id="bd-stats"></div>
+    <div class="bd-grid">
+      <section>
+        <div class="bd-sec">
+          <h2>Bonded right now</h2>
+          <p class="bd-h2sub">Launches where the creator's bag is being watched</p>
+          <div id="bd-live"></div>
+        </div>
+        <div class="bd-sec">
+          <h2>Finished</h2>
+          <p class="bd-h2sub">Bonds that came back to the creator, and bonds that burned</p>
+          <div id="bd-done"></div>
+        </div>
+      </section>
+      <aside>
+        <div class="how-card bd-lock" id="bd-lock"></div>
+        <div class="how-card">
+          <div class="how-k">How it works</div>
+          <ul class="bd-howl">
+            <li><span class="n">1</span><div><b>The creator locks $PONSPAYS</b>Only the wallet that launched the token can bond it. The contract checks with Pons.</div></li>
+            <li><span class="n">2</span><div><b>Their bag is watched</b>Selling or moving tokens both count. Claiming creator fees doesn't.</div></li>
+            <li><span class="n">3</span><div><b>Dump it and it burns</b>Anyone can trigger it: 90% is burned forever and 10% goes to whoever caught it.</div></li>
+            <li><span class="n">4</span><div><b>Hold it and get it all back</b>When the lock ends the full bond goes back to the creator.</div></li>
+          </ul>
+          <div class="bd-note" id="bd-contract"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
 <!-- ======================= DETAIL (token / creator / matches) ======================= -->
 <div id="detail" hidden></div>
+
+<!-- ======================= WHAT CHANGED ======================= -->
+<div id="chgpage">
+  <div class="wc-page">
+    <section>
+      <form class="wc-paste" id="wc-form"><input id="wc-in" placeholder="Paste a token contract (0x…)" autocomplete="off" spellcheck="false" aria-label="Token contract address" /><button>Check</button></form>
+      <div id="wc-main"></div>
+    </section>
+    <aside class="wc-side" id="wc-side"></aside>
+  </div>
+</div>
 
 <footer>
   <div>© 2026 Pons Pays · Data from Pons's public API · Not affiliated with Pons<span id="foot-follow"></span></div>
@@ -1310,6 +1740,7 @@
 <div class="ask-dim" id="more-dim" hidden></div>
 <div class="more-sheet" id="more-sheet" hidden>
   <div class="ask-grab" style="display:block"></div>
+  <a href="/changes" data-chg="">What changed</a>
   <a href="/docs" data-page="methodology">Docs</a>
   <a href="/xp" data-page="xp" class="xp-only">Your XP & leaderboard</a>
   <a href="/extension" data-page="extension">Browser extension</a>
@@ -2057,6 +2488,155 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------------- what changed ---------------- */
+  var wcData = null, wcWin = "24h", wcReq = 0;
+  function showChanges(push, addr) {
+    detail.hidden = true; detail.innerHTML = "";
+    ["home", "simpage", "methpage", "extpage", "xppage", "explorepage"].forEach(function (id) { $(id).hidden = true; });
+    document.body.className = "home on-chg";
+    if (push) history.pushState(null, "", "/changes" + (addr ? "/" + addr : ""));
+    window.scrollTo(0, 0);
+    $("wc-in").value = addr || "";
+    $("wc-side").innerHTML = "";
+    if (!addr) {
+      document.title = "What changed · Pons Pays";
+      $("wc-main").innerHTML = '<div class="wc-empty"><div class="wc-label"><span class="wc-live"></span>What changed</div>' +
+        "<h1>Paste a contract. See what changed.</h1>" +
+        "<p>Price, volume, buys vs sells, new wallets, the biggest trades and whether the creator sold. Last hour, last 24h or last 7 days, each against the period before.</p>" +
+        '<div class="wc-chips" id="wc-chips"></div></div>';
+      api({ r: "leaderboard", n: 5 }).then(function (d) {
+        $("wc-chips").innerHTML = ((d && d.rows) || []).map(function (r) {
+          return '<a href="/changes/' + esc(r.address) + '" data-chg="' + esc(r.address) + '">' + avHtml(r.symbol, r.artwork) + "$" + esc(r.symbol) + "</a>";
+        }).join("");
+      }).catch(function () {});
+      return;
+    }
+    document.title = "What changed · Pons Pays";
+    $("wc-main").innerHTML = '<div class="wc-msg"><b>Reading the last week of trades…</b>Takes a few seconds.</div>';
+    var my = ++wcReq;
+    api({ r: "changes", a: addr }).then(function (d) {
+      if (my !== wcReq) return;
+      wcData = d;
+      document.title = "$" + d.token.symbol + " · What changed · Pons Pays";
+      wcRender();
+    }).catch(function (e) {
+      if (my !== wcReq) return;
+      $("wc-main").innerHTML = '<div class="wc-msg"><b>Couldn\'t load that token</b>' + (/nothing at this address/.test(e.message) ? "We didn't find a Pons token with that address." : "Try again in a moment.") + "</div>";
+    });
+  }
+  function wcPct(a, b) { return b ? ((a - b) / b) * 100 : null; }
+  function wcFmtPct(p) { return p == null ? "—" : (p > 0 ? "+" : p < 0 ? "−" : "") + (Math.abs(p) < 10 ? nf1.format(Math.abs(p)) : nfInt.format(Math.round(Math.abs(p)))) + "%"; }
+  function wcUsd(n) { var a = Math.abs(n); return a >= 1e4 ? usdK(a) : a >= 1 ? "$" + nfInt.format(Math.round(a)) : "$" + nf2.format(a); }
+  function wcPrice(n) { return n == null ? "—" : "$" + (n >= 1 ? nf2.format(n) : Number(n).toPrecision(3)); }
+  function wcPill(p) {
+    if (p == null) return '<span class="wc-pill fl">—</span>';
+    return '<span class="wc-pill ' + (Math.abs(p) < 0.5 ? "fl" : p > 0 ? "up" : "dn") + '">' + wcFmtPct(p) + "</span>";
+  }
+  function wcTag(t, cls) { return '<span class="wc-pill ' + (cls || "fl") + '">' + t + "</span>"; }
+  function wcRow(k, sub, v, vsub, pill, cls) {
+    return '<div class="wc-row' + (cls ? " " + cls : "") + '"><div class="k"><b>' + k + "</b><span>" + sub + '</span></div><div class="v">' + v + (vsub ? "<small>" + vsub + "</small>" : "") + "</div>" + pill + "</div>";
+  }
+  var WC_NAMES = { "1h": ["last hour", "the hour before", "this hour", 1], "24h": ["last 24h", "the 24h before", "today", 24], "7d": ["last 7 days", "", "this week", 168] };
+  function wcHeadline(d, x) {
+    var c = x.cur, p = x.prev, sym = esc(d.token.symbol), nm = WC_NAMES[wcWin];
+    if (!c.n) return sym + " had no trades " + nm[2] + ".";
+    var pp = wcPct(d.priceUsd, x.p0);
+    var dir = pp == null ? "trading" : pp > 0.5 ? '<span class="u">up ' + wcFmtPct(pp).slice(1) + "</span>" : pp < -0.5 ? '<span class="d">down ' + wcFmtPct(pp).slice(1) + "</span>" : "flat";
+    var vol = "";
+    if (p && p.vol) { var vp = wcPct(c.vol, p.vol); vol = vp < -10 ? " on less volume" : vp > 10 ? " on more volume" : " on steady volume"; }
+    var s = sym + " is " + dir + " " + nm[2] + vol + ". ";
+    var net = c.buyv - c.sellv;
+    s += net >= 0 ? "More money came in than went out" : "More money went out than came in";
+    if (d.creator.trades === 0) s += ", and the creator hasn't sold.";
+    else if (d.creator.sold > 0) s += ', and the <span class="d">creator sold ' + wcUsd(d.creator.sold) + "</span>.";
+    else s += ", and the creator bought " + wcUsd(d.creator.bought) + ".";
+    return s;
+  }
+  function wcChart(d) {
+    var h = WC_NAMES[wcWin][3], end = d.at, pts;
+    if (wcWin === "1h") pts = d.recent.length >= 2 ? d.recent : d.candles.slice(-4);
+    else pts = d.candles.filter(function (c) { return c.t >= end - h * 3600; });
+    if (pts.length < 2) pts = d.candles.slice(-3);
+    var svg = $("wc-chart");
+    if (pts.length < 2) { svg.innerHTML = ""; return; }
+    var up = pts[pts.length - 1].p >= pts[0].p, col = up ? "var(--accent-text)" : "var(--red)";
+    $("wc-ranges").style.setProperty("--c", col);
+    lineChart(svg, pts.map(function (q) { return q.p; }), { W: 800, H: 220, color: col, base: pts[0].p });
+  }
+  function wcRender() {
+    var d = wcData, t = d.token, x = d.win[wcWin], c = x.cur, p = x.prev, nm = WC_NAMES[wcWin];
+    var tradeDays = d.coverH == null ? "since launch" : "in " + Math.max(1, Math.round(d.coverH / 24)) + " days";
+    var h = '<div class="wc-tk">' + avHtml(t.symbol, t.artwork) +
+      '<div><b>$' + esc(t.symbol) + "</b><span>" + esc(t.name) + " · " + esc(short(t.address)) + "</span></div>" +
+      '<div class="px"><b>' + wcPrice(d.priceUsd) + "</b><span>" + usd(t.marketCapUsd) + " mcap</span></div></div>" +
+      '<div class="wc-label"><span class="wc-live"></span>What changed · ' + nm[0] + "</div>" +
+      '<h1 class="wc-head">' + wcHeadline(d, x) + "</h1>" +
+      '<p class="wc-sub">' + num(t.trades) + " trades all-time · " + (t.feeRecipient === "holders" ? "fees go to holders" : "creator made " + usd(t.earnedUsd) + " so far") +
+      ' · <a href="/t/' + esc(t.address) + '" data-t="' + esc(t.address) + '">Full breakdown →</a></p>' +
+      '<div class="wc-chart"><svg id="wc-chart" viewBox="0 0 800 220" preserveAspectRatio="none"></svg></div>' +
+      '<div class="wc-ranges" id="wc-ranges">' + ["1h", "24h", "7d"].map(function (k) {
+        return '<button data-w="' + k + '" class="' + (k === wcWin ? "on" : "") + '">' + k.toUpperCase() + "</button>";
+      }).join("") + '<span class="note">Updated ' + ago(d.at) + "</span></div>" +
+      "<h2>What changed</h2>" +
+      '<div class="wc-h2sub">' + (p ? "Last " + nm[0].replace("last ", "") + " vs " + nm[1] : wcWin === "7d" ? "Last 7 days" : "Not enough history to compare yet") +
+      (x.full ? "" : " · busy token, based on the latest " + num(d.tradesScanned) + " trades") + "</div>";
+    var pp = wcPct(d.priceUsd, x.p0), net = c.buyv - c.sellv, share = c.vol ? Math.round((c.buyv / c.vol) * 100) : 0;
+    var noCmp = wcTag(wcWin === "7d" ? "7d" : "—");
+    h += wcRow("Price", x.p0 != null ? "was " + wcPrice(x.p0) : "no earlier price", wcPrice(d.priceUsd), "", wcPill(pp));
+    h += wcRow("Volume", p ? "was " + wcUsd(p.vol) : "traded " + nm[0], wcUsd(c.vol), "", p ? wcPill(wcPct(c.vol, p.vol)) : noCmp);
+    h += wcRow("Trades", p ? "was " + num(p.n) : num(c.wallets) + " wallets", num(c.n), "", p ? wcPill(wcPct(c.n, p.n)) : noCmp);
+    h += wcRow("Buys vs sells", num(c.nb) + " buys · " + num(c.ns) + " sells", wcUsd(c.buyv) + " in", wcUsd(c.sellv) + " out",
+      c.n ? wcTag((net >= 0 ? "+" : "−") + wcUsd(net), net >= 0 ? "up" : "dn") : noCmp);
+    if (c.n) h += '<div class="wc-row sub"><div class="k"><span>Buy share of volume</span><div class="wc-bar"><i style="width:' + share + '%"></i></div></div><div class="v"><small>' + share + "% buys</small></div><span></span></div>";
+    h += wcRow("Wallets trading", p ? "was " + num(p.wallets) : "unique wallets", num(c.wallets), "", p ? wcPill(wcPct(c.wallets, p.wallets)) : noCmp);
+    h += wcRow("New wallets", "first trade in over a week", num(x.newWallets), "", wcTag(x.newWallets ? "+" + num(x.newWallets) : "0", x.newWallets ? "ok" : "fl"));
+    var cr = d.creator;
+    h += wcRow("Creator", "launched by " + esc(short(cr.address)),
+      cr.trades ? (cr.sold ? "Sold " + wcUsd(cr.sold) : "Bought " + wcUsd(cr.bought)) : "No buys or sells", tradeDays,
+      cr.trades ? (cr.sold ? wcTag("sold", "dn") : wcTag("bought", "ok")) : wcTag("holding", "ok"));
+    if (t.feeRecipient !== "holders" && t.protocol !== "v1")
+      h += wcRow("Creator earned", (t.taxPct ? pct(t.taxPct) + " tax + " : "") + "0.70% of volume", wcUsd(x.earned), "", p ? wcPill(wcPct(c.vol, p.vol)) : noCmp);
+    if (d.hi7 && d.lo7 && d.hi7 > d.lo7) {
+      var pos = Math.max(0, Math.min(100, ((d.priceUsd - d.lo7) / (d.hi7 - d.lo7)) * 100));
+      h += wcRow("7-day range", "low " + wcPrice(d.lo7) + " · high " + wcPrice(d.hi7), Math.round(pos) + "% of range", wcFmtPct(wcPct(d.priceUsd, d.hi7)) + " from high", wcTag("7d"));
+    }
+    h += wcRow("Holders", "count and change, coming soon", "—", "", wcTag("soon"), "soon");
+    $("wc-main").innerHTML = h;
+    wcChart(d);
+
+    var big = x.big.length ? x.big.map(function (b) {
+      var k = b.side === "buy" ? "b" : "s";
+      return '<div class="wc-tr"><span class="wc-dot ' + k + '">' + k.toUpperCase() + '</span><div class="w"><b>' + esc(short(b.who)) + "</b><span>" + (k === "b" ? "Bought" : "Sold") + " · " + ago(b.at) + '</span></div><span class="amt ' + k + '">' + wcUsd(b.usd) + "</span></div>";
+    }).join("") : '<div class="wc-tr"><div class="w"><span>No trades</span></div></div>';
+    var mv = x.buyers.map(function (m) { return ["b", "Net buyer", m]; }).concat(x.sellers.map(function (m) { return ["s", "Net seller", m]; }));
+    var movers = mv.length ? mv.map(function (r) {
+      return '<div class="wc-tr"><span class="wc-dot ' + r[0] + '">' + (r[0] === "b" ? "↑" : "↓") + '</span><div class="w"><b>' + esc(short(r[2].who)) + "</b><span>" + r[1] + '</span></div><span class="amt ' + r[0] + '">' + (r[2].usd > 0 ? "+" : "−") + wcUsd(r[2].usd) + "</span></div>";
+    }).join("") : '<div class="wc-tr"><div class="w"><span>Nobody yet</span></div></div>';
+    $("wc-side").innerHTML =
+      '<div class="wc-box"><h3>Biggest trades</h3><div class="bs">' + nm[0].charAt(0).toUpperCase() + nm[0].slice(1) + "</div>" + big + "</div>" +
+      '<div class="wc-box"><h3>Who\'s moving it</h3><div class="bs">Net buyers and sellers, ' + nm[0] + "</div>" + movers + "</div>" +
+      '<div class="wc-alert"><b>Track $' + esc(t.symbol) + "</b><p>Trade it on Pons, or see what the creator made and who launched it.</p>" +
+      '<a href="https://ponsfamily.com/launchpad/' + esc(t.address) + '" target="_blank" rel="noopener">Trade on Pons ↗</a></div>';
+  }
+  $("wc-main").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".wc-ranges button");
+    if (!b || !wcData) return;
+    wcWin = b.getAttribute("data-w");
+    wcRender();
+  });
+  $("wc-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var m = $("wc-in").value.match(/0x[0-9a-fA-F]{40}/);
+    if (!m) { $("wc-in").value = ""; $("wc-in").placeholder = "That's not a contract address (0x…)"; return; }
+    showChanges(true, m[0].toLowerCase());
+  });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-chg]");
+    if (!a) return;
+    ev.preventDefault();
+    showChanges(true, a.getAttribute("data-chg"));
+  });
+
   /* ---------------- routing ---------------- */
   var detail = $("detail");
   var shareAction = null, copyAction = null;
@@ -2182,12 +2762,15 @@
     if (location.pathname === "/docs" || location.pathname === "/how-it-works" || location.pathname === "/methodology") return showMeth(false);
     if (location.pathname === "/extension") return showExt(false);
     if (location.pathname === "/xp") return showXp(false);
+    if (location.pathname === "/bonded") return showBonded(false);
     if (location.pathname === "/privacy") {
       showExt(false);
       document.title = "Privacy · Pons Pays";
       requestAnimationFrame(function () { $("privacy").scrollIntoView({ block: "start" }); });
       return;
     }
+    var cm = location.pathname.match(/^\/changes(?:\/(0x[0-9a-fA-F]{40}))?\/?$/);
+    if (cm) return showChanges(false, cm[1] ? cm[1].toLowerCase() : "");
     if (location.pathname === "/explore") return showExplore(false, new URLSearchParams(location.search).get("tab") || "trend");
     var pm = location.pathname.match(/^\/([tc])\/(0x[0-9a-fA-F]{40})$/);
     var params = new URLSearchParams(location.search);
@@ -2249,6 +2832,7 @@
             '<div class="nm"><b>' + esc(t.symbol) + "</b><span>" + pairTag(t) + " " + esc(t.name) + "</span></div>" +
             '<span class="badge' + (t.stage === "graduated" ? " g" : "") + '">' + (t.stage === "graduated" ? "Graduated" : "On curve") + "</span></div>" +
           socialsHtml(t.socials) +
+          '<div id="t-bond"></div>' +
           '<div class="label" id="t-label">' + madeLabel + "</div>" +
           '<div class="big" id="t-big">' + usdExact(t.earnedUsd) + "</div>" +
           '<div class="sub" id="t-sub"></div>' +
@@ -2289,6 +2873,7 @@
             '<div class="ln tot"><span>' + (toHolders ? "Paid to holders" : "Creator made") + "</span><b>" + usdExact(t.earnedUsd) + "</b></div>" +
             '<div class="ln" style="padding-top:2px"><span></span><span style="font-size:12px;color:var(--dim)">' + amt(t.earned) + " " + esc(t.quoteSymbol) + "</span></div>" +
             '<a class="cta" id="d-trade" href="' + esc(tradeUrl) + '" target="_blank" rel="noopener">Trade on Pons ↗</a>' +
+            '<a class="cta2" href="/changes/' + esc(t.address) + '" data-chg="' + esc(t.address) + '">What changed today →</a>' +
             '<button class="cta2 main" id="d-share">Share image</button>' +
             '<div class="ghosts"><button class="cta2" id="d-link">Copy link</button><button class="cta2" id="d-text">Copy text</button><button class="cta2" id="d-addr">Copy address</button></div>' +
           "</div>" +
@@ -2304,6 +2889,7 @@
 
       showDetail(html);
       bindBack();
+      bdToken(t.address, t.creator);
 
       function subDefault() {
         if (t.earningsKnown !== false && !(t.earnedUsd > 0)) {
@@ -2492,7 +3078,8 @@
     x.save(); x.translate(96, 92); x.scale(64 / 64, 64 / 64);
     x.fillStyle = "#c8f542";
     if (x.roundRect) { x.beginPath(); x.roundRect(0, 0, 64, 64, 15); x.fill(); } else x.fillRect(0, 0, 64, 64);
-    x.fillStyle = "#0a0b08"; x.fill(new Path2D("M18 13h16.5a13 13 0 0 1 0 26H25v12h-7z"));
+    x.strokeStyle = "#0a0b08"; x.lineWidth = 6; x.lineCap = "round"; x.stroke(new Path2D("M12 45c11 0 15-1 20-9s9-17 19-18"));
+    x.fillStyle = "#0a0b08"; x.beginPath(); x.arc(51, 18, 6, 0, Math.PI * 2); x.fill();
     x.restore();
     x.fillStyle = "#e9ecdf"; x.font = "600 34px " + SANS; x.fillText("Pons Pays", 180, 136);
     x.fillStyle = "#5d6455"; x.font = "400 26px " + SANS; x.textAlign = "right";
@@ -2666,6 +3253,7 @@
       else if (which === "methodology") { if ($("methpage").hidden) showMeth(true); }
       else if (which === "extension") { if ($("extpage").hidden) showExt(true); }
       else if (which === "xp") { if ($("xppage").hidden) showXp(true); }
+      else if (which === "bonded") showBonded(true);
       else if ($("simpage").hidden) showSim(true);
       document.querySelectorAll(".tabbar a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-page") === which); });
       return;
@@ -2767,6 +3355,7 @@
     $("wallet-btn").setAttribute("aria-label", a ? "Wallet " + walShort(a) : "Connect wallet");
     setTxt("tool-wallet-s", a ? walShort(a) + " · your earnings" : "See what you made as a creator");
     setTxt("tool-wallet-go", a ? "Open" : "Connect");
+    if (window.__bdOnWallet) window.__bdOnWallet();
   }
   function walRenderList(err) {
     var list = $("wal-list"), ps = wallet.providers.slice();
@@ -2802,7 +3391,7 @@
       });
       walOpen(false); walPaint();
       if (window.__xpOnWallet) window.__xpOnWallet();
-      openCreator(a, true);
+      if (!document.body.classList.contains("on-bond")) openCreator(a, true);
       if (window.__xpAfterConnect && window.__xpVerify) { window.__xpAfterConnect = false; setTimeout(window.__xpVerify, 400); }
     }).catch(function (e) {
       walRenderList(e && e.code === 4001 ? "You cancelled the connection." : "Couldn't connect. Try again.");
@@ -2841,6 +3430,343 @@
     return wallet.provider || (wallet.providers[0] && wallet.providers[0].provider) || window.ethereum || null;
   };
 
+  /* ---------------- Bonded (fianza anti-rug) ----------------
+     Lee /api/bonded. Las únicas transacciones de todo el sitio están aquí, y solo salen cuando
+     el usuario pulsa Lock, Return bond o Slash: las firma él en su wallet. */
+  var bd = { data: null, req: 0, pick: null, tier: 1, launches: null, launchesFor: null, busy: false, msg: null, timer: null };
+  var BD_CHAIN = "0x1237"; // 4663, Robinhood Chain
+  var BD_SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var bdDemo = false;
+  try {
+    if (new URLSearchParams(location.search).get("demo") === "1") sessionStorage.setItem("bdDemo", "1");
+    bdDemo = sessionStorage.getItem("bdDemo") === "1";
+  } catch (e) {}
+
+  function bdGet(params) {
+    var p = new URLSearchParams(params || {});
+    if (bdDemo) p.set("demo", "1");
+    var s = p.toString();
+    return fetch("/api/bonded" + (s ? "?" + s : "")).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.error) || "error " + r.status); return j; });
+    });
+  }
+  function bdM(n) {
+    if (!isFinite(n)) return "—";
+    var f = function (x) { return new Intl.NumberFormat("en-US", { maximumFractionDigits: x < 10 ? 2 : 1 }).format(x); };
+    if (n >= 1e9) return f(n / 1e9) + "B";
+    if (n >= 1e6) return f(n / 1e6) + "M";
+    if (n >= 1e3) return f(n / 1e3) + "K";
+    return nfInt.format(Math.round(n));
+  }
+  function bdLeft(s) {
+    if (s <= 0) return "0m";
+    var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+    return d ? d + "d " + h + "h" : h ? h + "h " + m + "m" : m + "m";
+  }
+  function bdAfter(s) {
+    if (s == null) return "—";
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + "m after launch";
+    if (s < 86400) return Math.round(s / 3600) + "h after launch";
+    return Math.round(s / 86400) + "d after launch";
+  }
+  function bdPct(n) { return new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(Math.min(n, 999)) + "%"; }
+  function bdTierName(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; }
+  function bdBadge(b, long) {
+    if (b.status === "broken") return '<span class="bd-badge broken">Broken</span>';
+    if (b.status === "kept") return '<span class="bd-badge kept">' + BD_SHIELD + "Kept</span>";
+    return '<span class="bd-badge ' + esc(b.tier) + '">' + BD_SHIELD + (long ? "Bonded · " + bdTierName(b.tier) : esc(b.tier)) + "</span>";
+  }
+  function bdSym(b) { return b.symbol ? "$" + b.symbol : short(b.token); }
+  function bdActions(b) {
+    if (b.canSlash) return '<button type="button" class="bd-btn burn" data-bd-slash="' + b.id + '">Slash · earn 10%</button>';
+    if (b.canUnlock) return '<button type="button" class="bd-btn go" data-bd-unlock="' + b.id + '">Return bond</button>';
+    return "";
+  }
+
+  function bdRow(b) {
+    var line;
+    if (b.status === "active") line = bdM(b.amount) + " $PONSPAYS locked · " + (b.secondsLeft > 0 ? bdLeft(b.secondsLeft) + " left" : "lock over");
+    else if (b.status === "kept") line = "Held the bag · " + bdM(b.amount) + " went back";
+    else line = "Creator dumped · " + bdM(b.amount * 0.9) + " $PONSPAYS burned";
+    var mini = '<div class="bd-mini"></div>';
+    if (b.status === "active" && b.pctHeld != null) {
+      mini = '<div class="bd-mini">' + bdPct(b.pctHeld) + " of bag" +
+        '<div class="tr"><i class="' + (b.canSlash ? "dn" : "") + '" style="width:' + Math.min(100, b.pctHeld) + '%"></i><em style="left:' + (100 - b.maxDropPct) + '%"></em></div></div>';
+    }
+    return '<div class="bd-row" data-t="' + esc(b.token) + '">' + avHtml(b.symbol, b.artwork) +
+      '<div class="w"><b>' + esc(bdSym(b)) + bdBadge(b) + "</b><span>" + esc(line) + "</span></div>" + mini +
+      '<div class="act">' + bdActions(b) + "</div></div>";
+  }
+
+  function showBonded(push) {
+    detail.hidden = true; detail.innerHTML = "";
+    ["home", "simpage", "methpage", "extpage", "xppage", "explorepage"].forEach(function (id) { $(id).hidden = true; });
+    document.body.className = "home on-bond";
+    if (push) history.pushState(null, "", "/bonded");
+    document.title = "Bonded · Pons Pays";
+    window.scrollTo(0, 0);
+    bdRender();
+    bdLoad();
+    clearInterval(bd.timer);
+    bd.timer = setInterval(function () {
+      if (!document.body.classList.contains("on-bond")) { clearInterval(bd.timer); return; }
+      if (!document.hidden && !bd.busy) bdLoad();
+    }, 30000);
+  }
+  function bdLoad() {
+    var my = ++bd.req;
+    return bdGet({}).then(function (d) { if (my === bd.req) { bd.data = d; bdRender(); } })
+      .catch(function (e) { if (my === bd.req && !bd.data) { $("bd-live").innerHTML = '<div class="bd-empty">Couldn\'t read the bonds right now. ' + esc(e.message) + "</div>"; } });
+  }
+
+  function bdRender() {
+    var d = bd.data;
+    if (!d) {
+      $("bd-stats").innerHTML = "";
+      $("bd-live").innerHTML = '<div class="bd-empty">Reading the contract…</div>';
+      $("bd-done").innerHTML = "";
+      bdRenderLock();
+      return;
+    }
+    var c = d.contract || {};
+    if (!c.enabled) {
+      $("bd-stats").innerHTML = "";
+      $("bd-live").innerHTML = '<div class="bd-empty"><span class="bd-soon">COMING SOON</span><br>Bonded isn\'t live yet. When the contract is deployed, bonded launches show up here.</div>';
+      $("bd-done").innerHTML = '<div class="bd-empty">Nothing yet.</div>';
+      $("bd-contract").innerHTML = "";
+      bdRenderLock();
+      return;
+    }
+    var s = d.summary || {}, rows = d.bonds || [];
+    $("bd-stats").innerHTML =
+      "<div><b>" + num(s.active || 0) + "</b><span>bonded right now</span></div>" +
+      "<div><b>" + bdM(s.lockedNow || 0) + "</b><span>$PONSPAYS locked</span></div>" +
+      '<div><b><span class="bd-up">' + num(s.kept || 0) + '</span> · <span class="bd-dn">' + num(s.broken || 0) + "</span></b><span>kept · broken</span></div>" +
+      "<div><b>" + bdM(s.burned || 0) + "</b><span>$PONSPAYS burned</span></div>";
+    var live = rows.filter(function (b) { return b.status === "active"; });
+    var done = rows.filter(function (b) { return b.status !== "active"; });
+    $("bd-live").innerHTML = live.length ? live.map(bdRow).join("") : '<div class="bd-empty">No bonds right now. Launching on Pons? Be the first.</div>';
+    $("bd-done").innerHTML = done.length ? done.map(bdRow).join("") : '<div class="bd-empty">No finished bonds yet.</div>';
+    $("bd-contract").innerHTML = (c.demo ? '<b style="color:var(--red)">Preview data, only on your machine.</b><br>' : "") +
+      'Contract <a href="' + esc((c.explorer || "") + "/address/" + c.address) + '" target="_blank" rel="noopener" style="color:var(--accent-text)">' + esc(short(c.address)) + "</a> on Robinhood Chain." +
+      " Nobody can move a bond, including us.";
+    bdRenderLock();
+  }
+
+  function bdTiers() { return (bd.data && bd.data.contract && bd.data.contract.tiers) || []; }
+
+  function bdRenderLock() {
+    var el = $("bd-lock");
+    if (!el) return;
+    var c = bd.data && bd.data.contract;
+    var w = window.__walletAddr && window.__walletAddr();
+    var head = "<h3>Bond your launch</h3><p>Put $PONSPAYS behind your token. Buyers see the badge on Pons Pays, in the extension and in the bot.</p>";
+    if (!c) { el.innerHTML = head; return; }
+    if (!c.enabled) { el.innerHTML = '<span class="bd-soon">COMING SOON</span>' + head + '<p class="bd-note">The contract isn\'t deployed yet. When it is, you lock your bond right here.</p>'; return; }
+    if (c.paused) { el.innerHTML = head + '<p class="bd-msg err">New bonds are paused for now. Bonds already locked keep working.</p>'; return; }
+    if (!w) { el.innerHTML = head + '<button type="button" class="bd-go" id="bd-connect">Connect wallet</button><p class="bd-note">Connect the wallet you launched with.</p>'; return; }
+    if (bd.launchesFor !== w.toLowerCase()) {
+      bd.launchesFor = w.toLowerCase(); bd.launches = null; bd.pick = null;
+      el.innerHTML = head + '<p class="bd-note">Looking for your launches…</p>';
+      api({ r: "profile", a: w }).then(function (p) {
+        if (bd.launchesFor !== w.toLowerCase()) return;
+        bd.launches = ((p && p.launches) || []).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }).slice(0, 8);
+        bdRenderLock();
+      }).catch(function () { bd.launches = []; bdRenderLock(); });
+      return;
+    }
+    if (!bd.launches) { el.innerHTML = head + '<p class="bd-note">Looking for your launches…</p>'; return; }
+    if (!bd.launches.length) { el.innerHTML = head + '<p class="bd-note">This wallet (' + esc(short(w)) + ") hasn't launched anything on Pons. Connect the wallet you launched with.</p>"; return; }
+
+    var active = {};
+    ((bd.data && bd.data.bonds) || []).forEach(function (b) { if (b.status === "active") active[b.token.toLowerCase()] = true; });
+    if (!bd.pick) { var first = bd.launches.filter(function (t) { return !active[t.address.toLowerCase()]; })[0]; bd.pick = first ? first.address : null; }
+    var tiers = bdTiers(), tier = tiers[bd.tier] || tiers[1];
+    var picked = bd.launches.filter(function (t) { return t.address === bd.pick; })[0];
+
+    el.innerHTML = head +
+      '<div class="bd-step">1 · Pick your launch</div>' +
+      bd.launches.map(function (t) {
+        var on = active[t.address.toLowerCase()];
+        return '<button type="button" class="bd-pick' + (t.address === bd.pick ? " on" : "") + '" data-bd-pick="' + esc(t.address) + '"' + (on ? " disabled" : "") + ">" +
+          avHtml(t.symbol, t.artwork) + "<div><b>$" + esc(t.symbol) + "</b><span>" + esc(on ? "already bonded" : (t.name || "") + " · " + ago(t.createdAt)) + "</span></div></button>";
+      }).join("") +
+      '<div class="bd-step">2 · Pick a level</div><div class="bd-tiers">' +
+      tiers.map(function (t) {
+        return '<button type="button" class="bd-tier' + (t.id === bd.tier ? " on" : "") + '" data-bd-tier="' + t.id + '"><span class="bd-badge ' + t.name + '">' + t.name + "</span><b>" + bdM(t.amount) + "</b><small>" +
+          (t.days === 1 ? "24 hours" : t.days + " days") + "<br>bag can drop " + t.maxDropPct + "%</small></button>";
+      }).join("") + "</div>" +
+      '<div class="bd-step">3 · The rules</div><ul class="bd-rules">' +
+      "<li><b>Selling or moving " + esc(picked ? "$" + picked.symbol : "your tokens") + " both count.</b> If your bag drops more than " + (tier ? tier.maxDropPct : "") + "% before you get the bond back, anyone can burn it.</li>" +
+      "<li><b>Claiming creator fees is fine.</b> Fees don't touch your bag.</li>" +
+      "<li><b>When the lock ends, take the bond back first, then sell.</b> Until it's back, the rule still applies.</li>" +
+      "</ul>" +
+      '<button type="button" class="bd-go" id="bd-go"' + (!bd.pick || bd.busy ? " disabled" : "") + ">" +
+      (bd.busy ? esc(bd.busy) : "Lock " + (tier ? nfInt.format(tier.amount) : "") + " $PONSPAYS") + "</button>" +
+      '<p class="bd-note">Two signatures: approve, then lock. Your wallet shows each one before you sign. Not audited yet, so only lock what you\'re fine risking.</p>' +
+      (bd.msg ? '<p class="bd-msg ' + bd.msg[0] + '">' + bd.msg[1] + "</p>" : "");
+  }
+  window.__bdOnWallet = function () { if (document.body.classList.contains("on-bond")) bdRenderLock(); };
+
+  /* ---- wallet + transacciones ---- */
+  function bdHex(n) { return BigInt(n).toString(16).padStart(64, "0"); }
+  function bdAddrWord(a) { return a.toLowerCase().replace(/^0x/, "").padStart(64, "0"); }
+  function bdProvider() { return (window.__walletProvider && window.__walletProvider()) || null; }
+  function bdEnsureChain(p) {
+    return p.request({ method: "eth_chainId" }).then(function (id) {
+      if (String(id).toLowerCase() === BD_CHAIN) return;
+      return p.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BD_CHAIN }] }).catch(function (e) {
+        if (!e || (e.code !== 4902 && !/unrecognized|unknown chain/i.test(e.message || ""))) throw e;
+        return p.request({ method: "wallet_addEthereumChain", params: [{
+          chainId: BD_CHAIN, chainName: "Robinhood Chain", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+          rpcUrls: ["https://rpc.mainnet.chain.robinhood.com"], blockExplorerUrls: ["https://robin.etherscan.io"]
+        }] });
+      });
+    });
+  }
+  function bdCall(p, to, data) { return p.request({ method: "eth_call", params: [{ to: to, data: data }, "latest"] }).then(function (h) { return BigInt(h && h !== "0x" ? h : 0); }); }
+  function bdSend(p, from, to, data) { return p.request({ method: "eth_sendTransaction", params: [{ from: from, to: to, data: data }] }); }
+  function bdWait(p, hash) {
+    var tries = 0;
+    return new Promise(function (ok, fail) {
+      (function poll() {
+        p.request({ method: "eth_getTransactionReceipt", params: [hash] }).then(function (r) {
+          if (r && r.status) return r.status === "0x1" ? ok(r) : fail(new Error("The transaction failed on-chain."));
+          if (++tries > 120) return fail(new Error("Still waiting for the transaction. Check your wallet."));
+          setTimeout(poll, 1500);
+        }).catch(function () { if (++tries > 120) fail(new Error("Couldn't confirm the transaction.")); else setTimeout(poll, 1500); });
+      })();
+    });
+  }
+  function bdErr(e) {
+    if (e && e.code === 4001) return "You cancelled it in your wallet.";
+    var m = (e && (e.data && e.data.message || e.message)) || "Something went wrong.";
+    if (/NotCreator/.test(m)) return "Only the wallet that launched this token can bond it.";
+    if (/AlreadyBonded/.test(m)) return "This launch already has a bond.";
+    if (/EmptyBag/.test(m)) return "You don't hold any of this token, so there's no bag to watch.";
+    if (/BagIntact/.test(m)) return "The bag is back above the limit, so it can't be slashed.";
+    if (/BagBelowLimit/.test(m)) return "The bag is under the limit, so this bond can be slashed, not returned.";
+    return m.length > 160 ? m.slice(0, 160) + "…" : m;
+  }
+  function bdAccount(p) {
+    return p.request({ method: "eth_requestAccounts" }).then(function (a) { if (!a || !a[0]) throw new Error("No account"); return a[0]; });
+  }
+
+  function bdLock() {
+    var c = bd.data && bd.data.contract, p = bdProvider();
+    var tier = bdTiers()[bd.tier], token = bd.pick;
+    if (!c || !c.enabled || c.demo || !p || !tier || !token || bd.busy) {
+      if (c && c.demo) { bd.msg = ["err", "This is preview data. Locking works once the real contract is live."]; bdRenderLock(); }
+      return;
+    }
+    var need = BigInt(tier.amount) * 10n ** 18n, from;
+    var picked = bd.launches.filter(function (t) { return t.address === token; })[0] || {};
+    function step(label) { bd.busy = label; bd.msg = null; bdRenderLock(); }
+    step("Checking your wallet…");
+    bdAccount(p).then(function (a) { from = a; return bdEnsureChain(p); })
+      .then(function () { return bdCall(p, c.stake, c.selectors.balanceOf + bdAddrWord(from)); })
+      .then(function (bal) {
+        if (bal < need) throw new Error("You need " + nfInt.format(tier.amount) + " $PONSPAYS. This wallet has " + bdM(Number(bal / 10n ** 15n) / 1000) + ".");
+        return bdCall(p, token, c.selectors.balanceOf + bdAddrWord(from));
+      })
+      .then(function (bag) {
+        if (bag === 0n) throw new Error("This wallet holds no $" + (picked.symbol || "tokens") + ". The bond watches your bag, so you need one.");
+        return bdCall(p, c.stake, c.selectors.allowance + bdAddrWord(from) + bdAddrWord(c.address));
+      })
+      .then(function (allow) {
+        if (allow >= need) return;
+        step("Approve in your wallet (1 of 2)…");
+        return bdSend(p, from, c.stake, c.selectors.approve + bdAddrWord(c.address) + bdHex(need))
+          .then(function (h) { step("Waiting for the approval…"); return bdWait(p, h); });
+      })
+      .then(function () {
+        step("Lock in your wallet (2 of 2)…");
+        return bdSend(p, from, c.address, c.selectors.bond + bdAddrWord(token) + bdHex(bd.tier));
+      })
+      .then(function (h) { step("Locking…"); return bdWait(p, h); })
+      .then(function () {
+        bd.busy = false; bd.pick = null;
+        bd.msg = ["ok", "Bonded. The badge is live on $" + esc(picked.symbol || "your token") + "."];
+        return bdLoad();
+      })
+      .catch(function (e) { bd.busy = false; bd.msg = ["err", esc(bdErr(e))]; bdRenderLock(); });
+  }
+
+  function bdAct(kind, id, btn) {
+    var c = bd.data && bd.data.contract, p = bdProvider();
+    if (!c || !c.enabled) return;
+    if (c.demo) { btn.textContent = "Preview only"; return; }
+    if (!(window.__walletAddr && window.__walletAddr()) || !p) { $("wallet-btn").click(); return; }
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Confirm in wallet…";
+    var from;
+    bdAccount(p).then(function (a) { from = a; return bdEnsureChain(p); })
+      .then(function () { return bdSend(p, from, c.address, (kind === "slash" ? c.selectors.slash : c.selectors.unlock) + bdHex(id)); })
+      .then(function (h) { btn.textContent = kind === "slash" ? "Burning…" : "Returning…"; return bdWait(p, h); })
+      .then(function () { btn.textContent = kind === "slash" ? "Burned. 10% sent to you" : "Returned"; bd.data = null; bdLoad(); if (window.__bdTokenAddr) bdToken(window.__bdTokenAddr, window.__bdTokenCreator); })
+      .catch(function (e) { btn.disabled = false; btn.textContent = label; btn.title = bdErr(e); alertLite(btn, bdErr(e)); });
+  }
+  function alertLite(el, text) {
+    var n = document.createElement("div");
+    n.className = "bd-msg err"; n.textContent = text;
+    var host = el.closest(".bd-row,.bd-tok");
+    if (host) { var old = host.querySelector(".bd-msg.err"); if (old) old.remove(); host.appendChild(n); }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t;
+    if ((t = ev.target.closest("[data-bd-slash]"))) { ev.preventDefault(); ev.stopPropagation(); bdAct("slash", Number(t.getAttribute("data-bd-slash")), t); return; }
+    if ((t = ev.target.closest("[data-bd-unlock]"))) { ev.preventDefault(); ev.stopPropagation(); bdAct("unlock", Number(t.getAttribute("data-bd-unlock")), t); return; }
+    if ((t = ev.target.closest("[data-bd-pick]"))) { bd.pick = t.getAttribute("data-bd-pick"); bd.msg = null; bdRenderLock(); return; }
+    if ((t = ev.target.closest("[data-bd-tier]"))) { bd.tier = Number(t.getAttribute("data-bd-tier")); bd.msg = null; bdRenderLock(); return; }
+    if (ev.target.closest("#bd-go")) { bdLock(); return; }
+    if (ev.target.closest("#bd-connect")) { $("wallet-btn").click(); return; }
+    if ((t = ev.target.closest("[data-bd-open]"))) { ev.preventDefault(); showBonded(true); }
+  });
+
+  /* ---- panel en la ficha del token ---- */
+  function bdToken(address, creator) {
+    window.__bdTokenAddr = address; window.__bdTokenCreator = creator;
+    bdGet({ a: address }).then(function (d) {
+      var el = $("t-bond");
+      if (!el || !d || !d.contract || !d.contract.enabled) return;
+      var b = d.bond, r = d.record || {};
+      if (!b) {
+        var w = window.__walletAddr && window.__walletAddr();
+        if (w && creator && w.toLowerCase() === String(creator).toLowerCase())
+          el.innerHTML = '<div class="bd-cta">' + BD_SHIELD.replace("<svg", '<svg width="22" height="22" style="color:var(--accent-text);flex:none"') +
+            "<span>You launched this. Lock $PONSPAYS on it and buyers see you're not dumping.</span><a href=\"/bonded\" data-bd-open>Bond it →</a></div>";
+        return;
+      }
+      var sym = b.symbol ? "$" + b.symbol : "the token";
+      var record = r.bonds ? r.kept + " kept · " + r.broken + " broken" : "first bond";
+      var html;
+      if (b.status === "active") {
+        var held = b.pctHeld == null ? null : Math.min(100, b.pctHeld), limitPct = 100 - b.maxDropPct;
+        html = '<div class="bd-tok' + (b.canSlash ? " broken" : "") + '"><div class="hd">' + bdBadge(b, true) +
+          '<span class="t">Creator locked ' + bdM(b.amount) + ' $PONSPAYS</span><a class="more" href="/bonded" data-bd-open>What\'s this?</a></div>' +
+          '<div class="line">' + (b.canSlash
+            ? '<b class="bd-dn">The creator\'s bag is under the limit.</b> Anyone can burn this bond now and earn 10% of it.'
+            : "They still hold <b>" + (held == null ? "—" : bdPct(b.pctHeld)) + "</b> of their bag. If it drops under " + limitPct + "%, it burns.") + "</div>" +
+          '<div class="meter"><i class="' + (b.canSlash ? "dn" : "") + '" style="width:' + (held || 0) + '%"></i><em style="left:' + limitPct + '%"></em></div>' +
+          '<div class="scale"><span>creator\'s bag vs. when they bonded</span><span class="r">burns below ' + limitPct + "%</span></div>" +
+          '<div class="rows">' +
+            "<div>Lock ends<b>" + (b.secondsLeft > 0 ? "in " + bdLeft(b.secondsLeft) : "ended") + "</b></div>" +
+            "<div>Bag now<b>" + bdM(b.balance) + " of " + bdM(b.snapshot) + "</b></div>" +
+            "<div>Bonded<b>" + esc(bdAfter(b.bondedAfterLaunchSec)) + "</b></div>" +
+            '<div>Track record<b class="' + (r.broken ? "bd-dn" : "bd-up") + '">' + esc(record) + "</b></div>" +
+          "</div>" + (bdActions(b) ? '<div class="act">' + bdActions(b) + "</div>" : "") + "</div>";
+      } else if (b.status === "kept") {
+        html = '<div class="bd-tok"><div class="hd">' + bdBadge(b) + '<span class="t">The creator held their bag</span><a class="more" href="/bonded" data-bd-open>What\'s this?</a></div>' +
+          '<div class="line">They locked ' + bdM(b.amount) + " $PONSPAYS on " + esc(sym) + ", kept the bag for the whole lock and got it back. Track record: <b class=\"bd-up\">" + esc(record) + "</b>.</div></div>";
+      } else {
+        html = '<div class="bd-tok broken"><div class="hd">' + bdBadge(b) + '<span class="t">The creator broke their bond</span><a class="more" href="/bonded" data-bd-open>What\'s this?</a></div>' +
+          '<div class="line">Their bag dropped past the limit before the bond came back. <b class="bd-dn">' + bdM(b.amount * 0.9) + " $PONSPAYS burned</b>. Track record: <b class=\"bd-dn\">" + esc(record) + "</b>.</div></div>";
+      }
+      el.innerHTML = html;
+    }).catch(function () {});
+  }
+
   /* ---------------- XP ---------------- */
   var xps = { enabled: false, token: null, profile: null };
   try { xps.token = localStorage.getItem("xpToken") || null; } catch (e) {}
@@ -2856,8 +3782,10 @@
   function xpPaint() {
     var p = xps.profile, on = xps.enabled;
     document.documentElement.classList.toggle("no-xp", !on);
+    var hasWallet = !!(window.__walletAddr && window.__walletAddr());
     $("xp-pill").hidden = !(on && p);
-    $("xp-cta").hidden = !(on && !p);
+    // "Earn XP" solo aparece con la wallet conectada: sin wallet, la barra queda limpia
+    $("xp-cta").hidden = !(on && !p && hasWallet);
     if (p) {
       var span = p.next ? p.next - p.floor : 1, prog = p.next ? Math.max(0, Math.min(1, (p.xp - p.floor) / span)) : 1;
       $("xp-ring").style.setProperty("--p", Math.round(prog * 100) + "%");
@@ -2865,7 +3793,6 @@
       $("xp-total").textContent = nfInt.format(p.xp);
       $("xp-pill").title = "Level " + p.level + " · " + p.name + (p.next ? " · " + nfInt.format(p.next - p.xp) + " XP to level " + (p.level + 1) : "");
     }
-    var hasWallet = !!(window.__walletAddr && window.__walletAddr());
     $("wal-verify").hidden = !(on && hasWallet && !xps.token);
     var f = $("ask-xp");
     if (!on) f.innerHTML = "";
@@ -2931,6 +3858,10 @@
         '<div class="xp-bar"><i style="width:' + Math.round(prog * 100) + '%"></i></div>' +
         '<div class="xp-kpis"><div><span>Questions</span><b>' + nfInt.format(p.questions) + "</b></div><div><span>Day streak</span><b>" + (p.streak ? "🔥 " + p.streak : "0") +
         "</b></div><div><span>Rank this week</span><b>" + (p.week.rank ? "#" + p.week.rank : "—") + "</b></div></div>" +
+        (p.holder && p.holder.token ? '<div class="xp-hl' + (p.holder.on ? " on" : "") + '">' + (p.holder.on
+          ? "<b>2x XP active</b><span>You hold " + nfInt.format(Math.floor(p.holder.balance)) + " $PONSPAYS</span>"
+          : "<b>Get 2x XP</b><span>Hold " + nfInt.format(p.holder.min) + "+ $PONSPAYS" + (p.holder.balance ? " · you have " + nfInt.format(Math.floor(p.holder.balance)) : "") +
+            ' · <a href="https://ponsfamily.com/launchpad/' + esc(p.holder.token) + '" target="_blank" rel="noopener">Buy on Pons</a></span>') + "</div>" : "") +
         '<div class="xp-badges">' + p.badges.map(function (b) { return '<span class="xp-badge' + (b.on ? "" : " off") + '">' + esc(b.label) + "</span>"; }).join("") + "</div>";
     }
     fetch("/api/xp?board=1&n=20").then(function (r) { return r.json(); }).then(function (j) {
@@ -3140,6 +4071,9 @@
   }
   if ($("hero-form")) $("hero-form").addEventListener("submit", function (ev) { ev.preventDefault(); var q = $("hero-q").value; $("hero-q").value = ""; heroGo(q); });
   if ($("hero-chips")) $("hero-chips").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) heroGo(b.textContent); });
+  document.querySelectorAll("[data-doc]").forEach(function (el) {
+    el.addEventListener("click", function (ev) { ev.preventDefault(); var t = document.querySelector(el.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  });
   document.querySelectorAll("[data-ask]").forEach(function (el) {
     el.addEventListener("click", function (ev) { ev.preventDefault(); askOpen(true); });
   });
@@ -3171,6 +4105,10 @@
   function applyConfig(cfg) {
     cfg = cfg || {};
     var x = xUrl(cfg.x), tg = tgUrl(cfg.telegram), foot = [];
+    if (/^0x[0-9a-fA-F]{40}$/.test(cfg.token || "")) {
+      $("tk-addr").innerHTML = '<a href="/t/' + esc(cfg.token) + '" data-t="' + esc(cfg.token) + '">' + esc(cfg.token) + '</a> · <a href="https://ponsfamily.com/launchpad/' + esc(cfg.token) + '" target="_blank" rel="noopener">Buy on Pons</a>';
+      $("tk-status").textContent = "Live"; $("tk-status").className = "doc-tk-st live";
+    }
     if (x) {
       var nf = $("nav-follow");
       nf.href = x.href; nf.hidden = false; nf.title = "Follow " + x.handle + " on X";

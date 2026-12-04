@@ -320,6 +320,97 @@ async function feed(limit) {
   };
 }
 
+/**
+ * "What changed": qué se movió en un token en 1h / 24h / 7d contra el
+ * período anterior. Pons no tiene agregados por ventana, así que se
+ * calculan con los trades (50 por página, paginando hacia atrás hasta
+ * ~8 días o hasta agotar el tiempo). coverH dice cuánto historial hay.
+ */
+async function changes(address) {
+  const t = await up('/api/launches/' + address);
+  const [earn, candles] = await Promise.all([
+    earningsFor(t).catch(() => null),
+    up('/api/launches/' + address + '?view=candles').catch(() => []),
+  ]);
+  const s = shape(t, earn);
+  const q = Number(t.quoteUsd) || 0;
+  const now = Math.floor(Date.now() / 1000);
+  const WANT = now - 8 * 86400; // 7d + las 24h previas
+  const t0 = Date.now();
+  const trades = [];
+  let cursor = null;
+  for (let i = 0; i < 60 && Date.now() - t0 < 9000; i++) {
+    const d = await up('/api/launches/' + address + '?view=trades' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''));
+    const items = (d && d.items) || [];
+    trades.push(...items);
+    cursor = d && d.nextCursor;
+    if (!cursor || !items.length || items[items.length - 1].timestamp < WANT) break;
+  }
+  const exhausted = !cursor; // llegamos al primer trade del token
+  const oldest = trades.length ? trades[trades.length - 1].timestamp : now;
+  const coverH = exhausted ? Infinity : (now - oldest) / 3600;
+
+  const usdOf = (x) => (Number(x.quoteAmount) || 0) * q;
+  const inWin = (a, b) => trades.filter((x) => x.timestamp < now - a * 3600 && x.timestamp >= now - b * 3600);
+  const stats = (w) => {
+    let buyv = 0, sellv = 0, nb = 0, ns = 0;
+    const who = new Set();
+    for (const x of w) {
+      who.add(x.trader);
+      if (x.side === 'buy') { buyv += usdOf(x); nb++; } else { sellv += usdOf(x); ns++; }
+    }
+    return { n: w.length, vol: buyv + sellv, buyv, sellv, nb, ns, wallets: who.size };
+  };
+  const priceNow = trades.length ? trades[0].price * q : Number(t.priceUsd) || 0;
+  const priceAt = (h) => {
+    const x = trades.find((y) => y.timestamp <= now - h * 3600);
+    return x ? x.price * q : exhausted && trades.length ? trades[trades.length - 1].price * q : null;
+  };
+  const rate = s.protocol === 'v1' ? 0 : 0.007 + s.taxPct / 100;
+  const win = {};
+  for (const [key, h] of [['1h', 1], ['24h', 24], ['7d', 168]]) {
+    const w = inWin(0, h);
+    const before = new Set(trades.filter((x) => x.timestamp < now - h * 3600).map((x) => x.trader));
+    const net = new Map();
+    for (const x of w) net.set(x.trader, (net.get(x.trader) || 0) + usdOf(x) * (x.side === 'buy' ? 1 : -1));
+    const ranked = [...net.entries()].sort((a, b) => b[1] - a[1]);
+    win[key] = {
+      full: coverH >= h,
+      cur: stats(w),
+      prev: coverH >= 2 * h ? stats(inWin(h, 2 * h)) : null,
+      p0: priceAt(h),
+      newWallets: [...new Set(w.map((x) => x.trader))].filter((a) => !before.has(a)).length,
+      big: [...w].sort((a, b) => usdOf(b) - usdOf(a)).slice(0, 4).map((x) => ({ side: x.side, usd: usdOf(x), who: x.trader, at: x.timestamp })),
+      buyers: ranked.filter((r) => r[1] > 0).slice(0, 2).map(([who, usd]) => ({ who, usd })),
+      sellers: ranked.filter((r) => r[1] < 0).reverse().slice(0, 2).map(([who, usd]) => ({ who, usd })),
+      earned: rate * stats(w).vol,
+    };
+  }
+  const creatorAddrs = new Set([t.deployer, t.fees && t.fees.creatorRecipient].filter(Boolean).map((a) => a.toLowerCase()));
+  const ct = trades.filter((x) => creatorAddrs.has(String(x.trader).toLowerCase()));
+  const c = Array.isArray(candles) ? candles : [];
+  const c7 = c.filter((x) => x.time >= now - 7 * 86400);
+  return {
+    token: s,
+    priceUsd: priceNow,
+    quoteUsd: q,
+    coverH: Number.isFinite(coverH) ? coverH : null,
+    tradesScanned: trades.length,
+    creator: {
+      address: t.deployer,
+      trades: ct.length,
+      sold: ct.filter((x) => x.side === 'sell').reduce((a, x) => a + usdOf(x), 0),
+      bought: ct.filter((x) => x.side === 'buy').reduce((a, x) => a + usdOf(x), 0),
+    },
+    hi7: c7.length ? Math.max(...c7.map((x) => x.high)) * q : null,
+    lo7: c7.length ? Math.min(...c7.map((x) => x.low)) * q : null,
+    candles: c.map((x) => ({ t: x.time, p: Number((x.close * q).toPrecision(6)) })),
+    recent: trades.filter((x) => x.timestamp >= now - 3600).map((x) => ({ t: x.timestamp, p: Number((x.price * q).toPrecision(6)) })).reverse(),
+    win,
+    at: now,
+  };
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('access-control-allow-origin', '*');
 
@@ -368,6 +459,12 @@ module.exports = async function handler(req, res) {
           /* sin historial */
         }
         return res.status(200).json({ token: s, peak, creatorHistory: history });
+      }
+
+      case 'changes': {
+        if (!ADDR.test(a)) return res.status(400).json({ error: 'invalid address' });
+        cacheFor(60);
+        return res.status(200).json(await changes(a.toLowerCase()));
       }
 
       case 'earnings': {

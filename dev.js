@@ -25,6 +25,7 @@ const chatHandler = require('./api/chat.js');
 const ogHandler = require('./api/og.js');
 const seoHandler = require('./api/seo.js');
 const xpHandler = require('./api/xp.js');
+const bondedHandler = require('./api/bonded.js');
 const PORT = process.env.PORT || 8787;
 
 function makeShim(req, res, query) {
@@ -73,6 +74,14 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (url.pathname === '/api/bonded') {
+    const query = {};
+    url.searchParams.forEach((v, k) => (query[k] = v));
+    const shim = makeShim(req, res, query);
+    try { await bondedHandler(shim, shim); } catch (err) { res.statusCode = 500; res.end(JSON.stringify({ error: String(err && err.message) })); }
+    return;
+  }
+
   if (url.pathname === '/api/xp') {
     const query = {};
     url.searchParams.forEach((v, k) => (query[k] = v));
@@ -118,7 +127,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // espejo del rewrite /simulator -> index.html
-  const page = ['/', '/simulator', '/docs', '/how-it-works', '/methodology', '/explore', '/extension', '/privacy', '/xp'].includes(url.pathname) ? 'index.html' : url.pathname;
+  const page = ['/', '/simulator', '/docs', '/how-it-works', '/methodology', '/explore', '/extension', '/privacy', '/xp', '/changes', '/bonded'].includes(url.pathname) || /^\/changes\/0x[0-9a-fA-F]{40}$/.test(url.pathname) ? 'index.html' : url.pathname;
   const file = path.join(__dirname, page);
   fs.readFile(file, (err, data) => {
     if (err) {
